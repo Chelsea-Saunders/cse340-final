@@ -4,7 +4,7 @@
 
 <% if (typeof error !== 'undefined' && error) { %>
     <div class="error-summary" role="alert">
-        <p<p%= error %></p>
+        <p><p%= error %></p>
     </div>
 <% } %>
 
@@ -35,20 +35,22 @@
         >
      </div>
 
-     <div class="social-login">
-        <p>Or click here to</p>
-
-        <a href="/auth/google" class="google-login-button">
-            Login with Google
-        </a>
-     </div>
-
      <!-- Submit button -->
     <div class="submit-card">
         <button type="submit" class="auth-button button">Login</button>
     </div>
 
     <div class="form-footer">
+
+        <div class="social-login">
+            <p>Or click here to</p>
+
+            <a href="/auth/google" class="google-login-button">
+                Login with Google
+            </a>
+        </div>
+
+        
         <p>
             New user? 
             <a href="/auth/register">

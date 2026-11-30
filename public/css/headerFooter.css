@@ -110,47 +110,16 @@
   text-decoration: none;
   color: black;
   padding: 8px 0;
-}
 
-#dropdown-links a:hover {
-  background-color: #f0f0f0;
-  color: #333;
-  border-radius: 8px;
-  padding: 0.5rem;
-}
-.cart-link {
-    flex-shrink: 0;
+  &:hover {
+    color: var(--primary);
   }
+}
 
-/* .login-button {
-  background-color: #6f7364;
-  color: white;
-  border: none;
-  padding: 10px; 
-  margin-top: 10px;
-  font-family: 'Antonio', sans-serif;
-  font-size: 1em;
-  cursor: pointer;
-  border-radius: 4px;
-  transition: background-color 0.3s ease;
-  display: block;
-  margin: 0 auto;
-  margin-bottom: 60px;
+.cart-link {
+  flex-shrink: 0;
 }
-.login-button:hover {
-  background-color: #555;
-}
-.login-link {
-  display: inline-block;
-  background-color: #6f7364;
-  color: white;
-  padding: 10px;
-  margin-top: 10px;
-  text-decoration: none;
-  border-radius: 5px;
-  font-family: 'Antonio', sans-serif;
-  transition: background-color 0.3s ease;
-} */
+
 /* FOOTER */
 footer {
   background-color: #6f7364;
@@ -160,7 +129,7 @@ footer {
   text-align: center;
   font-family: "Antonio", sans-serif;
   font-size: 0.5em;
-  font-weight: 10;
+  font-weight: 400;
   position: relative;
   width: 100%;
   z-index: 1000;
@@ -206,7 +175,7 @@ footer {
   #hamburger-icon, 
   #close-icon, 
   .dropdown-container.open #hamburger-icon, 
-  .dropdwon-container.open #close-icon {
+  .dropdown-container.open #close-icon {
     display: none;
   }
   .dropdown-container {
@@ -234,7 +203,7 @@ footer {
     flex-wrap: wrap;
     gap: 1rem;
   }
-  .dropdown-links a {
+  #dropdown-links a {
     font-size: 0.9rem;
     padding: 5px 0;
   }

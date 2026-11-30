@@ -1,5 +1,14 @@
 import { Router } from 'express';
-import { requireLogin } from '../middleware/authMiddleware.js';
+
+import { 
+    requireLogin 
+} from '../middleware/authMiddleware.js';
+
+import {
+    validateCheckoutSession,
+    validateShippingInfo
+} from '../middleware/checkoutMiddleware.js';
+
 import { 
     showCheckout,
     placeOrder,
@@ -7,28 +16,28 @@ import {
     showMyOrders
 } from '../controllers/checkoutController.js';
 
-// import { validateId } from '../middleware/validateMiddleware.js';
 
 const router = Router();
 
-// GET checkout route
-router.get('/', requireLogin, showCheckout);
+// make sure all checkouts are authenticated
+router.use(requireLogin);
 
-// orders page
-router.get('/orders', requireLogin, showMyOrders);
+// checkout page
+router.get('/', showCheckout);
+
+// orders history
+router.get('/orders', showMyOrders);
+
 // order confirmation
 router.get(
-    '/confirmation/:orderId',
-    requireLogin,
-    showConfirmation
+    '/confirmation/:orderId', showConfirmation);
+
+router.post(
+    '/',
+    validateCheckoutSession,
+    validateShippingInfo,
+    placeOrder
 );
 
-// router.get(
-//     '/confimration/:orderId',
-//     validateId('params', 'orderId'),
-//     showConfirmation
-// );
-
-router.post('/', requireLogin, placeOrder);
 
 export default router;

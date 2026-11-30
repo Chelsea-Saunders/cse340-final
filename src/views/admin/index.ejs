@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+
+<main class="account-dashboard-page employee-dashboard">
+    <h1><%= title %></h1>
+
+    <p class="welcome-p">
+        Welcome back, <%= user.name %>!
+    </p>
+
+    <h2 class="header-x">Store Management</h2>
+
+    <section class="account-dashboard">
+        <%- include('../partials/admin-cards') %>
+        <%- include('../partials/employee-cards') %>
+    </section>
+
+    <h2 class="header-x">My Account</h2>
+    
+    <section class="account-dashboard">
+        <%- include('../partials/account-cards') %>
+    </section>
+    
+</main>
+
+<%- include('../partials/footer') %>

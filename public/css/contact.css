@@ -87,26 +87,6 @@
     margin: 1rem auto;
     padding: 1rem;
     box-sizing: border-box;
-
-    .management-table {
-        width: 100%;
-        table-layout: fixed;
-    }
-
-    .management-table th, 
-    .management-table td {
-        white-space: normal;
-        overflow-wrap: anywhere;
-        vertical-align: top;
-    }
-
-    .management-table th:nth-child(5) {
-        width: 25%;
-    }
-    .management-table td:nth-child(5) {
-        text-align: left;
-        white-space: pre-wrap;
-    }
 }
 
 .contact-table-wrapper {

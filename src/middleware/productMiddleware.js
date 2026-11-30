@@ -1,27 +1,13 @@
-function parseStockQuantity(value) {
-    if (
-        typeof value !== 
-        'string' || !/^\d+$/.test(value)
-    ) {
-        return null;
-    }
+import {
+    parseInteger
+} from '../utils/validationUtils.js';
 
-    const quantity = Number(value);
-
-    if (
-        !Number.isSafeInteger(quantity) || 
-        quantity < 0 ||
-        quantity > 2147483647
-    ) {
-        return null;
-    }
-
-    return quantity;
-}
-
+// validate what's in stock
 export const validateStockQuantity = (req, res, next) => {
-    const stockQuantity = parseStockQuantity(
-        req.body.stock_quantity
+    const stockQuantity = parseInteger(
+        req.body?.stock_quantity,
+        0,
+        2147483647
     );
 
     if (stockQuantity === null) {
@@ -35,6 +21,7 @@ export const validateStockQuantity = (req, res, next) => {
     next();
 };
 
+// require an uploaded product image
 export const requireProductImage = (req, res, next) => {
     if (!req.file) {
         return res.status(400).send(

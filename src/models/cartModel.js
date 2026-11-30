@@ -64,23 +64,7 @@ export const clearCart = () => {
     return [];
 };
 
-// calculate item count
-export const getCartItemCount = (cart) => {
-    return cart.reduce(
-        (total, item) => total + item.quantity,
-        0
-    );
-};
 
-// calculate cart total
-export const getCartTotal = (items) => {
-    const totalCents = items.reduce(
-        (total, item) => 
-            total + Math.round(item.price * 100) * item.quantity,
-        0
-    );
-    return totalCents / 100;
-};
 
 // 15 minute cart reservation
 // export const getReservationQuantity = async (productId) => {

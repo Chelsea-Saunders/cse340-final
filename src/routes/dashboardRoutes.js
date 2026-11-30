@@ -1,9 +1,31 @@
 // import express from 'express';
 import { Router } from 'express';
 
+// controllers
 import * as dashboardController 
     from '../controllers/dashboardController.js';
 
+import * as userController
+    from '../controllers/userController.js';
+
+import * as employeeController 
+    from '../controllers/employeeController.js';
+
+import * as productController
+    from '../controllers/productController.js';
+
+import * as contactController
+    from '../controllers/contactController.js';
+
+import * as orderController
+    from '../controllers/orderController.js';
+
+import * as inventoryController
+    from '../controllers/inventoryController.js';
+
+import * as storeController from '../controllers/storeController.js';
+
+// middleware
 import { 
     requireLogin,
     requireEmployee,
@@ -13,53 +35,72 @@ import {
 import {
     validateProfileName, 
     validatePasswordChange
-} from '../middleware/userMiddleware.js';
+} from '../middleware/userValidation.js';
 
-import { validateId } from '../middleware/validateMiddleware.js';
+import { validateId } 
+    from '../middleware/validateMiddleware.js';
 
-import { validateContactResponse } from '../middleware/contactMiddleware.js';
+import { validateContactResponse }
+    from '../middleware/contactMiddleware.js';
 
 import {
     validateStockQuantity,
     requireProductImage
 } from '../middleware/productMiddleware.js';
 
-import { uploadProductImage } from '../middleware/uploadMiddleware.js';
+import { uploadProductImage }
+    from '../middleware/uploadMiddleware.js';
 
 const router = Router();
 
+
+
+
+router.use((req, res, next) => {
+    console.log('Dashboard router reached:', req.method, req.path);
+    next();
+});
+
+
+
+
+// require authentication for all dashboard routes
 router.use(requireLogin);
 
 // general dashboard
-router.get('/', dashboardController.showDashboard);
+router.get(
+    '/',
+    dashboardController.showDashboard
+);
 
 // user profile
 router.get(
-    '/profile', 
-    dashboardController.showProfile
+    '/profile',
+    userController.showProfile
 );
 
 router.post(
     '/profile', 
     validateProfileName,
-    dashboardController.updateProfile
+    userController.updateProfile
 );
 
+// messages
 router.get(
     '/messages', 
-    dashboardController.showMyMessages
+    contactController.showMyMessages
 );
 
 // account security
 router.get(
     '/security', 
-    dashboardController.showSecurity
+    userController.showSecurity
 );
 
 router.post(
     '/security', 
     validatePasswordChange,
-    dashboardController.updatePassword
+    userController.updatePassword
 );
 
 // employee dashboard
@@ -69,11 +110,11 @@ router.get(
     dashboardController.showEmployeeDashboard
 );
 
-// contact message route
+// contact message management
 router.get(
     '/contact-messages', 
     requireEmployee, 
-    dashboardController.showContactMessages
+    contactController.showContactMessages
 );
 
 router.post(
@@ -81,7 +122,7 @@ router.post(
     requireEmployee, 
     validateId('params', 'id'),
     validateContactResponse,
-    dashboardController.respondToContactMessage
+    contactController.respondToContactMessage
 );
 
 // admin dashboard
@@ -95,34 +136,34 @@ router.get(
 router.get(
     '/employees', 
     requireAdmin, 
-    dashboardController.showManageEmployees
+    employeeController.showManageEmployees
 );
 
 router.post(
     '/employees/add', 
     requireAdmin, 
     validateId('body', 'userId'),
-    dashboardController.addEmployee
+    employeeController.addEmployee
 );
 
 router.post(
     '/employees/remove/:id', 
     requireAdmin, 
     validateId('params', 'id'),
-    dashboardController.removeEmployee
+    employeeController.removeEmployee
 );
 
 // product management
 router.get(
     '/products', 
     requireAdmin, 
-    dashboardController.showManageProducts
+    productController.showManageProducts
 );
 
 router.get(
     '/add', 
     requireAdmin, 
-    dashboardController.showAddForm
+    productController.showAddForm
 );
 router.post(
     '/add', 
@@ -130,14 +171,14 @@ router.post(
     uploadProductImage,
     validateStockQuantity,
     requireProductImage, 
-    dashboardController.addProduct
+    productController.addProduct
 );
 
 router.get(
     '/edit/:id', 
     requireAdmin, 
     validateId('params', 'id'),
-    dashboardController.showEditForm
+    productController.showEditForm
 );
 
 router.post(
@@ -146,14 +187,34 @@ router.post(
     validateId('params', 'id'),
     uploadProductImage, 
     validateStockQuantity,
-    dashboardController.editProduct
+    productController.editProduct
 );
 
 router.post(
     '/delete/:id', 
     requireAdmin, 
     validateId('params', 'id'),
-    dashboardController.removeProduct
+    productController.removeProduct
+);
+
+router.get(
+    '/orders',
+    requireAdmin,
+    orderController.showManageOrders
+);
+
+// inventory
+router.get(
+    '/inventory',
+    requireAdmin,
+    inventoryController.showInventory
+);
+
+// store overview
+router.get(
+    '/store-overview',
+    requireAdmin,
+    storeController.showStoreOverview
 );
 
 export default router;

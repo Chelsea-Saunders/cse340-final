@@ -7,7 +7,8 @@ const pool = new Pool({
 });
 
 pool.query('SELECT NOW()')
-    .then(() => console.log('Connected to PostgreSQL'))
+    .then(() => 
+        console.log('Connected to PostgreSQL'))
     .catch(err => console.error(
         'Datebase connection error:', err.message
 ));

@@ -1,0 +1,57 @@
+/* INVENTORY MANAGEMENT */
+.inventory-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 2rem 0;
+
+    .account-card {
+        flex: 1 1 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        text-align: center;
+    }
+
+    h2 {
+        font-size: 1rem;
+        text-align: center;
+        width: 100%;
+    }
+
+    p {
+        font-size: 2rem;
+        font-weight: bold;
+        margin: 0.5rem 0;
+    }
+}
+
+.inventory-heading {
+    text-align: center;
+}
+
+.inventory-image {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.inventory-table td {
+    vertical-align: middle;
+}
+
+.admin-inventory-page .management-table-wrapper {
+    overflow-x: auto;
+}
+
+@media (max-width: 768px) {
+    .inventory-summary .account-card {
+        flex: 1 1 calc(50% - 0.5rem);
+    }
+}
+
+@media (min-width: 769px) {
+    .inventory-summary .account-card {
+        flex: 1 1 calc(25% - 0.75rem);
+    }
+}

@@ -3,7 +3,7 @@
 <main class="account-dashboard-page contact-messages-page">
     <h1><%= title %></h1>
 
-    <p>View and manage customer inquiries.</p>
+    <p class="welcome-p">View and manage customer inquiries.</p>
 
     <% if (messages.length === 0) { %>
         <p>No contact messages found.</p>
@@ -61,8 +61,8 @@
         </div>
     <% } %>
 
-    <a href="/dashboard/employee" class="continue-shopping">
-        Back to Employee Dashboard
+    <a href="/dashboard" class="continue-shopping">
+        Back to Dashboard
     </a>
 </main>
 

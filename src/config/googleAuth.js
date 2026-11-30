@@ -2,6 +2,7 @@ import * as oidc from 'openid-client';
 
 let googleConfig;
 
+// GOOGLE AUTHENTICATION CONFIGURATION
 export const getGoogleConfig = async () => {
     if (!googleConfig) {
         googleConfig = await oidc.discovery(

@@ -1,0 +1,115 @@
+<%- include('../partials/header') %>
+
+<main class="account-dashboard-page admin-inventory-page">
+    <h1><%= title %></h1>
+
+    <p class="welcome-p">
+        Monitor stock levels, reservations, and product availability.
+    </p>
+
+    <section class="inventory-summary">
+        <div class="account-card">
+            <h2>Total Products</h2>
+            <p><%= summary.totalProducts %></p>
+        </div>
+
+        <div class="account-card">
+            <h2>Units in Stock</h2>
+            <p><%= summary.totalStock %></p>
+        </div>
+
+        <div class="account-card">
+            <h2>Reserved Units</h2>
+            <p><%= summary.totalReserved %></p>
+        </div>
+
+        <div class="account-card">
+            <h2>Available Units</h2>
+            <p><%= summary.totalAvailable %></p>
+        </div>
+
+    </section>
+
+    <h2 class="inventory-heading">Product Inventory</h2>
+
+    <% if (products.length === 0) { %>
+        <p>No products found</p>
+    <% } else { %>
+        <div class="management-table-wrapper">
+            <table class="management-table inventory-table">
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Product</th>
+                        <th>Category</th>
+                        <th>Stock</th>
+                        <th>Reserved</th>
+                        <th>Available</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <% products.forEach(product => { %>
+                        <tr>
+                            <td>
+                                <% if (product.image_sm) { %>
+                                    <img 
+                                        src="<%= product.image_sm %>"
+                                        alt="<%= product.name %>"
+                                        class="inventory-image"
+                                        loading="lazy"
+                                    >
+                                <% } %>
+                            </td>
+
+                            <td><%= product.name %></td>
+                            <td><%= product.category %></td>
+                            <td><%= product.stock_quantity %></td>
+                            <td><%= product.reserved_quantity %></td>
+                            <td><%= product.available_quantity %></td>
+                             <td><% if (product.reserved_quantity > product.stock_quantity) { %>
+                                <span class="stock-status out-of-stock">
+                                    Reservation Conflict
+                                </span>
+                            <% } else if (product.stock_quantity === 0) { %>
+                                <span class="stock-status out-of-stock">
+                                    Out of Stock
+                                </span>
+                            <% } else if (product.available_quantity === 0) { %>
+                                <span class="stock-status low-stock">
+                                    Fully Reserved
+                                </span>
+                            <% } else if (product.available_quantity <= 1) { %>
+                                <span class="stock-status low-stock">
+                                    Low Stock
+                                </span>
+                            <% } else { %>
+                                <span class="stock-status in-stock">
+                                    In Stock
+                                </span>
+                            <% } %> 
+                            </td>
+
+                            <td>
+                                <a
+                                    href="/dashboard/edit <%= product.id %>"
+                                    class="button"
+                                >
+                                    Edit
+                                </a>
+                            </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    <% } %>
+
+    <a href="/dashboard" class="continue-shopping">
+        Back to Dashboard
+    </a>
+</main> 
+
+<%- include('../partials/footer') %>

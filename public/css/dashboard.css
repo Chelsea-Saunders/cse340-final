@@ -1,6 +1,21 @@
+/* Shared dashboard layout */
+.account-dashboard {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 2rem auto;
+    max-width: 1000px;
+}
+
+/* Employee dashboard */
+.employee-dashboard .account-card {
+    min-height: 170px;
+}
+
 
 /* customer dashboard */
-.account-dashboard {
+/* .account-dashboard {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -10,329 +25,20 @@
 }
 .welcome-p {
     text-align: center;
-}
-.account-card {
-    display: block;
-    text-decoration: none;
-    color: inherit;
-    flex: 1 1 240px;
-    max-width: 320px;
-    box-sizing: border-box;
-    background-color: #eaefe76a;
-    border: 1px solid #fff;
-    border-radius: 16px;
-    padding: 20px;
-    text-align: center;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.169);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.account-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
-}
-.account-card h2 {
-    margin: 0 0 1rem;
-    font-size: 1.1rem;
-}
-.account-card p {
-    margin-bottom: 1.5rem;
-}
-a.account-card {
-    display: block; 
-    text-decoration: none;
-    color: inherit;
-}
-a.account-card:focus-visible {
-    outline: 2px solid #596656;
-    outline-offset: 4px;
-}
+} */
 
- /* profile page */
-.profile-form {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    width: clamp(280px, 70%, 550px);
-    max-width: 100%;
-    box-sizing: border-box;
-    margin: 2rem auto;
-    padding: clamp(1rem, 3vw, 2rem);
-    background-color: #eaefe76a;
-    border: 1px solid #fff;
-    border-radius: 16px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.169);
-}
-.profile-form label {
-    font-weight: 500;
-    margin-top: 0.5rem;
-}
-.profile-form input {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 0.75rem;
-    border: 1px solid lightgray;
-    border-radius: 5px;
-}
-.profile-form input[readonly] {
-    background-color: #f4f4f4;
-    color: #596656;
-}
-.profile-form button {
-    align-self: flex-end;
-    background-color: #8994876e;
-    padding: 0.5rem 1rem;
-    border-radius: 5px;
-    border: 0.5px solid #8994879c;
-    font-weight: 500;
-    font-size: 0.9rem;
-    cursor: pointer;
-}
-.profile-form button:hover {
-    background-color: #7a95769c;
-}
 
-.profile-form button:focus-visible,
-.profile-form input:focus-visible {
-    outline: 2px solid #596656;
-    outline-offset: 3px;
-}
-.profile-success {
-    text-align: center;
-    color: #596656;
-    font-weight: 600;
-}
-.security-message {
-    max-width: 550px;
-    margin: 2rem auto;
-}
-.security-message a {
-    color: #596656;
-    font-weight: 600;
-}
-.security-message a:hover {
-    text-decoration: underline;
-}
+
 /* employee dashboard */
-.employee-dashboard .account-card {
+/* .employee-dashboard .account-card {
     min-height: 170px;
-}
+} */
 
-/* add product admin page */
-.dashboard-edit {
-    max-width: 750px;
-    margin: 2rem auto;
-    padding: 1rem;
-}
-.dashboard-edit h1 {
-    text-align: center;
-    margin-bottom: 2rem;
-}
-.dashboard-edit form {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    padding: clamp(1rem, 3vw, 2rem);
-    background-color: #eaefe76a;
-    border: 1px solid #fff;
-    border-radius: 16px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.169);
-}
-.dashboard-edit label {
-    font-weight: 500;
-    margin-top: 0.5rem;
-}
-.dashboard-edit input, 
-.dashboard-edit textarea {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 0.75rem;
-    border: 1px solid lightgray;
-    border-radius: 5px;
-}
-.dashboard-edit textarea {
-    min-height: 130px;
-    resize: vertical;
-}
-.dashboard-edit button {
-    align-self: flex-end;
-    background-color: #8994876e;
-    padding: 0.75rem 1.25rem;
-    border-radius: 5px;
-    border: 1px solid #8994879c;
-    font-weight: 600;
-    font-size: 0.9rem;
-    cursor: pointer;
-}
-.dashboard-edit button:hover {
-    background-color: #7a95769c;
-}
-.dashboard-edit input:focus-visible,
-.dashboard-edit textarea:focus-visible,
-.dashboard-edit button:focus-visible {
-    outline: 2px solid #596656;
-    outline-offset: 3px;
-}
-/* image upload layout */
-.dashboard-edit input[type="file"] {
-    background-color: #fff;
-    cursor: pointer;
-}
-.product-image-preview {
-    width: 150px;
-    height: 150px;
-    object-fit: contain;
-    border-radius: 8px;
-    background-color: #fff;
-    padding: 0.5rem;
-}
-/* admin products page */
-.admin-products-page {
-    margin: 1rem 2rem;
-}
-/* add product link */
-.admin-product-actions {
-    border-radius: 5px;
-    border: 1px solid #fff;
-    background-color: #596656;
-    width: clamp(200px, 22vw, 325px);
-    padding: 0.5rem;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.169);
-    margin: 1rem 0;
-}
-.button {
-    color: #fff;
-    background-color: #596656;
-    padding: 0.5rem;
-    text-decoration: none;
-    border: none;
-    border-radius: 5px;
-    margin: 20px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.169);
-}
-.admin-product-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    align-items: stretch;
-}
-.admin-product-card {
-    flex: 1 1 300px;
-    min-width: 0;
-    box-sizing: border-box;
-    gap: 1rem;
-}
-.admin-product-main {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-}
-.admin-product-image {
-    width: 90px;
-    height: 90px;
-    flex-shrink: 0;
-}
-.admin-product-image img {
-    width: 80%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 6px;
-}
-.admin-product-info {
-    flex: 1;
-    min-width: 0;
-}
-.admin-products-controls {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 0.75rem;
-}
-/* styling for quantity */
-.stock-status {
-    font-weight: 600;
-}
-.in-stock {
-    color: green;
-}
-.low-stock {
-    color: darkorange;
-}
-.out-of-stock {
-    color: crimson;
-}
 
-/* EMPLOYEE DASHBOARD STYLING */
-.management-table-wrapper {
-    width: 100%;
-    max-width: 700px;
-    margin: 8rem auto;
-    overflow-x: auto;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-}
-.management-table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
 
-    th,
-    td {
-        padding: 1rem;
-        border-bottom: 1px solid #ddd;
-    }
-    th {
-        background-color: #3f4d3c;
-        color: #fff;
-        font-weight: 600;
-    }
 
-    tbody tr:nth-child(even) {
-        background-color: #f5f5f5;
-    }
-
-    tbody tr:hover {
-        background-color: #eee;
-    }
-
-    tbody tr:last-child td {
-        border-bottom: none;
-    }
-}
-.employee-add-section {
-    width: 100%;
-    max-width: 700px;
-    margin: 2rem auto;
-    box-sizing: border-box;
-    padding: 1px solid #ddd;
-    border-radius: 8px;
-
-    select {
-        width: 100%;
-        padding: 0.75rem;
-        border: 1px solid #ddd;
-        border-radius: 5px;
-        box-sizing: border-box;
-    }
-
-    h2 {
-        margin-bottom: 1rem;
-    }
-}
-
-.remove-employee-btn {
-    background-color: #596656;
-    color: #fff;
-    padding: 0.5rem 1rem;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-
-    :hover {
-        background-color: #8994876e;
-        color: #596656;
-    }
-}
 /* this is to center the <p> in the /my-messages.ejs header */
-.pp {
+/* .pp {
     text-align: center;
-}
+}  */
+

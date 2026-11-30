@@ -1,5 +1,4 @@
-
-import * as cartModel from '../models/cartModel.js';
+import * as cartUtils from '../utils/cartUtils.js';
 import * as reservationModel from '../models/reservationModel.js';
 
 // display cart page
@@ -22,9 +21,9 @@ export const getCart = async (req, res, next) => {
         );
 
         res.json({
-            items, 
-            count: cartModel.getCartItemCount(items),
-            total: cartModel.getCartTotal(items)
+            items,
+            count: cartUtils.getCartItemCount(items),
+            total: cartUtils.getCartTotal(items)
         });
     } catch (err) {
         console.error(err);

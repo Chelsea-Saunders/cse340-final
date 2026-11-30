@@ -108,7 +108,7 @@
     transform: scale(1.1);
 }
 .cart-item-controls button:focus-visible,
-[data-clear-cart]:focus-visible
+[data-clear-cart]:focus-visible,
 .checkout-button:focus-visible {
     outline: 2px solid #596656;
     outline-offset: 3px;
@@ -119,25 +119,6 @@
     text-align: center;
     padding: clamp(1rem, 4vw, 3rem);
     color: #596656;
-}
-/* continue shopping */
-.continue-shopping {
-    display: block;
-    text-align: center;
-    margin: 2rem auto;
-    color: #596656;
-    text-decoration: none;
-    font-weight: 500;
-}
-
-.reservation-timer {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: #287a3d;
-    font-variant-numeric: tubular-nums;
-}
-.reservatin-timer.reservation-warning {
-    color: #c62828;
 }
 
 @media(max-width: 400px) {

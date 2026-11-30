@@ -1,36 +1,34 @@
 import pool from '../db/pgSQL.js';
 
-// find user by email
+// ==========
+// LOCAL AUTH
+// ==========
 export const getUserByEmail = async (email) => {
-    const query = `
-    SELECT id, name, email, password_hash, role
-    FROM users
-    WHERE LOWER(email) = LOWER($1)
-    LIMIT 1
-    `;
-
-    const result = await pool.query(query, [email]);
+    const result = await pool.query(
+        `SELECT id, name, email, password_hash, role
+        FROM users
+        WHERE LOWER(email) = LOWER($1)
+        LIMIT 1`,
+        [email]
+    );
 
     return result.rows[0] || null;
 };
 
-// create new user
 export const createUser = async (name, email, passwordHash) => {
-    const query = `
-    INSERT INTO users (name, email, password_hash)
-    VALUES ($1, $2, $3)
-    RETURNING id, name, email, role
-    `;
-
-    const result = await pool.query(query, [
-        name, 
-        email, 
-        passwordHash
-    ]);
+    const result = await pool.query(
+        `INSERT INTO users (name, email, password_hash)
+        VALUES ($1, $2, $3)
+        RETURNING id, name, email, role`,
+        [name, email, passwordHash]
+    );
 
     return result.rows[0];
 };
 
+// ============
+// GOOGLE AUTH
+// ============
 export const getUserByGoogleId = async (googleId) => {
     const result = await pool.query(
         `SELECT id, name, email, role
@@ -53,6 +51,9 @@ export const createGoogleUser = async (name, email, googleId) => {
     return result.rows[0];
 };
 
+// ============
+// USER PROFILE
+// ============
 export const getUserProfile = async (userId) => {
 
     const result = await pool.query(
@@ -81,6 +82,10 @@ export const updateUserName = async (userId, name) => {
         return result.rows[0];
 };
 
+
+// ===================
+// PASSWORD MANAGEMENT
+// ===================
 export const getUserPassword = async (userId) => {
     const result = await pool.query(
             `SELECT password_hash
@@ -103,6 +108,9 @@ export const updateUserPassword = async (userId, newHash) => {
         return result.rowCount === 1;
 }
 
+// ================
+// ROLE MANAGEMENT
+// ================
 export const getUserByRole = async (role) => {
     const result = await pool.query(
             `SELECT id, name, email, role
@@ -113,6 +121,17 @@ export const getUserByRole = async (role) => {
         );
 
     return result.rows;
+}
+
+export const getUserRole = async (userId) => {
+    const result = await pool.query(
+            `SELECT role 
+            FROM users 
+            WHERE id = $1`, 
+            [userId]
+        );
+
+        return result.rows[0]?.role || null;
 }
 
 export const updateUserRole = async (
@@ -129,15 +148,4 @@ export const updateUserRole = async (
         [newRole, userId, currentRole]
     );
     return result.rowCount === 1;
-}
-
-export const getUserRole = async (userId) => {
-    const result = await pool.query(
-            `SELECT role 
-            FROM users 
-            WHERE id = $1`, 
-            [userId]
-        );
-
-        return result.rows[0]?.role || null;
 }

@@ -113,3 +113,33 @@ export const getProductsByCategory = async (category) => {
     const result = await pool.query(sql, [category]);
     return result.rows;
 };
+
+export const getInventory = async () => {
+    const result = await pool.query(
+        `SELECT
+            p.id,
+            p.name,
+            p.category,
+            p.image_sm,
+            p.price,
+            p.stock_quantity,
+            COALESCE(r.reserved_quantity, 0)::integer
+                AS reserved_quantity,
+            GREATEST(
+                p.stock_quantity - COALESCE(r.reserved_quantity, 0),
+                0
+            )::integer AS available_quantity
+        FROM products p
+            LEFT JOIN (
+                SELECT
+                    product_id,
+                    SUM(quantity) AS reserved_quantity
+                FROM inventory_reservations
+                WHERE expires_at > NOW()
+                GROUP BY product_id
+        ) r ON r.product_id = p.id
+         ORDER BY p.name ASC, p.id ASC`
+    );
+
+    return result.rows;
+};

@@ -1,10 +1,16 @@
+import {
+    normalizeName,
+    normalizeEmail,
+    isValidName,
+    isValidEmail
+} from '../utils/validationUtils.js';
 
 export const validateContactResponse = (req, res, next) => {
-    const { response } = req.body;
+    const response = req.body?.response;
 
     if (
-        typeof response !== 'string' || 
-        !response.trim() || 
+        typeof response !== 'string' ||
+        !response.trim() ||
         response.trim().length > 5000
     ) {
         return res.status(400).send('Invalid response');
@@ -14,38 +20,37 @@ export const validateContactResponse = (req, res, next) => {
     next();
 };
 
+// contact form
 export const validateContactSubmission = (req, res, next) => {
-    const { name, email, subject, message } = req.body ?? {};
+    const { 
+        name,
+        email,
+        subject,
+        message
+    } = req.body ?? {};
+
+    const cleanName = normalizeName(name);
+    const cleanEmail = normalizeEmail(email);
+
+    const cleanSubject = typeof subject === 'string'
+        ? subject.trim()
+        : '';
+
+    const cleanMessage = typeof message === 'string'
+        ? message.trim()
+        : '';
 
     if (
-        typeof name !== 'string' ||
-        typeof email !== 'string' ||
-        typeof subject !== 'string' ||
-        typeof message !== 'string'
-    ) {
-        return res.status(400).send('Invalid form submission');
-    }
-
-    const cleanName = name.trim();
-    const cleanEmail = email.trim();
-    const cleanSubject = subject.trim();
-    const cleanMessage = message.trim();
-
-    if (
-        !cleanName ||
-        !cleanEmail ||
+        !isValidName(cleanName) ||
+        !isValidEmail(cleanEmail) ||
         !cleanSubject ||
-        !cleanMessage ||
-        cleanName.length > 100 ||
-        cleanEmail.length > 255 ||
         cleanSubject.length > 150 ||
-        cleanMessage.length > 5000 
+        !cleanMessage ||
+        cleanMessage.length > 5000
     ) {
-        return res.status(400).send('invalid contact information');
-    }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
-        return res.status(400).send('Invalid email address');
+        return res.status(400).send(
+            'invalid contact information'
+        );
     }
 
     req.body.name = cleanName;
@@ -53,5 +58,5 @@ export const validateContactSubmission = (req, res, next) => {
     req.body.subject = cleanSubject;
     req.body.message = cleanMessage;
 
-    next();
-}
+    return next();
+};

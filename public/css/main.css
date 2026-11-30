@@ -1,14 +1,31 @@
+/* global styles/reusable components */
+@import url('./base.css');
+@import url('./components.css');
 @import url('./headerFooter.css');
+
+/* public pages */
 @import url('./index.css');
 @import url('./about.css');
-@import url('./photography.css');
-@import url('./leather.css');
-@import url('./shop-all.css');
-@import url('./screen-prints.css');
+@import url('./shop.css');
 @import url('./item-details.css');
+@import url('./contact.css');
+
+/* shipping/orders */
 @import url('./cart.css');
+@import url('./checkout.css');
+@import url('./myOrders.css');
+
+/* authentication / account */
 @import url('./auth.css');
 @import url('./dashboard.css');
+@import url('./profile.css');
+
+/* admin */
+@import url('./productManagement.css');
+@import url('./employeeManagement.css');
+@import url('./inventory.css');
+@import url('./storeOverview.css');
+@import url('./orderManagement.css');
+
+/* errors */
 @import url('./error.css');
-@import url('./checkout.css');
-@import url('./contact.css');

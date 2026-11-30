@@ -1,0 +1,74 @@
+.store-summary {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    width: clamp(280px, 75%, 1000px);
+    max-width: 700px;
+    margin: 2rem auto;
+
+    .account-card {
+        flex: 1 1 100%;
+        min-width: 0;
+        max-width: none;
+        text-align: center;
+    }
+
+    h2 {
+        font-size: 1rem;
+        text-align: center;
+    }
+
+    p {
+        font-size: 2rem;
+        font-weight: bold;
+        margin: 0.5rem 0;
+    }
+}
+
+.store-heading {
+    text-align: center;
+    margin: 2rem 0 1rem;
+}
+
+.store-note {
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.order-status-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: clamp(280px, 75%, 1000px);
+    max-width: 700px;
+    margin: 2rem auto;
+}
+
+.order-status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #eaefe76a;
+    border: 1px solid #fff;
+    border-radius: 8px;
+    text-transform: capitalize;
+}
+
+.admin-store-page .management-table-wrapper {
+    max-width: 1000px;
+    margin: 2rem auto;
+}
+
+.store-quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem auto;
+
+    .button {
+        margin: 0;
+        text-align: center;
+    }
+}

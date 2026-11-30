@@ -1,4 +1,4 @@
-import * as cartModel from '../models/cartModel.js';
+import * as cartUtils from '../utils/cartUtils.js';
 import * as reservationModel from '../models/reservationModel.js';
 
 // make cart count accessable to ejs
@@ -7,7 +7,7 @@ export const addCartLocals = async (req, res, next) => {
         const items = await reservationModel.getCartItems(
             req.sessionID
         );
-        res.locals.cartCount = cartModel.getCartItemCount(items);
+        res.locals.cartCount = cartUtils.getCartItemCount(items);
         next();
     } catch (err) {
         next(err);

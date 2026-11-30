@@ -1,30 +1,38 @@
 import { Router } from 'express';
 
 import {
-    showRegister, 
-    showLogin, 
+    showRegister,
+    showLogin,
     register,
     login,
-    logout, 
-    startGoogleLogin, 
-    googleCallback
+    logout
 } from '../controllers/authControllers.js';
+
+import {
+    startGoogleLogin,
+    googleCallback
+} from '../controllers/googleAuthController.js';
+
+import {
+    validateRegister,
+    validateLogin
+} from '../middleware/authValidation.js';
 
 const router = Router();
 
-// register page/form
+// REGISTRATION
 router.get('/register', showRegister);
-router.post('/register', register);
+router.post('/register', validateRegister, register);
 
-// login
+// LOGIN
 router.get('/login', showLogin);
-router.post('/login', login);
+router.post('/login', validateLogin, login);
 
-// google login
+// GOOGLE LOGIN
 router.get('/google', startGoogleLogin);
 router.get('/google/callback', googleCallback);
 
-// logout
+// LOGOUT
 router.post('/logout', logout);
 
 export default router;

@@ -14,7 +14,7 @@ import authRoutes from './src/routes/authRoutes.js';
 import checkoutRoutes from './src/routes/checkoutRoutes.js';
 import dashboardRoutes from './src/routes/dashboardRoutes.js';
 import { addCartLocals } from './src/middleware/cartMiddleware.js';
-import { addLocalVariables } from './src/middleware/global.js';
+import { addLocalVariables } from './src/middleware/localMiddleware.js';
 import contactRoutes from './src/routes/contactRoutes.js';
 
 const __filename = fileURLToPath(import.meta.url);

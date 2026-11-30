@@ -1,9 +1,11 @@
-
 import * as orderModel from '../models/orderModel.js';
 import * as reservationModel from '../models/reservationModel.js';
-import * as cartModel from '../models/cartModel.js';
+import * as cartUtils from '../utils/cartUtils.js';
+
+import { parseInteger } from '../utils/validationUtils.js';
 import { randomUUID } from 'node:crypto';
 
+// SHOW CHECKOUT PAGE
 export const showCheckout = async (req, res, next) => {
     try {
         const items = await reservationModel.getCartItems(
@@ -16,17 +18,11 @@ export const showCheckout = async (req, res, next) => {
         }
 
         // calculate total at checkout
-        const total = cartModel.getCartTotal(items);
+        const total = cartUtils.getCartTotal(items);
 
         // store a snapshot of customer's reviewed cart
-        req.session.checkoutSnapshot = items.map(item => ({
-            reservationId: String(item.reservationId),
-            productId: item.id, 
-            quantity: item.quantity,
-            price: item.price,
-            name: item.name,
-            expiresAt: new Date(item.expiresAt).toISOString()
-        }));
+        req.session.checkoutSnapshot = 
+            cartUtils.createCartSnapshot(items);
 
         req.session.checkoutToken = randomUUID();
 
@@ -42,57 +38,38 @@ export const showCheckout = async (req, res, next) => {
     }
 };
 
+// PLACE ORDER
 export const placeOrder = async (req, res, next) => {
     try {
-        const { checkoutToken } = req.body;
-        
-        if (
-            typeof checkoutToken !== 'string' || 
-            !req.session.checkoutToken ||
-            checkoutToken !== req.session.checkoutToken ||
-            !Array.isArray(req.session.checkoutSnapshot) ||
-            req.session.checkoutSnapshot.length === 0 
-        ) {
-            return res.status(409).send(
-                'Your checkout session has changed. Please review your cart and try again'
-            );
-        }
-        const { fullName, address, city, state, zip } = req.body;
+        const { 
+            fullName,
+            address,
+            city,
+            state,
+            zip
+        } = req.body;
 
-        // validate shipping info
-        const fields = [fullName, address, city, state, zip];
-
-        if (
-            fields.some(value => 
-                typeof value !== 'string' || !value.trim()
-            ) ||
-            fullName.trim().length > 100 ||
-            address.trim().length > 255 ||
-            city.trim().length > 100 ||
-            state.trim().length > 100 ||
-            zip.trim().length > 20
-        ) {
-            return res.status(400).send(
-                'Please provide valid shipping information.'
-            );
-        }
-
-        // save order and items in one transaction
         const orderId = await orderModel.createOrder(
             {
                 userId: req.session.user.id,
-                fullName: fullName.trim(),
-                address: address.trim(),
-                city: city.trim(),
-                state: state.trim(),
-                zip: zip.trim()
+                fullName,
+                address,
+                city,
+                state,
+                zip
             },
             req.sessionID,
             req.session.checkoutSnapshot
         );
 
+        // remove completed checkout info
+        delete req.session.checkoutToken;
+        delete req.session.checkoutSnapshot;
+
         //clear cart after order is saved
-        return res.redirect(`/checkout/confirmation/${orderId}`);
+        return res.redirect(
+            `/checkout/confirmation/${orderId}`
+        );
 
     } catch (err) {
         // expected checkout  errors
@@ -108,9 +85,13 @@ export const placeOrder = async (req, res, next) => {
 // confirmation controller
 export const showConfirmation = async (req, res, next) => {
     try {
-        const orderId = Number(req.params.orderId);
+        const orderId = parseInteger(
+            req.params.orderId,
+            1,
+            2147483647
+        );
 
-        if (!Number.isInteger(orderId) || orderId < 1) {
+        if (orderId === null) {
             return res.status(404).send('Order not found');
         }
 
@@ -119,7 +100,7 @@ export const showConfirmation = async (req, res, next) => {
             req.session.user.id
         );
 
-        if(!order) {
+        if (!order) {
             return res.status(404).send('Order not found');
         }
 
@@ -133,29 +114,25 @@ export const showConfirmation = async (req, res, next) => {
     }
 };
 
+// CUSTOMER HISTORY
 export const showMyOrders = async (req, res, next) => {
     try {
-        const userId = req.session.user.id;
-
-        const orders = await orderModel.getOrderByUserId(userId);
-
-        const orderWithItems = await Promise.all(
-            orders.map(async (order) => {
-                const items = await orderModel.getOrderItems(order.id);
-
-                return {
-                    ...order, 
-                    items
-                };
-            })
+        const orders = await orderModel.getOrderByUserId(
+            req.session.user.id
         );
 
-        res.render('checkout/my-orders', {
+        const orderWithItems = await Promise.all(
+            orders.map(async order => ({
+                ...order,
+                items: await orderModel.getOrderItems(order.id)
+            }))
+        );
+
+        res.render('users/my-orders', {
             title: 'My Orders', 
             orders: orderWithItems
         });
     } catch (err) {
-        console.error('My orders error:', err);
-        next(err);
+        return next(err);
     }
 };

@@ -237,3 +237,21 @@ export const clearReservations = async (sessionId) => {
         [sessionId]
     );
 };
+
+// keep active session id after login
+export const transferReservations = async (
+    oldSessionId, 
+    newSessionId
+) => {
+    if (oldSessionId === newSessionId) {
+        return;
+    }
+
+    await pool.query(
+        `UPDATE inventory_reservations
+        SET session_id = $1
+        WHERE session_id = $2
+            AND expires_at > clock_timestamp()`,
+        [newSessionId, oldSessionId]
+    );
+};

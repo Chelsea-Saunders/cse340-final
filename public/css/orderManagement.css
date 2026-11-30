@@ -1,0 +1,16 @@
+.admin-orders-page {
+    width: 95%;
+    max-width: 1400px;
+    margin: 2rem auto;
+
+    
+
+    .order-items {
+        margin: 0;
+        padding-left: 1rem;
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+    }
+}

@@ -1,0 +1,78 @@
+<%- include('../partials/header') %>
+
+<main class="account-dashboard-page admin-orders-page">
+    <h1><%= title %></h1>
+
+    <p class="welcome-p">View and manage customer orders</p>
+
+    <% if (orders.length === 0) { %> 
+        <p>No customer orders found.</p>
+    <% } else { %>
+        <div class="management-table-wrapper">
+            <table class="management-table">
+                <thead>
+                    <tr>
+                        <th>Order</th>
+                        <th>Date</th>
+                        <th>Customer</th>
+                        <th>Shipping Address</th>
+                        <th>Items</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <% orders.forEach(order => { %>
+                    <tr>
+                        <td>#<%= order.id %></td>
+
+                        <td>
+                            <%= new Date(order.created_at).toLocaleDateString() %>
+                        </td>
+
+                        <td>
+                            <p><%= order.full_name %></p>
+                            <p><%= order.email %></p>
+                        </td>
+
+                        <td>
+                            <p><%= order.address %></p>
+                            <p>
+                                <%= order.city %>
+                                <%= order.state %>
+                                <%= order.zip %>
+                            </p>
+                        </td>
+
+                        <td>
+                            <ul class="order-items">
+                                <% order.items.forEach(item => { %>
+                                    <li>
+                                        <%= item.product_name %>
+                                        - Qty: <%= item.quantity %>
+                                    </li>
+                                <% }); %>
+                            </ul>
+                        </td>
+
+                        <td>
+                            $<%= Number(order.total).toFixed(2) %>
+                        </td>
+
+                        <td>
+                            <%= order.status %>
+                        </td>
+                    </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+        <% } %>
+
+        <a href="/dashboard" class="continue=shopping">
+            Back to Dashboard
+        </a>
+</main>
+
+<%- include('../partials/footer') %>

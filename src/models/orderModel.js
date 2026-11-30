@@ -1,5 +1,5 @@
 import pool from '../db/pgSQL.js';
-import * as cartModel from './cartModel.js';
+import * as cartUtils from '../utils/cartUtils.js';
 
 // checkout validation (helps distinguish expected checkout problems from unexpected database or server errors)
 export class CheckoutError extends Error {
@@ -34,7 +34,7 @@ export const createOrder = async (order, sessionId, checkoutSnapshot) => {
 
         const productIds = reservationResult.rows.map(
             row => row.product_id
-        )
+        );
 
         // lock reserved products in consistent ID order
         const productResult = await client.query(
@@ -107,14 +107,7 @@ export const createOrder = async (order, sessionId, checkoutSnapshot) => {
         });
 
         // build a snapshot
-        const databaseSnapshot = items.map(item => ({
-            reservationId: String(item.reservationId),
-            productId: item.id,
-            quantity: item.quantity,
-            price: item.price,
-            name: item.name,
-            expiresAt: new Date(item.expiresAt).toISOString()
-        }));
+        const databaseSnapshot = cartUtils.createCartSnapshot(items);
 
         if (
             !Array.isArray(checkoutSnapshot) || 
@@ -131,7 +124,7 @@ export const createOrder = async (order, sessionId, checkoutSnapshot) => {
                 (a, b) => a.productId - b.productId
             );
 
-        const sortedDataSnapshot = [
+        const sortedDatabaseSnapshot = [
             ...databaseSnapshot].sort(
                 (a, b) => a.productId - b.productId
             );
@@ -139,10 +132,10 @@ export const createOrder = async (order, sessionId, checkoutSnapshot) => {
         // verify cart matches what customer reviewed
         if (
             JSON.stringify(sortedCheckoutSnapshot) !==
-            JSON.stringify(sortedDataSnapshot)
+            JSON.stringify(sortedDatabaseSnapshot)
         ) {
             throw new CheckoutError(
-                'Your cart has changed. Please reveiw your cart before placing your order.'
+                'Your cart has changed. Please review your cart before placing your order.'
             );
         }
 
@@ -168,7 +161,7 @@ export const createOrder = async (order, sessionId, checkoutSnapshot) => {
         }
 
         // calculate order total with database prices
-        const total = cartModel.getCartTotal(items);
+        const total = cartUtils.getCartTotal(items);
 
         if (!Number.isFinite(total) || total < 0 || total > 99999999.99) {
             throw new CheckoutError(
@@ -296,11 +289,11 @@ export const getOrderById = async (orderId, userId) => {
     return result.rows[0] || null;
 };
 
-// get customers orders
-export const getOrderByUserId = async (userId) => {
+// customer order history
+export const getOrderByUserId= async (userId) => {
     const result = await pool.query(
         `SELECT
-            id, 
+            id,
             total,
             status,
             created_at
@@ -308,6 +301,30 @@ export const getOrderByUserId = async (userId) => {
         WHERE user_id = $1
         ORDER BY created_at DESC, id DESC`,
         [userId]
+    );
+
+    return result.rows;
+};
+
+// get all orders for admin
+export const getAllOrders = async () => {
+    const result = await pool.query(
+        `SELECT
+            o.id,
+            o.user_id,
+            o.full_name,
+            o.address,
+            o.city,
+            o.state,
+            o.zip,
+            o.total,
+            o.status,
+            o.created_at,
+            u.email
+        FROM orders o
+            INNER JOIN users u 
+                ON u.id = o.user_id
+        ORDER BY o.created_at DESC, o.id DESC`
     );
 
     return result.rows;

@@ -1,0 +1,126 @@
+<%- include('../partials/header') %>
+
+<main class="account-dashboard-page employee-dashboard">
+    <h1><%= title %></h1>
+
+    <p class="welcome-p">
+        Monitor your store's performance and activity
+    </p>
+
+    <h2 class="store-heading">Store Management</h2>
+
+    <section class="store-summary">
+        <div class="account-card">
+            <h2>Total Order Value</h2>
+            <p>$<%= Number(summary.total_order_value).toFixed(2) %></p>
+        </div>
+
+        <div class="account-card">
+            <h2>Total Customers</h2>
+            <p><%= summary.total_customers %></p>
+        </div>
+
+        <div class="account-card">
+            <h2>Total Products</h2>
+            <p><%= summary.total_products %></p>
+        </div>
+
+        <div class="account-card">
+            <h2>Pending Orders</h2>
+            <p><%= summary.pending_orders %></p>
+        </div>
+
+        <div class="account-card">
+            <h2>Pending Messages</h2>
+            <p><%= summary.pending_messages %></p>
+        </div>
+
+    </section>
+
+    <p class="store-note">
+        Order values exclude cancelled orders and do not represent collected payments.
+    </p>
+
+    <h2 class="store-heading">Order Status Breakdown</h2>
+
+    <section class="order-status-summary">
+        <% const statuses = [
+            'pending',
+            'processing',
+            'shipping',
+            'delevered',
+            'cancelled'
+        ]; %>
+
+        <% statuses.forEach(status => { %> 
+            <% const record = orderStatuses.find(
+                item => item.status === status
+            ); %>
+
+            <div class="order-status-row">
+                <span><%= status %></span>
+                <strong><%= record ? record.order_count : 0 %></strong>
+            </div>
+        <% }); %>
+    </section>
+
+    <h2 class="store-heading">Recent Orders</h2>
+
+    <% if (recentOrders.length === 0) { %>
+        <p class="welcome-p">No orders have been placed yet</p>
+    <% } else { %>
+        <div class="management-table-wrapper">
+            <table class="management-table">
+                <thead>
+                    <tr>
+                        <th>Order</th>
+                        <th>Date</th>
+                        <th>Customer</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <% recentOrders.forEach(order => { %>
+                        <tr>
+                            <td>#<%= order.id %></td>
+                            <td>
+                                <%= new Date(order.created_at).toLocaleDateString() %>
+                            </td>
+                            <td><%= order.full_name %></td>
+                            <td><%= Number(order.total).toFixed(2) %></td>
+                            <td><%= order.status %></td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    <% } %>
+
+    <h2 class="store-heading">Quick Links</h2>
+
+    <section class="store-quick-links">
+        <a href="/dashboard/orders" class="button">
+            Manage Orders
+        </a>
+
+        <a href="/dashboard/products" class="button">
+            Manage Products
+        </a>
+
+        <a href="/dashboard/inventory" class="button">
+            Inventory
+        </a>
+
+        <a href="/dashboard/contact-messages" class="button">
+            Contact Messages
+        </a>
+    </section>
+
+    <a href="/dashboard" class="continue-shopping">
+        Back to Dashboard
+    </a>
+</main>
+
+<%- include('../partials/footer') %>

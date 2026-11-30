@@ -15,14 +15,18 @@
             >
         </label>
 
-        <label for="category">
-            Category
-            <select id="category" name="category" required>
-                <% ['leather', 'photography', 'screen-prints'].forEach(cat => { %>
-                    <option value="<%= cat %>" <%= product && product.category === cat ? 'selected' : '' %>><%= cat %></option>
-                <% }) %>
-            </select>
-        </label>
+        <label for="category">Category</label>
+        <select id="category" name="category" required>
+            <% ['leather', 'photography', 'screen-prints'].forEach(category => { %>
+                <option 
+                    value="<%= category %>" 
+                    <%= product?.category === category ? 'selected' : '' %>
+                >
+                    <%= category %>
+                </option>
+            <% }); %>
+        </select>
+        
 
         <label for="description">
             Description

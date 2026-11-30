@@ -30,3 +30,55 @@ export const submitContact = async (req, res, next) => {
         return next(err);
     }
 };
+
+export const showContactMessages = async (req, res, next) => {
+    try {
+        const messages = await contactModel.getAllContactMessages();
+
+        res.render('contact/contact-responses', {
+            title: 'Contact Messages', 
+            user: req.session.user,
+            messages
+        });
+    } catch (err) {
+        return next(err);
+    }
+};
+
+export const respondToContactMessage = async (req, res, next) => {
+    try {
+        const updated = await contactModel.respondToMessage(
+            req.validatedId,
+            req.body.response,
+            req.session.user.id
+        );
+        if(!updated) {
+            return res.status(400).send(
+                'Unable to respond to message'
+            );
+        }
+
+        return res.redirect('/dashboard/contact-messages');
+
+    } catch (err) {
+        return next(err);
+    }
+};
+
+export const showMyMessages = async (req, res, next) => {
+    try {
+        const messages = 
+            await contactModel.getContactMessagesByUserId(
+                req.session.user.id
+            );
+
+        res.render('users/my-messages', {
+            title: 'My Messages',
+            user: req.session.user,
+            messages
+        });
+        
+    } catch (err) {
+        return next(err);
+    }
+};
