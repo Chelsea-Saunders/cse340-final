@@ -63,18 +63,3 @@ export const removeFromCart = (cart, productId) => {
 export const clearCart = () => {
     return [];
 };
-
-
-
-// 15 minute cart reservation
-// export const getReservationQuantity = async (productId) => {
-//     const result = await pool.query(
-//         `SELECT COALESCE(SUM(quantity), 0)::integer AS reserved
-//         FROM inventory_reservations
-//         WHERE product_id = $1
-//             AND expires_at > now()`,
-//         [productId]
-//     );
-
-//     return result.rows[0].reserved;
-// };

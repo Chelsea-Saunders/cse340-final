@@ -15,6 +15,9 @@
 
             <li>
                 <form method="POST" action="/auth/logout" class="logout-form">
+
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    
                     <button type="submit" class="logout-form-button">Logout</button>
                 </form>
             </li>

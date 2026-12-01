@@ -146,3 +146,22 @@ a.account-card {
         color: #c62828;
     }
 }
+.checkout-page,
+.my-orders-page {
+    width: clamp(280px, 70%, 750px);
+    max-width: 90%;
+    margin: clamp(1rem, 3vw, 2rem) auto;
+    padding: 0 clamp(1rem, 3vw, 2rem);
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.checkout-form,
+.order-card,
+.order-confirmation {
+    border-block: 2px solid var(--border-light);
+    padding: clamp(1rem, 3vw, 2rem) 0;
+    margin: clamp(1rem, 3vw, 2rem) 0;
+}

@@ -9,6 +9,8 @@
 <% } %>
 
 <form method="POST" action="/auth/login" class="form-card login-form">
+
+    <input type="hidden" name="_csrf" value="<%= locals.csrfToken || '' %>">
     
     <!-- Email field -->
     <div class="form-group">
@@ -43,20 +45,18 @@
     <div class="form-footer">
 
         <div class="social-login">
-            <p>Or click here to</p>
-
             <a href="/auth/google" class="google-login-button">
                 Login with Google
             </a>
         </div>
 
         
-        <p>
+        <div class="new-user">
             New user? 
-            <a href="/auth/register">
+            <a href="/auth/register" >
                 Create an account
             </a>
-        </p>
+        </div>
     </div>
 </form>
 

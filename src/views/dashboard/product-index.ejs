@@ -4,6 +4,9 @@
     <h1><%= title %></h1>
 
     <form action="<%= product ? '/dashboard/edit/' + product.id : '/dashboard/add' %>" method="POST">
+
+        <input type="hidden" name="_csrf" value="<%= locals.csrfToken || '' %>">
+        
         <label for="name">
             Name
             <input 

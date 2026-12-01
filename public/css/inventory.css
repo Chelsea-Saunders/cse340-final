@@ -4,12 +4,21 @@
     flex-wrap: wrap;
     gap: 1rem;
     margin: 2rem 0;
+    justify-content: center;
+    align-items: center;
 
     .account-card {
         flex: 1 1 100%;
         min-width: 0;
-        box-sizing: border-box;
         text-align: center;
+    }
+
+    @media (min-width: 500px) {
+        flex: 1 1 calc(50% - 0.5rem);
+    }
+
+    @media (min-width: 900px) {
+       flex: 1 1 calc(25% - 0.75rem);
     }
 
     h2 {
@@ -20,7 +29,7 @@
 
     p {
         font-size: 2rem;
-        font-weight: bold;
+        font-weight: 700;
         margin: 0.5rem 0;
     }
 }
@@ -40,18 +49,24 @@
     vertical-align: middle;
 }
 
-.admin-inventory-page .management-table-wrapper {
-    overflow-x: auto;
-}
+.account-dashboard-page.admin-inventory-page {
+    width: 95%;
+    max-width: none;
+    margin: 0 auto;
 
-@media (max-width: 768px) {
-    .inventory-summary .account-card {
-        flex: 1 1 calc(50% - 0.5rem);
+    @media (min-width: 901px) {
+        width: 98%;
     }
-}
 
-@media (min-width: 769px) {
-    .inventory-summary .account-card {
-        flex: 1 1 calc(25% - 0.75rem);
+    .management-table-wrapper {
+        width: 100%;
+        max-width: none;
+        border-collapse: collapse;
+
+        th, 
+        td {
+            padding: 0.75rem;
+            vertical-align: middle;
+        }
     }
 }

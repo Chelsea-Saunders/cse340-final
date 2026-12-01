@@ -1,16 +1,81 @@
+.checkout-form,
+.order-confirmation {
+    width: clamp(280px, 100%, 800px);
+    max-width: 100%;
+    margin: 2rem auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.checkout-form {
+    gap: 0.75rem;
+
+    label {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        font-weight: 500;
+    }
+
+    input {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid var(--border-light);
+        border-radius: var(--radius-sm);
+        font: inherit;
+
+        &:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+    }
+
+    button {
+        align-self: flex-end;
+        background-color: var(--primary-light);
+        padding: 0.5rem 1rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--accent-border);
+        font-weight: 500;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition:
+            background-color var(--transition-fast),
+            transform var(--transition-fast);
+
+        &:hover {
+            background-color: var(--primary-hover);
+            transform: scale(1.1);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 3px;
+        }
+        &:hover {
+            transform: none;
+        }
+    }
+}
+
+.p {
+    text-align: center;
+    padding: 0;
+    margin: 0;
+}
 
 .checkout-summary {
-    width: 100%;
-    max-width: 800px;
+    width: clamp(280px, 70%, 750px);
+    max-width: 90%;
     margin: 2rem auto;
     padding: 1rem;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border-color);
     border-radius: 8px;
 
     h2 {
         margin: 0 0 1.5rem;
         padding-bottom: 1rem;
-        border-bottom: 1px solid #ddd;
+        border-bottom: 1px solid var(--border-color);
     }
 
     .checkout-items {
@@ -19,7 +84,7 @@
         align-items: center;
         gap: 0.75rem;
         padding: 1.25rem 0;
-        border-bottom: 1px solid #ddd;
+        border-bottom: 1px solid var(--border-color);
     }
 
     .checkout-item-img {
@@ -99,4 +164,4 @@
             font-size: 1.5rem;
          }
     }
-}
+} 

@@ -1,8 +1,6 @@
 import pool from '../db/pgSQL.js';
 
-// ==========
 // LOCAL AUTH
-// ==========
 export const getUserByEmail = async (email) => {
     const result = await pool.query(
         `SELECT id, name, email, password_hash, role
@@ -26,9 +24,7 @@ export const createUser = async (name, email, passwordHash) => {
     return result.rows[0];
 };
 
-// ============
 // GOOGLE AUTH
-// ============
 export const getUserByGoogleId = async (googleId) => {
     const result = await pool.query(
         `SELECT id, name, email, role
@@ -51,9 +47,7 @@ export const createGoogleUser = async (name, email, googleId) => {
     return result.rows[0];
 };
 
-// ============
 // USER PROFILE
-// ============
 export const getUserProfile = async (userId) => {
 
     const result = await pool.query(
@@ -83,9 +77,7 @@ export const updateUserName = async (userId, name) => {
 };
 
 
-// ===================
 // PASSWORD MANAGEMENT
-// ===================
 export const getUserPassword = async (userId) => {
     const result = await pool.query(
             `SELECT password_hash
@@ -108,9 +100,7 @@ export const updateUserPassword = async (userId, newHash) => {
         return result.rowCount === 1;
 }
 
-// ================
 // ROLE MANAGEMENT
-// ================
 export const getUserByRole = async (role) => {
     const result = await pool.query(
             `SELECT id, name, email, role

@@ -32,6 +32,8 @@
                                     onsubmit="return confirm('Are you sure you want to remove this employee?');"
                                 >
 
+                                <input type="hidden" name="_csrf" value="<%= locals.csrfToken || '' %>">
+
                                 <button 
                                     type="submit"
                                     class="remove-employee-btn"
@@ -56,6 +58,9 @@
             <p>No eligible customer accounts found.</p>
         <% } else { %>
             <form action="/dashboard/employees/add" method="POST">
+
+                <input type="hidden" name="_csrf" value="<%= locals.csrfToken || '' %>">
+                
                 <div class="form-group">
                     <label 
                         for="userId">

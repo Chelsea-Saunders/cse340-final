@@ -9,36 +9,8 @@
 }
 
 /* Employee dashboard */
-.employee-dashboard .account-card {
-    min-height: 170px;
+.employee-dashboard  {
+    .account-card {
+        min-height: 170px;
+    }
 }
-
-
-/* customer dashboard */
-/* .account-dashboard {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1.5rem;
-    margin: 2rem auto;
-    max-width: 1000px;
-}
-.welcome-p {
-    text-align: center;
-} */
-
-
-
-/* employee dashboard */
-/* .employee-dashboard .account-card {
-    min-height: 170px;
-} */
-
-
-
-
-/* this is to center the <p> in the /my-messages.ejs header */
-/* .pp {
-    text-align: center;
-}  */
-

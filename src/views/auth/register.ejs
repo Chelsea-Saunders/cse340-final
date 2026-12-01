@@ -3,6 +3,9 @@
 <h1><%= title %></h1>
 
 <form method="POST" action="/auth/register" class="form-card">
+
+    <input type="hidden" name="_csrf" value="<%= locals.csrfToken || '' %>">
+    
     <!-- validation errors -->
     <% if (typeof errors !== 'undefined' && errors.length > 0) { %>
 

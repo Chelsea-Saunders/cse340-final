@@ -13,9 +13,13 @@ import cartRoutes from './src/routes/cartRoutes.js';
 import authRoutes from './src/routes/authRoutes.js';
 import checkoutRoutes from './src/routes/checkoutRoutes.js';
 import dashboardRoutes from './src/routes/dashboardRoutes.js';
+import contactRoutes from './src/routes/contactRoutes.js';
 import { addCartLocals } from './src/middleware/cartMiddleware.js';
 import { addLocalVariables } from './src/middleware/localMiddleware.js';
-import contactRoutes from './src/routes/contactRoutes.js';
+import {
+    generateCsrfToken,
+    validateCsrfToken
+} from './src/middleware/csrfMiddleware.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -41,8 +45,17 @@ app.use(session({
     secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
-    cookie: { maxAge: 1000 * 60 * 60 * 24 }
+    cookie: { 
+        maxAge: 1000 * 60 * 60 * 24,
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: process.env.NODE_ENV === 'production'
+    }
 }));
+
+// CSRF PROTECTION
+app.use(validateCsrfToken);
+app.use(generateCsrfToken);
 
 // GLOBAL MIDDLEWARE
 app.use(addLocalVariables);

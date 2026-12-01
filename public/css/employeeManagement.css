@@ -1,6 +1,6 @@
 /* EMPLOYEE DASHBOARD STYLING */
 .remove-employee-btn {
-    background-color: rgb(153, 45, 45);
+    background-color: var(--danger);
     color: #fff;
     padding: 0.5rem 1rem;
     border: none;
@@ -17,7 +17,6 @@
     width: 100%;
     max-width: 700px;
     margin: 2rem auto;
-    box-sizing: border-box;
     padding: 1rem;
     border: 1px solid #ddd;
     border-radius: 8px;
@@ -27,7 +26,6 @@
         padding: 0.75rem;
         border: 1px solid #ddd;
         border-radius: 5px;
-        box-sizing: border-box;
     }
 
     h2 {

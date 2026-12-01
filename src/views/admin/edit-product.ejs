@@ -5,10 +5,14 @@
     <h1><%= title %></h1>
 
     <form 
+        id="product-form"
         action="<%= isEdit ? `/dashboard/edit/${product.id}` : '/dashboard/add' %>" 
         method="POST"
         enctype="multipart/form-data"
     >
+
+    <input type="hidden" name="_csrf" value="<%= locals.csrfToken || '' %>">
+
         <label for="name">
             Name</label>
                 <input 

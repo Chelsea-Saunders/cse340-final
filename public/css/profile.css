@@ -1,65 +1,75 @@
- /* profile page */
+/* Profile page */
 .profile-form {
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
     width: clamp(280px, 70%, 550px);
     max-width: 100%;
-    box-sizing: border-box;
     margin: 2rem auto;
     padding: clamp(1rem, 3vw, 2rem);
-    background-color: #eaefe76a;
-    border: 1px solid #fff;
-    border-radius: 16px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.169);
-}
-.profile-form label {
-    font-weight: 500;
-    margin-top: 0.5rem;
-}
-.profile-form input {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 0.75rem;
-    border: 1px solid lightgray;
-    border-radius: 5px;
-}
-.profile-form input[readonly] {
-    background-color: #f4f4f4;
-    color: #596656;
-}
-.profile-form button {
-    align-self: flex-end;
-    background-color: #8994876e;
-    padding: 0.5rem 1rem;
-    border-radius: 5px;
-    border: 0.5px solid #8994879c;
-    font-weight: 500;
-    font-size: 0.9rem;
-    cursor: pointer;
-}
-.profile-form button:hover {
-    background-color: #7a95769c;
+    background-color: var(--card-background);
+    border: 1px solid var(--background);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+
+    label {
+        font-weight: 500;
+        margin-top: 0.5rem;
+    }
+
+    input {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid var(--border-light);
+        border-radius: var(--radius-sm);
+        font: inherit;
+
+        &[readonly] {
+            background-color: #f4f4f4;
+            color: var(--primary);
+        }
+    }
+
+    button {
+        align-self: flex-end;
+        background-color: var(--primary-light);
+        padding: 0.5rem 1rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--accent-border);
+        font-weight: 500;
+        font-size: 0.9rem;
+        cursor: pointer;
+
+        &:hover {
+            background-color: var(--primary-hover);
+        }
+    }
+
+    button,
+    input {
+        &:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 3px;
+        }
+    }
 }
 
-.profile-form button:focus-visible,
-.profile-form input:focus-visible {
-    outline: 2px solid #596656;
-    outline-offset: 3px;
-}
 .profile-success {
     text-align: center;
-    color: #596656;
+    color: var(--primary);
     font-weight: 600;
 }
+
 .security-message {
     max-width: 550px;
     margin: 2rem auto;
-}
-.security-message a {
-    color: #596656;
-    font-weight: 600;
-}
-.security-message a:hover {
-    text-decoration: underline;
+
+    a {
+        color: var(--primary);
+        font-weight: 600;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
 }

@@ -1,54 +1,54 @@
 .item-detail {
     display: grid;
     grid-template-columns: 1fr;
-    padding: 2rem;
+    padding: clamp(1rem, 4vw, 2rem);
     justify-items: center;
     width: 100%;
     max-width: 1200px;
-    margin: 0 auto;
-    margin-bottom: 8rem;
-    border-top: 2px solid lightgray;
-    border-bottom: 2px solid lightgray;
+    margin: 0 auto 8rem;
+    border-top: 2px solid var(--border-light);
+    border-bottom: 2px solid var(--border-light);
 
     .product-detail-info {
         display: grid;
         padding: 1rem;
         min-width: 0;
-        width: min(70%, 600px);
+        width: min(100%, 600px);
         margin: 0 auto;
     }
 
     img {
         display: block;
         width: 100%;
-        max-width: clamp(250px, 45vw, 600px);
+        max-width: clamp(250px, 35vw, 400px);
         height: auto;
         border-radius: 10px;
-        box-shadow: 5px 5px 10px #6f7364;
+        box-shadow: var(--shadow);
         cursor: pointer;
-        border: 5px solid #8994876e;
+        border: 5px solid var(--primary-light);
         margin: 0 auto;
     }
 
     .price {
         font-size: 1rem;
-        color: black;
+        color: var(--text);
     }
     .description {
-        color: black;
+        color: var(--text);
+        overflow-wrap: anywhere;
     }
 
     input {
         width: 50px;
-        justify-self: right;
-        border-radius: 5px;
-        border: 1px solid lightgray;
+        justify-self: end;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-light);
         padding: 5px;
         background-color: #fffcf9
     }
 
     label {
-        justify-self: right;
+        justify-self: end;
     }
 
     .bottom {
@@ -57,31 +57,27 @@
     }
 
     button {
-        background-color: #8994876e;
-        color: black;
+        background-color: var(--primary-light);
+        color: var(--text);
         cursor: pointer;
-        border-radius: 5px;
+        border-radius: var(--radius-sm);
         padding: 5px;
-        border: 1px solid lightgray;
+        border: 1px solid var(--border-light);
         box-shadow: 2px 2px 5px #6f7364;
-        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        transition: 
+        transform 0.25s ease, 
+        background-color 0.25s ease;
 
         &:hover {
             transform: scale(1.1);
-            background-color: #7a95769c;
+            background-color: var(--primary-hover);
         }
     }
-}
 
-@media (min-width: 900px) {
-    .item-detail {
-        grid-template-columns: 1fr 1fr;
+    @media (min-width: 901px) {
+        grid-template-columns:
+            minmax(0, 1fr) minmax(0, 1fr);
         align-items: center;
         gap: 2rem;
-    }
-    .product-detail-info {
-        width: 100%;
-        max-width: 600px;
-        box-sizing: border-box;
     }
 }

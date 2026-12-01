@@ -1,4 +1,4 @@
-
+import { csrfFetch } from './csrf.js';
 
 export async function cartRequest(endpoint, data) {
     const options = data === undefined
@@ -11,7 +11,7 @@ export async function cartRequest(endpoint, data) {
             body: JSON.stringify(data)
         };
 
-    const response = await fetch (
+    const response = await csrfFetch (
         `/cart${endpoint}`,
         options
     );

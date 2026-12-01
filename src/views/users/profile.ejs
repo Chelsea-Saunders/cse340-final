@@ -10,6 +10,9 @@
     <% } %>
 
     <form action="/dashboard/profile" method="POST" class="profile-form">
+
+        <input type="hidden" name="_csrf" value="<%= locals.csrfToken || '' %>">
+
         <label for="name">Full Name</label>
         <input
             type="text"
@@ -42,6 +45,9 @@
         <form action="/dashboard/security"
             method="POST"
             class="profile-form">
+
+            <input type="hidden" name="_csrf" value="<%= locals.csrfToken || '' %>">
+            
         <label for="currentPassword">
             Current Password
         </label>

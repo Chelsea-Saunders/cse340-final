@@ -8,9 +8,7 @@
     min-height: 60vh;
     padding: 2rem 1rem;
     gap: 1.5rem;
-    transition: background-color 0.2s ease, 
-                transform 0.2s ease, 
-                box-shadow 0.2s ease;
+    
 
     h1 {
         font-size: clamp(2rem, 5vw, 3rem);
@@ -33,25 +31,30 @@
     }
 
     a {
+        display: inline-block;
         font-weight: 600;
         text-decoration: underline;
         color: #6f7364;
         cursor: pointer;
+        transition: transform var(--transition-fast);
+
+        &:hover {
+            transform: translateY(-2px);
+        }
     }
 
-    a:hover {
-        transform: translateY(-2px);
-    }
+     @media (prefers-reduced-motion: reduce) {
+        transition: none;
 
-    details {
-        width: 100%;
-        max-width: 800px;
-        text-align: left;
-    }
+        details {
+            width: 100%;
+            max-width: 800px;
+            text-align: left;
+        }
 
-    pre {
-        white-space: pre-wrap;
-        overflow-wrap: anywhere;
+        pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
     }
 }
-

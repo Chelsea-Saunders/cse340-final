@@ -12,6 +12,9 @@
     <% } else { %>
 
         <form action="/contact" method="POST" class="contact-left">
+
+            <input type="hidden" name="_csrf" value="<%= locals.csrfToken || '' %>">
+
             <div class="contact-left-title">
                 <h2>Get in touch</h2>
                 <hr>
@@ -69,6 +72,7 @@
         </div>
         <div class="chat-body">
             <form id="chat-form">
+                <input type="hidden" name="_csrf" value="<%= locals.csrfToken || '' %>">
                 <label for="chat-message">
                     Hi! Do you have a question or want to special order a product? Let's talk about it!
                 </label>

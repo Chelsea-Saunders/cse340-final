@@ -61,6 +61,9 @@
     </div>
 
     <form action="/checkout" method="POST" class="checkout-form">
+
+        <input type="hidden" name="_csrf" value="<%= locals.csrfToken || '' %>">
+        
         <input type="hidden" name="checkoutToken" value="<%= checkoutToken %>">
         <div class="form-group">
             <label for="fullName">Full Name</label>

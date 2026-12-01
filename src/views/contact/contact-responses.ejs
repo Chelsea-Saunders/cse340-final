@@ -40,6 +40,9 @@
                                     method="POST"
                                     class="contact-response-form"
                                 >
+
+                                <input type="hidden" name="_csrf" value="<%= locals.csrfToken || '' %>">
+                                
                                     <textarea 
                                         name="response"
                                         placeholder="Enter your response"
