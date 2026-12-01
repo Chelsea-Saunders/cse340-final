@@ -169,7 +169,7 @@ Foreign key relationships connect related records and help maintain referential 
 
 ## Entity Relationship Diagram (ERD)
 The entity relationship diagram illustrates the database tables, primary keys, foreign keys, and relationships is located here:
-![Entity Relationship Diagram](./public/images/docs/340finalERD.png)
+![Entity Relationship Diagram](./public/images/docs/ERD.png)
 
 ## Application Workflow
 ## Shopping and Checkout
