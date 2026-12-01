@@ -27,29 +27,36 @@ The goal of this project is to refractor and expand a static website into a secu
 
 ## Layout
 ├── README.md
-├── head.ejs
-├── home.html
-├── package.json
-├── public
-│   ├── css
-│   │   └── main.css
-│   └── images
-├── root.crt
+├── app.js
 ├── server.js
-└── src
-    ├── controllers
-    │   ├── index.js
-    │   └── routes.js
-    ├── middleware
-    │   └── global.js
-    ├── models
-    │   └── catalog
-    └── views
-        └── partials
-            ├── footer.ejs
-            ├── header.ejs
-            └── nav.ejs
-            
+├── package.json
+├── package-lock.json
+├── public/
+│   ├── css/
+│   ├── images/
+│   ├── js/
+│   └── uploads/
+│       └── products/
+└── src/
+    ├── controllers/
+    ├── db/
+    ├── middleware/
+    ├── models/
+    ├── routes/
+    ├── utils/
+    └── views/
+        ├── about/
+        ├── admin/
+        ├── auth/
+        ├── cart/
+        ├── checkout/
+        ├── contact/
+        ├── employee/
+        ├── errors/
+        ├── home/
+        ├── partials/
+        ├── shop/
+        └── users/
 
 ## Database Relationships
 - Users - Stores account data and role types (Admin, Employee, Customer).
@@ -60,7 +67,7 @@ The goal of this project is to refractor and expand a static website into a secu
 - Messages / Contact - Stores user queries submitted through the contact form. 
 
 ## Render
-[View on Render] (https://cse340-final-8xt5.onrender.com)
+[View on Render](https://cse340-final-8xt5.onrender.com)
 
 ## LOGIN ACCOUNTS
 admin login: admin@email.com

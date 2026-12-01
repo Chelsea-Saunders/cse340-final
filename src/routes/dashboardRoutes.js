@@ -23,7 +23,8 @@ import * as orderController
 import * as inventoryController
     from '../controllers/inventoryController.js';
 
-import * as storeController from '../controllers/storeController.js';
+import * as storeController
+    from '../controllers/storeController.js';
 
 // middleware
 import { 
@@ -40,8 +41,10 @@ import {
 import { validateId } 
     from '../middleware/validateMiddleware.js';
 
-import { validateContactResponse }
-    from '../middleware/contactMiddleware.js';
+import { 
+    validateContactResponse,
+    validateContactEdit
+} from '../middleware/contactMiddleware.js';
 
 import {
     validateStockQuantity,
@@ -52,17 +55,6 @@ import { uploadProductImage }
     from '../middleware/uploadMiddleware.js';
 
 const router = Router();
-
-
-
-
-router.use((req, res, next) => {
-    console.log('Dashboard router reached:', req.method, req.path);
-    next();
-});
-
-
-
 
 // require authentication for all dashboard routes
 router.use(requireLogin);
@@ -89,6 +81,25 @@ router.post(
 router.get(
     '/messages', 
     contactController.showMyMessages
+);
+
+router.get(
+    '/messages/:id/edit',
+    validateId('params', 'id'),
+    contactController.showEditMessage
+);
+
+router.post(
+    '/messages/:id/edit',
+    validateId('params', 'id'),
+    validateContactEdit,
+    contactController.editContactMessage
+);
+
+router.post(
+    '/messages/:id/delete',
+    validateId('params', 'id'),
+    contactController.removeContactMessage
 );
 
 // account security

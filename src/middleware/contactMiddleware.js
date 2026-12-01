@@ -60,3 +60,34 @@ export const validateContactSubmission = (req, res, next) => {
 
     return next();
 };
+
+export const validateContactEdit = (req, res, next) => {
+    const {
+        subject,
+        message
+    } = req.body ?? {};
+
+    const cleanSubject = typeof subject === 'string'
+        ? subject.trim()
+        : '';
+
+    const cleanMessage = typeof message === 'string'
+        ? message.trim()
+        : '';
+
+    if (
+        !cleanSubject ||
+        cleanSubject.length > 150 ||
+        !cleanMessage ||
+        cleanMessage.length > 5000
+    ) {
+        return res.status (400).send(
+            'Invalid contact message'
+        );
+    }
+
+    req.body.subject = cleanSubject;
+    req.body.message = cleanMessage;
+
+    return next();
+};

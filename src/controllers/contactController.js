@@ -82,3 +82,72 @@ export const showMyMessages = async (req, res, next) => {
         return next(err);
     }
 };
+
+export const showEditMessage = async (req, res) => {
+    const messageId = req.validatedId;
+    const userId = req.session.user.id;
+
+    // Temporary debugging
+    console.log('Route parameters:', req.params);
+    console.log('Validated message ID:', messageId);
+    console.log('Session user ID:', userId);
+
+    const message = await contactModel.getPendingMessageById(
+        messageId,
+        userId
+    );
+
+    if (!message) {
+        return res.status(404).send(
+            'Message not found or no longer editable'
+        );
+    }
+
+    res.render('users/edit-message', {
+        title: 'Edit Message',
+        message
+    });
+};
+
+export const editContactMessage = async (req, res) => {
+    const messageId = req.validatedId;
+    const userId = req.session.user.id;
+
+    const {
+        subject,
+        message
+    } = req.body;
+
+    const updated = await contactModel.updateContactMessage(
+        messageId,
+        userId,
+        subject,
+        message
+    );
+
+    if (!updated) {
+        return res.status(404).send(
+            'Message not found or no longer editable'
+        );
+    }
+
+    res.redirect('/dashboard/messages?updated=1');
+};
+
+export const removeContactMessage = async (req, res) => {
+    const messageId = req.validatedId;
+    const userId = req.session.user.id;
+
+    const deleted = await contactModel.deleteContactMessage(
+        messageId,
+        userId
+    );
+
+    if (!deleted) {
+        return res.status(404).send(
+            'Message not found or you can no longer delete it'
+        );
+    }
+
+    res.redirect('/dashboard/messages?deleted=1');
+};

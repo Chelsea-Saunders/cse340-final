@@ -1,0 +1,55 @@
+<%- include('../partials/header') %>
+
+<main class="edit-message-page">
+    <h1>Edit Message</h1>
+
+    <p class="welcome-p">
+        You can edit your message as long as it has
+        not been responded to by our team.
+    </p>
+
+    <form
+        action="/dashboard/messages/<%= message.id %>/edit"
+        method="POST"
+    >
+    <input 
+        type="hidden"
+        name="_csrf"
+        value="<%= locals.csrfToken || '' %>"
+    >
+
+    <div class="form-group">
+        <label for="subject">Subject</label>
+        <input 
+            type="text"
+            id="subject"
+            name="subject"
+            value="<%= message.subject %>"
+            maxlength="150"
+            required
+        >
+    </div>
+
+    <div class="form-group">
+        <label for="message">Message</label>
+        <textarea
+            id="message"
+            name="message"
+            rows="8"
+            maxlength="5000"
+            required
+        ><%= message.message %></textarea>
+    </div>
+
+    <button type="submit" class="button">
+        Save Changes
+    </button>
+
+    <a href="/dashboard/messages" class="button">
+        Cancel
+    </a>
+
+    </form>
+</main>
+
+<%- include('../partials/footer') %>

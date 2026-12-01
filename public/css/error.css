@@ -58,3 +58,20 @@
         }
     }
 }
+
+.error-summary {
+    background-color: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 1rem auto;
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+    box-sizing: border-box;
+}
+
+.error-summary p {
+    margin: 0;
+}

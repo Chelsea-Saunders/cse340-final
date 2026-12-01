@@ -8,6 +8,12 @@
     max-width: 1000px;
 }
 
+.employee-h2 {
+        width: 100%;
+        text-align: center;
+        font-weight: 525;
+    }
+
 /* Employee dashboard */
 .employee-dashboard  {
     .account-card {

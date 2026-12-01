@@ -29,3 +29,16 @@
 
 /* errors */
 @import url('./error.css');
+
+/* customer message management */
+.customer-message-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+
+    form {
+        margin: 0;
+    }
+}

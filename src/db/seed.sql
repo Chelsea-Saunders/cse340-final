@@ -1,3 +1,6 @@
+-- DEVELOPMENT SEED DATA ONLY
+-- Use only when initializing or resetting a test database.
+-- Do not execute against the production database.
 
 TRUNCATE products RESTART IDENTITY;
 
@@ -18,7 +21,8 @@ values
 	55.00,
 	'/images/shop/1-500.webp',
 	'/images/shop/1-800.webp',
-	'/images/shop/1-1200.webp'
+	'/images/shop/1-1200.webp',
+	1
 	),
 	('Leather Key Ring', 
 	'leather', 

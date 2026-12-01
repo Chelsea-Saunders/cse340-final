@@ -59,3 +59,57 @@ export const createContactMessage = async ({
 
     return result.rowCount === 1;
 };
+
+export const getPendingMessageById = async (messageId, userId) => {
+    const result = await pool.query(`
+        SELECT id, subject, message, status
+        FROM contact_messages
+        WHERE id = $1
+            AND user_id = $2
+            AND status = 'pending'
+            `, [messageId, userId]);
+
+    return result.rows[0] || null;
+};
+
+export const updateContactMessage = async (
+    messageId, 
+    userId, 
+    subject,
+    message
+) => {
+    const result = await pool.query(`
+        UPDATE contact_messages
+        SET subject = $1,
+            message = $2
+        WHERE id = $3
+            AND user_id = $4
+            AND status = 'pending'
+        RETURNING id
+        `, [
+            subject,
+            message,
+            messageId,
+            userId
+        ]);
+
+    return result.rowCount === 1;
+};
+
+export const deleteContactMessage = async (
+    messageId,
+    userId,
+) => {
+    const result = await pool.query(`
+        DELETE FROM contact_messages
+        WHERE id = $1
+            AND user_id = $2
+            AND status = 'pending'
+        RETURNING id
+        `, [
+            messageId,
+            userId
+        ]);
+    return result.rowCount === 1;
+};
+
