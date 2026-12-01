@@ -7,13 +7,6 @@ import connectPgSimple from 'connect-pg-simple';
 import pool from './src/db/pgSQL.js';
 
 import routesIndex from './src/routes/routes-index.js';
-// import routesAbout from './src/routes/aboutRoutes.js';
-// import routesShop from './src/routes/shopRoutes.js';
-// import cartRoutes from './src/routes/cartRoutes.js';
-// import authRoutes from './src/routes/authRoutes.js';
-// import checkoutRoutes from './src/routes/checkoutRoutes.js';
-// import dashboardRoutes from './src/routes/dashboardRoutes.js';
-// import contactRoutes from './src/routes/contactRoutes.js';
 import { addCartLocals } from './src/middleware/cartMiddleware.js';
 import { addLocalVariables } from './src/middleware/localMiddleware.js';
 import {
@@ -27,6 +20,9 @@ const NODE_ENV = process.env.NODE_ENV || 'production';
 
 const app = express();
 const PgSession = connectPgSimple(session);
+
+// reverse proxy for render
+app.set('trust proxy', 1);
 
 // CONFIG EXPRESS
 app.use(express.static(path.join(__dirname, 'public')));
@@ -72,14 +68,6 @@ app.use((req, res, next) => {
 
 // ROUTER
 app.use('/', routesIndex);
-// app.use('/', routesIndex);
-// app.use('/shop', routesShop);
-// app.use('/about', routesAbout);
-// app.use('/cart', cartRoutes);
-// app.use('/auth', authRoutes);
-// app.use('/checkout', checkoutRoutes);
-// app.use('/dashboard', dashboardRoutes);
-// app.use('/contact', contactRoutes);
 
 // 404's
 app.use((req, res, next) => {
