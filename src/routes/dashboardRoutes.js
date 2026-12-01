@@ -93,7 +93,7 @@ router.post(
     '/messages/:id/edit',
     validateId('params', 'id'),
     validateContactEdit,
-    contactController.editContactMessage
+    contactController.showEditMessage
 );
 
 router.post(
