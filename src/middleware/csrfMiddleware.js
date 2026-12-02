@@ -41,6 +41,21 @@ export const validateCsrfToken = (req, res, next) => {
         !/^[a-f0-9]{64}$/.test(sessionToken) ||
         !/^[a-f0-9]{64}$/.test(submittedToken)
     ) {
+
+
+        // TEMPORARY CSRF DEBUGGING
+        console.warn('CSRF VALIDATION FAILED:', {
+            method: req.method,
+            path: req.path,
+            hasSessionToken: Boolean(sessionToken),
+            hasSubmittedToken: Boolean(submittedToken),
+            sessionTokenLength: sessionToken?.length,
+            submittedTokenLength: submittedToken?.length,
+            hasHeaderToken: Boolean(req.get('X-CSRF-Token')),
+            hasBodyToken: Boolean(req.body?._csrf),
+            isLoggedIn: Boolean(req.session?.user)
+        });
+
         return res.status(403).json({
             message: 'Missing or invalid CSRF token. Please refresh page'
         });
@@ -50,12 +65,33 @@ export const validateCsrfToken = (req, res, next) => {
     const expected = Buffer.from(sessionToken, 'hex');
     const received = Buffer.from(submittedToken, 'hex');
 
-    // compare tokens without leaking comparision timing
+    // compare tokens without leaking comparison timing
     if (!timingSafeEqual(expected, received)) {
         return res.status(403).json({
             message: 'Invalid CSRF token. Please refresh the page'
         });
-    } 
+    }
+
     // valid token
     return next();
 };
+
+
+    //     return res.status(403).json({
+    //         message: 'Missing or invalid CSRF token. Please refresh page'
+    //     });
+    // }
+
+    // // convert token to buffer for secure comparison
+    // const expected = Buffer.from(sessionToken, 'hex');
+    // const received = Buffer.from(submittedToken, 'hex');
+
+    // // compare tokens without leaking comparision timing
+    // if (!timingSafeEqual(expected, received)) {
+    //     return res.status(403).json({
+    //         message: 'Invalid CSRF token. Please refresh the page'
+    //     });
+    // } 
+    // valid token
+//     return next();
+// };
