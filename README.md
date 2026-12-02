@@ -114,6 +114,8 @@ The application uses the Model-View-Controller (MVC) structure to keep the datab
 The application also has a shared system for handling pages that do not exist and unexpected server errors.
 
 ## Project Structure
+
+```text
 ├── public
 │   ├── css
 │   ├── images
@@ -152,6 +154,7 @@ The application also has a shared system for handling pages that do not exist an
         ├── partials
         ├── shop
         └── users
+```
 
 ## Database Design
 The application uses PostgreSQL to store and manage user accounts, products, temporarily reserved inventory, customer orders, and customer messages.
