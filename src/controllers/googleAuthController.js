@@ -8,6 +8,10 @@ import { normalizeEmail } from '../utils/validationUtils.js';
 
 export const startGoogleLogin = async (req, res, next) => {
     try {
+
+        console.log('GOOGLE: Callback controller reached');
+
+
         const config = await getGoogleConfig();
         const verifier = oidc.randomPKCECodeVerifier();
         const challenge = await oidc.calculatePKCECodeChallenge(verifier);
@@ -46,6 +50,12 @@ export const startGoogleLogin = async (req, res, next) => {
 
 export const googleCallback = async (req, res, next) => {
     try {
+
+
+         console.log('GOOGLE: Callback controller reached');
+
+
+         
         const auth = req.session?.googleAuth;
 
         if(!auth) {
@@ -138,7 +148,7 @@ export const googleCallback = async (req, res, next) => {
         console.log('GOOGLE: Creating authenticated session');
 
 
-        
+
 
         // create a secure session and preserve cart
         await createUserSession(req, user);
