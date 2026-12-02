@@ -84,14 +84,6 @@ app.use((err, req, res, next) => {
     const status = err.status || 500;
     console.error(`${status} on ${req.method} ${req.path}: ${err.message}`);
 
-    console.error('Error details:', {
-        name: err.name,
-        code: err.code,
-        oauthError: err.error,
-        causeCode: err.cause?.code,
-        causeError: err.cause?.error
-    });
-
     const template = status === 404 ? '404' : '500';
 
     const context = {

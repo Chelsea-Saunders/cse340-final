@@ -43,7 +43,7 @@ export const validateCsrfToken = (req, res, next) => {
     ) {
 
 
-        // TEMPORARY CSRF DEBUGGING
+        // Log CSRF validation failures without exposing token values
         console.warn('CSRF VALIDATION FAILED:', {
             method: req.method,
             path: req.path,

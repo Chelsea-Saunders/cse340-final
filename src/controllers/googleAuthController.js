@@ -117,15 +117,9 @@ export const googleCallback = async (req, res, next) => {
 
     
     } catch (err) {
-        console.error('GOOGLE AUTH ERROR:', {
+        console.error('Google authentication error:', {
             name: err.name,
-            message: err.message,
-            code: err.code,
-            status: err.status,
-            error: err.error,
-            causeCode: err.cause?.code,
-            causeError: err.cause?.error,
-            causeDescription: err.cause?.error_description
+            code: err.code
         });
 
         // Prevent automatic linking to existing accounts
