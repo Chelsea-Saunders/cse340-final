@@ -75,6 +75,10 @@ export const googleCallback = async (req, res, next) => {
             hasNonce: Boolean(auth.nonce)
         });
 
+
+        console.log('GOOGLE: Starting token exchange');
+
+
         // exchange auth code and verify response
         const tokens = await oidc.authorizationCodeGrant(
             config, 
@@ -86,6 +90,12 @@ export const googleCallback = async (req, res, next) => {
                 idTokenExpected: true
             }
         );
+
+
+        console.log('GOOGLE: Token exchange successful');
+
+
+
 
         const claims = tokens.claims();
 
@@ -122,6 +132,13 @@ export const googleCallback = async (req, res, next) => {
                 claims.sub
             );
         } 
+
+
+
+        console.log('GOOGLE: Creating authenticated session');
+
+
+        
 
         // create a secure session and preserve cart
         await createUserSession(req, user);
