@@ -67,7 +67,7 @@ a.account-card {
 /* Shared management tables */
 .management-table-wrapper {
     width: 100%;
-    max-width: 700px;
+    max-width: 2500px;
     margin: 2rem auto;
     overflow-x: auto;
     border: 1px solid var(--border-color);
@@ -103,6 +103,8 @@ a.account-card {
         border-bottom: none;
     }
 }
+
+
 
 /* styling for how much stock is on hand */
 .stock-status {

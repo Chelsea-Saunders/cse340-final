@@ -77,7 +77,7 @@
 /* Employee contact messages */
 .contact-messages-page {
     width: 100%;
-    max-width: 900px;
+    max-width: 2500px;
     margin: 1rem auto;
     padding: 1rem;
 }
@@ -116,6 +116,15 @@
             background-color: var(--primary-dark);
         }
     }
+}
+
+.response-message {
+    width: 100%;
+    min-width: 300px;
+    min-height: 150px;
+    padding: 10px;
+    box-sizing: border-box;
+    resize: vertical;
 }
 
 /* Customer messages */
