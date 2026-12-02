@@ -95,9 +95,9 @@ Admin can do all that users and employees can PLUS: manage products and manage e
 The server checks each user's role and permissions before allowing them to access certain pages or perform certain actions. Access is not controlled simply by hiding buttons or links on the website.
 
 ## LOGIN ACCOUNTS
-admin login: admin@email.com
-employee login: employee@email.com
-user login: user@email.com
+- admin login: admin@email.com
+- employee login: employee@email.com
+- user login: user@email.com
 
 password: THE ONE SUGGESTED ON THE ASSIGNMENT
 
@@ -114,37 +114,44 @@ The application uses the Model-View-Controller (MVC) structure to keep the datab
 The application also has a shared system for handling pages that do not exist and unexpected server errors.
 
 ## Project Structure
-├── README.md
-├── app.js
-├── server.js
-├── package.json
-├── package-lock.json
-├── public/
-│   ├── css/
-│   ├── images/
-│   ├── js/
-│   └── uploads/
-│       └── products/
-└── src/
-    ├── controllers/
-    ├── db/
-    ├── middleware/
-    ├── models/
-    ├── routes/
-    ├── utils/
-    └── views/
-        ├── about/
-        ├── admin/
-        ├── auth/
-        ├── cart/
-        ├── checkout/
-        ├── contact/
-        ├── employee/
-        ├── errors/
-        ├── home/
-        ├── partials/
-        ├── shop/
-        └── users/
+├── public
+│   ├── css
+│   ├── images
+│   │   ├── about
+│   │   ├── custom
+│   │   ├── docs
+│   │   ├── errors
+│   │   ├── extras
+│   │   ├── leather
+│   │   ├── photography
+│   │   ├── prints
+│   │   ├── shop
+│   │   └── social-media
+│   ├── js
+│   └── uploads
+│       └── products
+└── src
+    ├── config
+    ├── controllers
+    ├── db
+    ├── middleware
+    ├── models
+    ├── routes
+    ├── utils
+    └── views
+        ├── about
+        ├── admin
+        ├── auth
+        ├── cart
+        ├── checkout
+        ├── contact
+        ├── dashboard
+        ├── employee
+        ├── errors
+        ├── home
+        ├── partials
+        ├── shop
+        └── users
 
 ## Database Design
 The application uses PostgreSQL to store and manage user accounts, products, temporarily reserved inventory, customer orders, and customer messages.
