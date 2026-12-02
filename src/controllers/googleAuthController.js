@@ -64,6 +64,17 @@ export const googleCallback = async (req, res, next) => {
             process.env.GOOGLE_CALLBACK_URL
         );
 
+        console.log('GOOGLE CALLBACK DEBUG:', {
+            callbackOrigin: callbackUrl.origin,
+            callbackPath: callbackUrl.pathname,
+            configuredCallback: process.env.GOOGLE_CALLBACK_URL,
+            hasClientId: Boolean(process.env.GOOGLE_CLIENT_ID),
+            hasClientSecret: Boolean(process.env.GOOGLE_CLIENT_SECRET),
+            hasVerifier: Boolean(auth.verifier),
+            hasState: Boolean(auth.state),
+            hasNonce: Boolean(auth.nonce)
+        });
+
         // exchange auth code and verify response
         const tokens = await oidc.authorizationCodeGrant(
             config, 
@@ -117,11 +128,23 @@ export const googleCallback = async (req, res, next) => {
 
         return res.redirect('/shop');
 
+    
     } catch (err) {
-        // prevent automatic linking to existing accounts
+        console.error('GOOGLE AUTH ERROR:', {
+            name: err.name,
+            message: err.message,
+            code: err.code,
+            status: err.status,
+            error: err.error,
+            causeCode: err.cause?.code,
+            causeError: err.cause?.error,
+            causeDescription: err.cause?.error_description
+        });
+
+        // Prevent automatic linking to existing accounts
         if (err.code === '23505') {
             return res.status(409).send(
-                'An account with this email alread exists.' +
+                'An account with this email already exists. ' +
                 'Please sign in using your existing method.'
             );
         }
