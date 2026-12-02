@@ -8,10 +8,6 @@ import { normalizeEmail } from '../utils/validationUtils.js';
 
 export const startGoogleLogin = async (req, res, next) => {
     try {
-
-        console.log('GOOGLE: Callback controller reached');
-
-
         const config = await getGoogleConfig();
         const verifier = oidc.randomPKCECodeVerifier();
         const challenge = await oidc.calculatePKCECodeChallenge(verifier);
@@ -50,12 +46,6 @@ export const startGoogleLogin = async (req, res, next) => {
 
 export const googleCallback = async (req, res, next) => {
     try {
-
-
-         console.log('GOOGLE: Callback controller reached');
-
-
-         
         const auth = req.session?.googleAuth;
 
         if(!auth) {
@@ -73,22 +63,6 @@ export const googleCallback = async (req, res, next) => {
             req.originalUrl, 
             process.env.GOOGLE_CALLBACK_URL
         );
-
-        console.log('GOOGLE CALLBACK DEBUG:', {
-            callbackOrigin: callbackUrl.origin,
-            callbackPath: callbackUrl.pathname,
-            configuredCallback: process.env.GOOGLE_CALLBACK_URL,
-            hasClientId: Boolean(process.env.GOOGLE_CLIENT_ID),
-            hasClientSecret: Boolean(process.env.GOOGLE_CLIENT_SECRET),
-            hasVerifier: Boolean(auth.verifier),
-            hasState: Boolean(auth.state),
-            hasNonce: Boolean(auth.nonce)
-        });
-
-
-        console.log('GOOGLE: Starting token exchange');
-
-
         // exchange auth code and verify response
         const tokens = await oidc.authorizationCodeGrant(
             config, 
@@ -100,12 +74,6 @@ export const googleCallback = async (req, res, next) => {
                 idTokenExpected: true
             }
         );
-
-
-        console.log('GOOGLE: Token exchange successful');
-
-
-
 
         const claims = tokens.claims();
 
@@ -142,14 +110,6 @@ export const googleCallback = async (req, res, next) => {
                 claims.sub
             );
         } 
-
-
-
-        console.log('GOOGLE: Creating authenticated session');
-
-
-
-
         // create a secure session and preserve cart
         await createUserSession(req, user);
 

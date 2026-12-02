@@ -87,11 +87,6 @@ export const showEditMessage = async (req, res) => {
     const messageId = req.validatedId;
     const userId = req.session.user.id;
 
-    // Temporary debugging
-    console.log('Route parameters:', req.params);
-    console.log('Validated message ID:', messageId);
-    console.log('Session user ID:', userId);
-
     const message = await contactModel.getPendingMessageById(
         messageId,
         userId
