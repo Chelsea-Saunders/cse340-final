@@ -22,7 +22,7 @@ export const submitContact = async (req, res, next) => {
         });
             
         if (!created) { 
-            throw new Error('Una ble to create contact message');
+            throw new Error('Unable to create contact message');
         }
         return res.redirect('/contact?success=true');
         

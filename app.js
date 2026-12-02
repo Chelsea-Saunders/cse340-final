@@ -57,7 +57,6 @@ app.use(generateCsrfToken);
 app.use(addLocalVariables);
 app.use(addCartLocals);
 app.use((req, res, next) => {
-    res.locals.isLoggedIn = Boolean(req.session?.user);
     res.locals.isAdmin = req.session?.user?.role === 'admin';
     res.locals.currentUser = req.session?.user || null;
     res.locals.NODE_ENV = NODE_ENV;

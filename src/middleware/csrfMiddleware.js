@@ -75,23 +75,3 @@ export const validateCsrfToken = (req, res, next) => {
     // valid token
     return next();
 };
-
-
-    //     return res.status(403).json({
-    //         message: 'Missing or invalid CSRF token. Please refresh page'
-    //     });
-    // }
-
-    // // convert token to buffer for secure comparison
-    // const expected = Buffer.from(sessionToken, 'hex');
-    // const received = Buffer.from(submittedToken, 'hex');
-
-    // // compare tokens without leaking comparision timing
-    // if (!timingSafeEqual(expected, received)) {
-    //     return res.status(403).json({
-    //         message: 'Invalid CSRF token. Please refresh the page'
-    //     });
-    // } 
-    // valid token
-//     return next();
-// };
