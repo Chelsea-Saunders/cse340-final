@@ -12,7 +12,7 @@ export const validateStockQuantity = (req, res, next) => {
 
     if (stockQuantity === null) {
         return res.status(400).send(
-            'The quantity amount must me a non-negative whole number'
+            'The stock quantity amount must me a non-negative whole number'
         );
     }
 
