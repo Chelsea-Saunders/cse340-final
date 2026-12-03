@@ -71,3 +71,31 @@ export const parseInteger = (
 
     return number;
 };
+
+// validate and normalize product prices
+export const parsePrice = (value) => {
+    if (
+        typeof value !== 'string' &&
+        typeof value !== 'number'
+    ) {
+        return null;
+    }
+
+    const price = String(value).trim();
+
+    if (!/^\d{1,8}(\.\d{1,2})?$/.test(price)) {
+        return null;
+    }
+
+    const number = Number(price);
+
+    if (
+        !Number.isFinite(number) ||
+        number < 0 ||
+        number > 99999999.99
+    ) {
+        return null;
+    }
+
+    return number;
+};

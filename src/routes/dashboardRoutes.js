@@ -48,6 +48,7 @@ import {
 
 import {
     validateStockQuantity,
+    validateProductDetails,
     requireProductImage
 } from '../middleware/productMiddleware.js';
 
@@ -180,6 +181,7 @@ router.post(
     '/add', 
     requireAdmin, 
     uploadProductImage,
+    validateProductDetails,
     validateStockQuantity,
     requireProductImage, 
     productController.addProduct
@@ -197,6 +199,7 @@ router.post(
     requireAdmin, 
     validateId('params', 'id'),
     uploadProductImage, 
+    validateProductDetails,
     validateStockQuantity,
     productController.editProduct
 );

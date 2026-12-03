@@ -1,5 +1,6 @@
 import {
-    parseInteger
+    parseInteger,
+    parsePrice
 } from '../utils/validationUtils.js';
 
 // validate what's in stock
@@ -28,6 +29,52 @@ export const requireProductImage = (req, res, next) => {
             'Please upload a product image'
         );
     }
+
+    next();
+};
+
+// validate product information
+export const validateProductDetails = (req, res, next) => {
+    const name = typeof req.body?.name === 'string'
+        ? req.body.name.trim()
+        : '';
+
+    const category = typeof req.body?.category === 'string'
+        ? req.body.category.trim()
+        : '';
+
+    const description = req.body?.description ?? '';
+
+    const price = parsePrice(req.body?.price);
+
+    if (name.length < 1 || name.length > 150) {
+        return res.status(400).send(
+            'Product name must contain 1 to 150 characters'
+        );
+    }
+
+    if (category.length < 1 || category.length > 50) {
+        return res.status(400).send(
+            'Product category must contain 1 to 50 characters'
+        );
+    }
+
+    if (typeof description !== 'string') {
+        return res.status(400).send(
+            'Invalid product description'
+        );
+    }
+
+    if (price === null) {
+        return res.status(400).send(
+            'Price must be between 0 and 99999999.99 with no more than two decimal places'
+        );
+    }
+
+    req.body.name = name;
+    req.body.category = category;
+    req.body.description = description.trim();
+    req.body.price = price;
 
     next();
 };
