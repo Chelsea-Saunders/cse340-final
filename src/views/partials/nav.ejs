@@ -10,7 +10,7 @@
         <li><a href="/contact">Contact</a></li>
 
         <!-- only visible when logged in -->
-        <% if (isLoggedIn) { %>
+        <% if (typeof isLoggedIn !== 'undefined && isLoggedIn') { %>
             <li><a href="/dashboard">Dashboard</a></li>
 
             <li>

@@ -13,6 +13,7 @@ import {
     generateCsrfToken,
     validateCsrfToken
 } from './src/middleware/csrfMiddleware.js';
+import { errorHandler } from './src/middleware/errorMiddleware.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -76,23 +77,6 @@ app.use((req, res, next) => {
 });
 
 // GLOBAL ERROR HANDLING
-app.use((err, req, res, next) => {
-    if (res.headersSent) {
-        return next(err)
-    }
-
-    const status = err.status || 500;
-    console.error(`${status} on ${req.method} ${req.path}: ${err.message}`);
-
-    const template = status === 404 ? '404' : '500';
-
-    const context = {
-        title: status === 404 ? 'Page Not Found' : 'Server Error', 
-        error: NODE_ENV === 'production' ? 'An error occured' : err.message,
-        stack: NODE_ENV === 'production' ? null : err.stack, NODE_ENV,
-    };
-
-    res.status(status).render(`errors/${template}`, context); 
-});
+app.use(errorHandler);
 
 export default app;

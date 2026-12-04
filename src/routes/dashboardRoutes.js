@@ -30,7 +30,8 @@ import * as storeController
 import { 
     requireLogin,
     requireEmployee,
-    requireAdmin
+    requireAdmin, 
+    requirePermission
 } from '../middleware/authMiddleware.js';
 
 import {
@@ -54,6 +55,9 @@ import {
 
 import { uploadProductImage }
     from '../middleware/uploadMiddleware.js';
+
+import { validateEmployeePermissions
+} from '../middleware/employeeMiddleware.js';
 
 const router = Router();
 
@@ -125,13 +129,13 @@ router.get(
 // contact message management
 router.get(
     '/contact-messages', 
-    requireEmployee, 
+    requirePermission('manage_messages'), 
     contactController.showContactMessages
 );
 
 router.post(
     '/contact-messages/:id/respond', 
-    requireEmployee, 
+    requirePermission('manage_messages'), 
     validateId('params', 'id'),
     validateContactResponse,
     contactController.respondToContactMessage
@@ -155,8 +159,17 @@ router.post(
     '/employees/add', 
     requireAdmin, 
     validateId('body', 'userId'),
+    validateEmployeePermissions,
     employeeController.addEmployee
 );
+
+// router.post(
+//     '/employees/:id/permissions',
+//     requireAdmin,
+//     validateId('params', 'id'),
+//     validateEmployeePermissions,
+//     employeeController.updateEmployeePermissions
+// );
 
 router.post(
     '/employees/remove/:id', 
@@ -168,18 +181,18 @@ router.post(
 // product management
 router.get(
     '/products', 
-    requireAdmin, 
+    requirePermission('manage_products'), 
     productController.showManageProducts
 );
 
 router.get(
     '/add', 
-    requireAdmin, 
+    requirePermission('manage_products'), 
     productController.showAddForm
 );
 router.post(
     '/add', 
-    requireAdmin, 
+    requirePermission('manage_products'),
     uploadProductImage,
     validateProductDetails,
     validateStockQuantity,
@@ -189,14 +202,14 @@ router.post(
 
 router.get(
     '/edit/:id', 
-    requireAdmin, 
+    requirePermission('manage_products'), 
     validateId('params', 'id'),
     productController.showEditForm
 );
 
 router.post(
     '/edit/:id', 
-    requireAdmin, 
+    requirePermission('manage_products'),
     validateId('params', 'id'),
     uploadProductImage, 
     validateProductDetails,
@@ -206,28 +219,28 @@ router.post(
 
 router.post(
     '/delete/:id', 
-    requireAdmin, 
+    requirePermission('manage_products'),
     validateId('params', 'id'),
     productController.removeProduct
 );
 
 router.get(
     '/orders',
-    requireAdmin,
+    requirePermission('manage_orders'),
     orderController.showManageOrders
 );
 
 // inventory
 router.get(
     '/inventory',
-    requireAdmin,
+    requirePermission('view_inventory'),
     inventoryController.showInventory
 );
 
 // store overview
 router.get(
     '/store-overview',
-    requireAdmin,
+    requirePermission('view_store_overview'),
     storeController.showStoreOverview
 );
 

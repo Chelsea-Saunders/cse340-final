@@ -87,3 +87,44 @@ CREATE TABLE if NOT EXISTS contact_messages (
 	responded_at TIMESTAMPTZ,
 	created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+CREATE TABLE IF NOT EXISTS reviews (
+    id SERIAL PRIMARY KEY,
+    user_id INTEGER NOT NULL
+        REFERENCES users(id) ON DELETE CASCADE,
+    product_id INTEGER NOT NULL
+        REFERENCES products(id) ON DELETE CASCADE,
+    rating INTEGER NOT NULL
+        CHECK (rating BETWEEN 1 AND 5),
+    comment TEXT NOT NULL
+        CHECK (char_length(comment) BETWEEN 1 AND 2000),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    UNIQUE (user_id, product_id)
+);
+
+CREATE TABLE IF NOT EXISTS order_status_history (
+    id SERIAL PRIMARY KEY,
+    order_id INTEGER NOT NULL
+        REFERENCES orders(id) ON DELETE CASCADE,
+    old_status VARCHAR(20),
+    new_status VARCHAR(20) NOT NULL,
+    changed_by INTEGER
+        REFERENCES users(id) ON DELETE SET NULL,
+    changed_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS employee_permissions (
+    user_id INTEGER NOT NULL
+        REFERENCES users(id) ON DELETE CASCADE,
+    permission VARCHAR(50) NOT NULL
+        CHECK (permission IN (
+            'manage_messages',
+            'manage_orders',
+            'moderate_reviews',
+            'view_inventory',
+            'manage_products',
+            'view_store_overview'
+        )),
+    PRIMARY KEY (user_id, permission)
+);

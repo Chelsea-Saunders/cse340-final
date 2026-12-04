@@ -6,24 +6,45 @@ import {
     deleteProduct
 } from '../models/productModel.js';
 
+import {
+    uploadImage,
+    safeDeleteImage
+} from '../utils/storageUtils.js';
+
 export const showAddForm = (req, res) => {
     res.render('admin/edit-product', { title: 'Add Product', product: null });
 };
 
 export const addProduct = async (req, res, next) => {
+
+    let image = null;
+    let productCreated = false;
+
     try {
-        const imagePath = `/uploads/products/${req.file.filename}`;
+        image = await uploadImage(req.file);
 
         await createProduct({
-            ...req.body,
-            image_sm: imagePath,
-            image_med: imagePath,
-            image_lg: imagePath
+            name: req.body.name,
+            category: req.body.category,
+            description: req.body.description,
+            price: req.body.price,
+            stock_quantity: req.body.stock_quantity,
+            image_sm: image.url,
+            image_med: image.url,
+            image_lg: image.url,
+            image_identifier: image.identifier
         });
+
+        productCreated = true;
 
         res.redirect('/dashboard/products');
 
     }catch (err) {
+
+        if (image && !productCreated) {
+            await safeDeleteImage(image.identifier);
+        }
+
         console.error(err);
         next(err);
     }
@@ -46,6 +67,10 @@ export const showEditForm = async (req, res, next) => {
 };
 
 export const editProduct = async (req, res, next) => {
+
+    let image = null;
+    let productUpdated = false;
+
     try {
         const existingProduct = await getProductById(req.validatedId);
 
@@ -53,20 +78,38 @@ export const editProduct = async (req, res, next) => {
             return res.status(404).send('Product not found');
         }
 
-        const imagePath = req.file
-            ?`/uploads/products/${req.file.filename}`
+        image = req.file
+            ? await uploadImage(req.file)
             : null;
-
+            
         await updateProduct(req.validatedId, {
-            ...req.body,
-            image_sm: imagePath || existingProduct.image_sm,
-            image_med: imagePath || existingProduct.image_med,
-            image_lg: imagePath || existingProduct.image_lg
+            name: req.body.name,
+            category: req.body.category,
+            description: req.body.description,
+            price: req.body.price,
+            stock_quantity: req.body.stock_quantity,
+            image_sm: image?.url || existingProduct.image_sm,
+            image_med: image?.url || existingProduct.image_med,
+            image_lg: image?.url || existingProduct.image_lg,
+            image_identifier: image?.identifier || existingProduct.image_identifier
         });
 
-        res.redirect('/dashboard/products');
+        productUpdated = true;
+
+    if (image && existingProduct.image_identifier) {
+        await safeDeleteImage(
+            existingProduct.image_identifier
+        );
+    }
+    
+    res.redirect('/dashboard/products');
 
     } catch (err) {
+
+        if (image && !productUpdated) {
+            await safeDeleteImage(image.identifier);
+        }
+
         console.error(err);
         next(err);
     }
@@ -74,8 +117,24 @@ export const editProduct = async (req, res, next) => {
 
 export const removeProduct = async (req, res, next) => {
     try {
+        const existingProduct = await getProductById(
+            req.validatedId
+        );
+
+        if (!existingProduct) {
+            return res.status(404).send('Product not found');
+        }
+
         await deleteProduct(req.validatedId);
+
+        if (existingProduct.image_identifier) {
+            await safeDeleteImage(
+                existingProduct.image_identifier
+            );
+        }
+
         res.redirect('/dashboard/products');
+
     } catch (err) {
         console.error(err);
         next(err);

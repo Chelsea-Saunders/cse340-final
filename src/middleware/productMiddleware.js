@@ -25,7 +25,7 @@ export const validateStockQuantity = (req, res, next) => {
 // require an uploaded product image
 export const requireProductImage = (req, res, next) => {
     if (!req.file) {
-        return res.status(400).send(
+        return res.status(400).type('text/plain').send(
             'Please upload a product image'
         );
     }
@@ -53,9 +53,15 @@ export const validateProductDetails = (req, res, next) => {
         );
     }
 
-    if (category.length < 1 || category.length > 50) {
+    const allowedCategories = [
+        'leather',
+        'photography',
+        'screen-prints'
+    ];
+
+    if (!allowedCategories.includes(category)) {
         return res.status(400).send(
-            'Product category must contain 1 to 50 characters'
+            'Invalid product catefory'
         );
     }
 

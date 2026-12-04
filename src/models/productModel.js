@@ -1,7 +1,7 @@
 import pool from '../db/pgSQL.js';
 
 export const getAllProducts = async () => {
-    const result = await pool.query('SELECT * FROM products ORDER BY id ASC');
+    const result = await pool.query('SELECT * FROM products ORDER BY id DESC');
     return result.rows;
 };
 
@@ -34,6 +34,7 @@ export const createProduct = async ({
     image_sm,
     image_med,
     image_lg ,
+    image_identifier,
     stock_quantity
 }) => {
     const result = await pool.query(
@@ -45,9 +46,10 @@ export const createProduct = async ({
             image_sm,
             image_med,
             image_lg,
+            image_identifier,
             stock_quantity
             )
-        VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
         RETURNING *`, 
         [
             name, 
@@ -57,6 +59,7 @@ export const createProduct = async ({
             image_sm,
             image_med,
             image_lg, 
+            image_identifier,
             stock_quantity
         ]
     );
@@ -71,6 +74,7 @@ export const updateProduct = async (id, {
     image_sm,
     image_med,
     image_lg,
+    image_identifier,
     stock_quantity
 }) => {
     const result = await pool.query(
@@ -82,8 +86,9 @@ export const updateProduct = async (id, {
             image_sm = $5,
             image_med = $6,
             image_lg = $7,
-            stock_quantity = $8
-        WHERE id = $9
+            image_identifier = $8,
+            stock_quantity = $9
+        WHERE id = $10
         RETURNING *`, 
         [
             name, 
@@ -93,6 +98,7 @@ export const updateProduct = async (id, {
             image_sm,
             image_med,
             image_lg, 
+            image_identifier,
             stock_quantity,
             id
         ]

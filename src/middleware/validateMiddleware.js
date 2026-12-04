@@ -15,7 +15,10 @@ export const validateId = (source, field) => {
 
         const id = Number(value);
 
-        if (!Number.isSafeInteger(id) || id < 1) {
+        if (!Number.isSafeInteger(id) || 
+            id < 1 ||
+            id > 2147483647
+        ) {
             return res.status(400).send('Invalid Id');
         }
 

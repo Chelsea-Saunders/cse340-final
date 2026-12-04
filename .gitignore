@@ -152,3 +152,6 @@ ehthumbs.db
 Thumbs.db
 
 *.zip
+
+# User-uploaded product images
+public/uploads/

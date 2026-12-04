@@ -42,3 +42,48 @@ export const requireAdmin = requireRole('admin');
 
 // employee or admin acces
 export const requireEmployee = requireRole ('employee', 'admin');
+
+// individual employee permissions
+export const requirePermission = (permission) => {
+    return async (req, res, next) => {
+        if (!req.session?.user) {
+            return res.redirect('/auth/login');
+        }
+
+        try {
+            const userId = req.session.user.id;
+            const role = await userModel.getUserRole(userId);
+
+            if (!role) {
+                return res.status(403).send('Access denied');
+            }
+
+            // keep current role
+            req.session.user.role = role;
+
+            // admin have all permissions
+            if (role === 'admin') {
+                return next();
+            }
+
+            // deny access to regular customers
+            if (role !== 'employee') {
+                return res.status(403).send('Access denied');
+            }
+
+            // check assigned employee permissions
+            const hasPermission = await userModel.hasPermission(
+                userId,
+                permission
+            );
+
+            if (!hasPermission) {
+                return res.status(403).send('Access denied');
+            }
+
+            return next();
+        } catch (err) {
+            return next(err);
+        }
+    };
+};

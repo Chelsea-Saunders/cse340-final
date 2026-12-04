@@ -39,6 +39,18 @@ const initializeProductForm = () => {
             });
 
             if (!response.ok) {
+                const contentType = response.headers.get('content-type');
+
+                if (
+                    [400, 413, 415].includes(response.status) &&
+                    contentType?.includes('text/plain')
+                ) {
+                    const errorMessage = await response.text();
+
+                    throw new Error(
+                        errorMessage || 'Please check your information'
+                    )
+                }
                 throw new Error(
                     'Unable to save items. Please check your information or refresh the page.'
                 );
