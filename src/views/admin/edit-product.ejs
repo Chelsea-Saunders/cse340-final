@@ -65,14 +65,17 @@
             name="product_image" 
             accept="image/jpeg, image/png, image/webp"
         >
-        <% if (isEdit && product.image_sm) { %>
+        
         <p>Current image:</p>
+
         <img 
-            src="<%= product.image_sm %>"
-            alt="<%= product.name %>"
+            src="<%= isEdit ? (product.image_sm || '') : '' %>"
+            alt="Product image preview"
             class="product-image-preview"
+            <%= isEdit && product.image_sm ? '' : 'hidden' %>
         >
-        <p>Leave field empty to keep the current image</p>
+        <% if (isEdit && product.image_sm) { %>
+            <p>Leave field empty to keep the current image</p>
         <% } %>
 
         <label for="stock_quantity">Quantity Available</label>

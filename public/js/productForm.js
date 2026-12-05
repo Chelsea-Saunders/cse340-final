@@ -1,3 +1,37 @@
+const initializeImagePreview = () => {
+    const input = document.querySelector('#product_image');
+    const preview = document.querySelector('.product-image-preview');
+
+    if (!input || !preview) return;
+
+    const originalSrc = preview.getAttribute('src');
+
+    let previewUrl = null;
+
+    input.addEventListener('change', () => {
+        const file = input.files[0];
+
+        // release the previous temporary image url
+        if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+            previewUrl = null;
+        }
+
+        // restore the origional image if selection is clear
+        if (!file) {
+            preview.src = originalSrc || '';
+            preview.hidden = !originalSrc;
+            return;
+        }
+
+        // create temporaty preview URL
+        previewUrl = URL.createObjectURL(file);
+
+        preview.src = previewUrl;
+        preview.hidden = false;
+    });
+};
+
 const initializeProductForm = () => {
     const form = document.querySelector('#product-form');
 
@@ -73,4 +107,5 @@ const initializeProductForm = () => {
     });
 };
 
+initializeImagePreview();
 initializeProductForm();
