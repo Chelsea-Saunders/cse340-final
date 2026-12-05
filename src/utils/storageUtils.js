@@ -3,12 +3,6 @@ import {randomUUID } from 'node:crypto';
 
 const BUCKET_NAME = process.env.SUPABASE_STORAGE_BUCKET || 'images';
 
-console.log('STORAGE CONFIG:', {
-    bucket: BUCKET_NAME,
-    envBucket: process.env.SUPABASE_STORAGE_BUCKET,
-    supabaseUrl: process.env.SUPABASE_URL
-});
-
 const IMAGE_TYPES = {
     'image/jpeg': 'jpg',
     'image/png': 'png',

@@ -1,4 +1,3 @@
-
 import { Router } from 'express';
 
 import aboutRoutes from './aboutRoutes.js';
@@ -8,6 +7,7 @@ import cartRoutes from './cartRoutes.js';
 import checkoutRoutes from './checkoutRoutes.js';
 import contactRoutes from './contactRoutes.js';
 import dashboardRoutes from './dashboardRoutes.js';
+import reviewRoutes from './reviewRoutes.js';
 
 const router = Router();
 
@@ -31,6 +31,7 @@ router.use('/cart', cartRoutes);
 router.use('/checkout', checkoutRoutes);
 
 //dashboard
+router.use('/dashboard/reviews', reviewRoutes);
 router.use('/dashboard', dashboardRoutes);
 
 export default router;
