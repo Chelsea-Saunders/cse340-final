@@ -1,0 +1,124 @@
+import * as reviewModel 
+    from '../models/reviewModel.js';
+
+import * as productModel
+    from '../models/productModel.js';
+
+// submit new product review
+export const submitReview = async (req, res, next) => {
+    const userId = req.session.user.id;
+    const productId = req.validateProductId;
+    const { rating, comment } = req.body;
+
+    try {
+        const product = await productModel.getProductById(
+            productId
+        );
+
+        if (!product) {
+            return res.status(404).send('Product not found');
+        }
+
+        await reviewModel.createReview({
+            userId,
+            productId,
+            rating,
+            comment
+        });
+
+        return res.redirect(
+            `/shop/item/${productId}?review=created#reviews`
+        );
+    } catch (err) {
+        // prevent duplicates
+        if (
+            err.code === '23505' &&
+            err.constraint === 'reviews_user_id_product_id_key'
+        ) {
+            return res.redirect(
+                `/shop/item/${productId}?review=duplicate#reviews`
+            );
+        }
+
+        return next(err);
+    }
+};
+
+// display all reviews of user
+export const showMyReviews = async (req, res, next) => {
+    try {
+        const reviews = await reviewModel.getReviewsByUserId(
+            req.session.user.id
+        );
+
+        return res.render('users/my-reviews', {
+            title: 'My Reviews',
+            user: req.session.user,
+            reviews,
+            updated: req.query.updated === '1',
+            deleted: req.query.deleted === '1'
+        });
+    } catch (err) {
+        return next(err);
+    }
+};
+
+// edit review form
+export const showEditReview = async (req, res, next) => {
+    try {
+        const review = await reviewModel.getReviewById(
+            req.validateReviewId,
+            req.session.user.id
+        );
+
+        if (!review) {
+            return res.status(404).send('Review not found');
+        }
+
+        return res.render('user/edit-review', {
+            title: 'Edit Review', 
+            user: req.session.user,
+            review
+        });
+    } catch (err) {
+        return next(err);
+    }
+};
+
+// update review
+export const editReview = async (req, res, next) => {
+    try {
+        const updated = await reviewModel.updateReview({
+            reviewId: req.validateReviewId,
+            userId: req.session.user.id,
+            rating: req.body.rating,
+            comment: req.body.comment
+        });
+
+        if (!updated) {
+            return res.status(404).send('Review not found');
+        }
+
+        return res.redirect('/dashboard/reviews?updated=1');
+    } catch (err) {
+        return next(err);
+    }
+};
+
+// delete review
+export const removeReview = async (req, res, next) => {
+    try {
+        const deleted = await reviewModel.deleteReview(
+            req.validatedReviewId, 
+            req.session.user.id
+        );
+
+        if (!deleted) {
+            return res.status(404).send('Review not found');
+        }
+
+        return res.redirect('/dashboard/reviews?deleted=1');
+    } catch (err) {
+        return next(err);
+    }
+};

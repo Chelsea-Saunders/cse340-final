@@ -1,5 +1,5 @@
-
 import * as productModel from '../models/productModel.js';
+import * as reviewModel from '../models/reviewModel.js';
 
 export const showAll = async (req, res, next) => {
     try {
@@ -39,16 +39,45 @@ export const showPrints = async (req, res, next) => {
 
 export const showItem = async (req, res, next) => {
     try {
-        const product = await  productModel.getProductById(req.validatedId);
+        const product = await  productModel.getProductById(
+            req.validatedId
+        );
 
         if (!product) {
             const err = new Error('Product not found');
             err.status = 404;
             return next(err);
         }
-        res.render('shop/item-details', { title: 'Item Details', product });
+
+        // get reviews and rating
+        const [reviews, reviewSummary] = await Promise.all([
+            reviewModel.getReviewsByProductId(product.id),
+            reviewModel.getProductReviewSummary(product.id)
+        ])
+
+        //is user logged in
+        const userId = req.session?.user?.id ?? null;
+
+        // have they already left a review?
+        const userReview = userId !== null
+            ? reviews.find(
+                    review => review.user_id === userId
+            ) ?? null
+            : null;
+
+            return res.render('shop/item-details', {
+                title: 'Item Details', 
+                product,
+                reviews,
+                reviewSummary,
+                userReview,
+                canReview: userId !== null && !userReview,
+                reviewCreated: req.query.review === 'created',
+                reviewDuplicate: req.query.review === 'duplicate'
+            });
+
     } catch (err) {
-        next(err);
+        return next(err);
     }
 };
 
