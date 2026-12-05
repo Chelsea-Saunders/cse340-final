@@ -1,0 +1,99 @@
+<div%- include('../partials/header') %>
+
+<main class="edit-reviews-page">
+    <h1>Edit Reviews</h1>
+
+    <p class="p">update your rating and product reviews</p>
+    
+    <a href="/dashboard" class="back-link">
+        &larr; Back to My Account
+    </a>
+
+    <!-- product information -->
+    <div class="edit-review-product">
+        <h2>
+            <a href="/shop/item/<%= review.product_id %>">
+                <%= review.product_name %>
+            </a>
+        </h2>
+
+    </div>
+
+     <!-- edit review form -->
+        <form
+             action="/dashboard/reviews/<%= review.id %>/edit"
+             method="POST"
+             class="review-form"
+        >
+            <!-- CSRF protection -->
+            <input 
+                type="hidden"
+                name="_csrf"
+                value="<%= locals.csrfToken || '' %>"
+            >
+
+            <!-- existing rating -->
+             <fieldset class="rating-fieldset">
+                <legent>Your Rating</legent>
+
+                <div class="star-rating">
+                    <% for (let star = 5; star >= 1; star--) { %>
+                    
+                    <input 
+                        type="radio"
+                        id="rating-<%= star %>"
+                        name="rating"
+                        value="<%= star %>"
+                        <%= review.rating === star ? 'checked' : '' %>
+                        required
+                    >
+
+                    <label for="rating-<%= star %>">
+                        <span aria-hidden="true">★</span>
+                        <span class="rating-label">
+                            <%= star %> out of 5
+                        </span>
+                    </label>
+
+                    <% } %>
+
+                </div>
+
+             </fieldset>
+
+             <!-- existing comment -->
+             <lable for="review-comment">
+                Your Review
+             </lable>
+
+             <textarea
+                id="review-comment"
+                name="comment"
+                rows="5"
+                maxlength="2000"
+                required
+            ><%= review.comment %></textarea>
+
+            <p class="review-help">
+                Maximum 2,000 characters
+            </p>
+
+            <div class="review-actions">
+
+                <button 
+                    type="submit"
+                    class="save-review-button">
+                    Save Changes
+                </button>
+
+                <a href="/dashboard/reviews" class="cancel-review-button">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </main>
+
+<%- include('../partials/footer') %>
