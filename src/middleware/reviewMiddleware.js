@@ -1,7 +1,7 @@
-const isValidated = (value) => {
+const isValidId = (value) => {
     return (
         typeof value === 'string' &&
-        /^\d=$/.test(value) &&
+        /^\d+$/.test(value) &&
         Number.isSafeInteger(Number(value)) &&
         Number(value) > 0 &&
         Number(value) <= 2147483647
@@ -29,7 +29,7 @@ export const validateReviewId = (req, res, next) => {
         return res.status(400).send('Invalid review ID');
     }
 
-    req.validateReviewId = Number(reviewId);
+    req.validatedReviewId = Number(reviewId);
 
     return next();
 };

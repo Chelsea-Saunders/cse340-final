@@ -7,7 +7,7 @@ import * as productModel
 // submit new product review
 export const submitReview = async (req, res, next) => {
     const userId = req.session.user.id;
-    const productId = req.validateProductId;
+    const productId = req.validatedProductId;
     const { rating, comment } = req.body;
 
     try {
@@ -67,7 +67,7 @@ export const showMyReviews = async (req, res, next) => {
 export const showEditReview = async (req, res, next) => {
     try {
         const review = await reviewModel.getReviewById(
-            req.validateReviewId,
+            req.validatedReviewId,
             req.session.user.id
         );
 
@@ -75,7 +75,7 @@ export const showEditReview = async (req, res, next) => {
             return res.status(404).send('Review not found');
         }
 
-        return res.render('user/edit-review', {
+        return res.render('users/edit-review', {
             title: 'Edit Review', 
             user: req.session.user,
             review
@@ -89,7 +89,7 @@ export const showEditReview = async (req, res, next) => {
 export const editReview = async (req, res, next) => {
     try {
         const updated = await reviewModel.updateReview({
-            reviewId: req.validateReviewId,
+            reviewId: req.validatedReviewId,
             userId: req.session.user.id,
             rating: req.body.rating,
             comment: req.body.comment

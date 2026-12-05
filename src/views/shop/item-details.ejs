@@ -15,6 +15,33 @@
 
     <div class="product-detail-info">
         <h1><%= product.name %></h1>
+
+        <!-- Product rating summary -->
+         <div class="product-rating-summary">
+            <% if (reviewSummary.review_count > 0) { %>
+            
+                <span class="rating-stars" aria-hidden="true">
+                    <%= '★'.repeat(Math.round(Number(reviewSummary.average_rating))) %>
+                    <%= '☆'.repeat(5 - Math.round(Number(reviewSummary.average_rating))) %>
+                </span>
+
+                <span class="rating-average">
+                    <%= Number(reviewSummary.average_rating).toFixed(1) %> out of 5
+                </span>
+
+                <a 
+                    href="#reviews"
+                    class="rating-count"
+                >
+                    (<%= reviewSummary.review_count %>
+                    <%= reviewSummary.review_count === 1 ? 'review' : 'reviews' %>)
+                </a>
+            <% } else { %>
+                <span class="rating-stars" aria-hidden="true">☆☆☆☆☆</span>
+                <a href="#reviews">No reviews yet</a>
+            <% } %>
+         </div>
+
         <p class="description"><%= product.description %></p>
         <div class="bottom">
             <p class="price">$<%= product.price %></p>
@@ -56,6 +83,202 @@
         </div>
         
     </div>
+</section>
+
+<!-- Customer Reviews -->
+<section id="reviews" class="product-reviews">
+    
+    <h2>Customer Reviews</h2>
+
+    <!-- Review Summary -->
+    <div class="review-summary">
+        <% if (reviewSummary.review_count > 0) { %>
+            
+            <span class="review-average">
+                <%= Number(reviewSummary.average_rating).toFixed(1) %>
+            </span>
+        
+            <span class="rating-stars" aria-hidden="true">
+                <%= '★'.repeat(Math.round(Number(reviewSummary.average_rating))) %>
+                <%= '☆'.repeat(5 - Math.round(Number(reviewSummary.average_rating))) %>
+            </span>
+
+            <p>
+                Based on <%= reviewSummary.review_count %>
+                <%= reviewSummary.review_count === 1 ? 'review' : 'reviews' %>
+            </p>
+        <% } else { %>
+            <p>There are no reviews for this product yet</p>
+        <% } %>
+    </div>
+
+    <!-- Review Submission message -->
+    <% if (reviewCreated) { %>
+        <p class="review-message success" role="status">
+            Thank you! Your review has been submitted.
+        </p>
+    <% } %>
+
+    <% if (reviewDuplicate) { %>
+        <p class="review-message error" role="alert">
+            You have already reviewed this product
+        </p>
+    <% } %>
+
+    <!-- Review submission form -->
+    <% if (canReview) { %>
+        <div class="write-review">
+            <h3>Write a Review</h3>
+
+            <form 
+                action="/dashboard/reviews/product/<%= product.id %>"
+                method="POST"
+                class="review-form"
+            >
+
+            <!-- CSRF protection -->
+            <input 
+                type="hidden" 
+                name="_csrf" 
+                value="<%= locals.csrfToken || '' %>">
+
+                <fieldset class="rating-fieldset">
+                    <legend>Your Rating</legend>
+
+                    <div class="star-rating">
+
+                        <% for (let star = 5; star >= 1; star--) { %>
+                        
+                            <input
+                                type="radio"
+                                id="rating-<%= star %>"
+                                name="rating"
+                                value="<%= star %>"
+                                required
+                            >
+
+                            <label for="rating-<%= star %>">
+                                <span aria-hidden="true">★</span>
+                                <span class="rating-label">
+                                    <%= star %> out of 5
+                                </span>
+                            </label>
+
+                        <% } %>
+
+
+                    </div>
+                </fieldset>
+
+                <label for="review-comment">
+                    Your Review
+                </label>
+
+                <textarea 
+                    id="review-comment"
+                    name="comment"
+                    rows="5"
+                    maxlength="2000"
+                    placeholder="Tell us what you think about this product..."
+                    required
+                ></textarea>
+
+                <p class="review-help">
+                    Maximum 2,000 characters.
+                </p>
+
+                <button type="submit">
+                    Submit Review
+                </button>
+            </form>
+        </div>
+    <% } else if (userReview) { %>
+    
+        <div class="existing-review">
+            <p>You have already reviewed this product</p>
+
+            <a href="/dashboard/reviews/<%= userReview.id %>/edit">
+                Edit Your Review
+            </a>
+
+            <a href="/dashboard/reviews">
+                My Reviews
+            </a>
+
+        </div>
+    <% } else {%>
+        <div class="review-login">
+            <p>
+                Want to share your experience with this product?
+            </p>
+
+            <a href="/auth/login">
+                Log in to write a review
+            </a>
+        </div>
+
+        <% } %>
+
+        <!-- Publish customer reviews -->
+        <div class="review-list">
+            <h3>What Our Customers Are Saying</h3>
+
+            <% if (reviews.length === 0) { %>
+
+                <p class="no-reviews">
+                    Be the first to review this product
+                </p>
+
+            <% } else { %>
+
+                <% reviews.forEach(review => { %>
+                 
+                    <article class="review-card">
+                        <div class="review-card-header">
+                            <h4><%= review.reviewer_name %></h4>
+
+                            <span class="rating-stars"
+                                aria-label="<%= review.rating %> out of 5 stars">
+                                <%= '★'.repeat(review.rating) %>
+                                <%= '☆'.repeat(5 - review.rating) %>
+
+                            </span>
+                        </div>
+
+                        <time datetime="<%= new Date(review.created_at).toISOString() %>">
+
+                            <%= new Date(review.created_at).toLocaleDateString('en-US', {
+                                month: 'long',
+                                day: 'numeric',
+                                year: 'numeric'
+                            }) %>
+
+                        </time>
+
+                        <p class="review-comment">
+
+                            <%=review.comment %>
+
+                        </p>
+
+                        <% if (
+                            new Date(review.updated_at).getTime() >
+                            new Date(review.created_at).getTime()
+                        ) { %>
+
+                            <small class="review-edited">
+                                Edited
+                            </small>
+
+                        <% } %>
+
+                    </article>
+
+                <% }); %>
+
+            <% } %>
+
+        </div>
 </section>
 
 <%- include('../partials/footer') %>
