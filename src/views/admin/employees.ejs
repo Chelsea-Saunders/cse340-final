@@ -15,6 +15,7 @@
                         <th>Name</th>
                         <th>Email</th>
                         <th>Role</th>
+                        <th>Permissions</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
@@ -26,22 +27,51 @@
                             <td><%= employee.email %></td>
                             <td><%= employee.role %></td>
                             <td>
-                                <form 
-                                    action="/dashboard/employees/remove/<%= employee.id %>"
-                                    method="POST"
-                                    onsubmit="return confirm('Are you sure you want to remove this employee?');"
-                                >
+                                <% if (employee.permissions.length === 0) { %>
+                                    <span class="no-permissions">
+                                        No permissions assigned
+                                    </span>
+                                <% } else { %>
+                                    <ul class="employee-permission-list">
+                                        <% employee.permissions.forEach(permission => { %>
+                                            <li class="employee-permission-tag">
+                                                <%= permissionLabels[permission] %>
+                                            </li>
+                                        <% }); %>
+                                    </ul>
+                                <% } %>
+                            </td>
+                            <td>
+                                <div class="employee-actions">
 
-                                <input type="hidden" name="_csrf" value="<%= locals.csrfToken || '' %>">
+                                    <a
+                                        href="/dashboard/employees/<%= employee.id %>/edit"
+                                        class="edit-employee-btn"
+                                    >
+                                        Edit Permissions
+                                    </a>
 
-                                <button 
-                                    type="submit"
-                                    class="remove-employee-btn"
-                                >
-                                    Remove
-                                </button>
+                                    <form 
+                                        action="/dashboard/employees/remove/<%= employee.id %>"
+                                        method="POST"
+                                        onsubmit="return confirm('Are you sure you want to remove this employee?');"
+                                    >
 
-                                </form>
+                                    <input 
+                                        type="hidden" 
+                                        name="_csrf" 
+                                        value="<%= locals.csrfToken || '' %>">
+
+                                    <button 
+                                        type="submit"
+                                        class="remove-employee-btn"
+                                    >
+                                        Remove
+                                    </button>
+
+                                    </form>
+                                </div>
+                                
                             </td>
                         </tr>
                     <% }); %>
@@ -51,16 +81,23 @@
     <% } %>
 
     <section class="employee-add-section">
-        
+
         <h2>Add Employee</h2>
 
         <% if (customers.length === 0) { %>
-            <p>No eligible customer accounts found.</p>
-        <% } else { %>
-            <form action="/dashboard/employees/add" method="POST">
+            <p>No eligible customer accounts found</p>
 
-                <input type="hidden" name="_csrf" value="<%= locals.csrfToken || '' %>">
-                
+        <% } else { %>
+            <form
+                action="/dashboard/employees/add"
+                method="POST"
+            >
+                <input 
+                    type="hidden" 
+                    name="_csrf" 
+                    value="<%= locals.csrfToken || '' %>"
+                >
+
                 <div class="form-group">
                     <label 
                         for="userId">
@@ -82,6 +119,38 @@
                         <% }); %>
                     </select>
                 </div>
+                
+                <fieldset class="employee-permissions-fieldset">
+
+                    <legend>Assign Permissions</legend>
+
+                    <p class="permission-help">
+                        Select which permissions you want this employee to have
+                    </p>
+
+                    <div class="employee-permission-options">
+
+                        <% availablePermissions.forEach(permission => { %>
+                            
+                            <label class="employee-permission-option-label">
+
+                                <input
+                                    type="checkbox"
+                                    name="permissions"
+                                    value="<%= permission %>"
+                                >
+
+                                <span>
+                                    <%= permissionLabels[permission] %>
+                                </span>
+
+                            </label>
+
+                        <% }) %>
+
+                    </div>
+
+                </fieldset>
 
                 <button 
                     type="submit"
@@ -89,8 +158,11 @@
                 >
                     Add Employee
                 </button>
+
             </form>
+
         <% } %>
+
     </section>
 
     <a href="/dashboard/admin" class="continue-shopping">

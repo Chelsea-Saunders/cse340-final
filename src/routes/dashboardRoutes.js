@@ -183,7 +183,7 @@ router.post(
 router.post(
     '/employees/remove/:id',
     requireAdmin,
-    validateId('parmas', 'id'),
+    validateId('params', 'id'),
     employeeController.removeEmployee
 );
 
