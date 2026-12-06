@@ -114,21 +114,6 @@ CREATE TABLE IF NOT EXISTS order_status_history (
     changed_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE TABLE IF NOT EXISTS employee_permissions (
-    user_id INTEGER NOT NULL
-        REFERENCES users(id) ON DELETE CASCADE,
-    permission VARCHAR(50) NOT NULL
-        CHECK (permission IN (
-            'manage_messages',
-            'manage_orders',
-            'moderate_reviews',
-            'view_inventory',
-            'manage_products',
-            'view_store_overview'
-        )),
-    PRIMARY KEY (user_id, permission)
-);
-
 -- ==========================================
 -- PRODUCT REVIEWS
 -- ==========================================
