@@ -85,3 +85,57 @@ export const getEmployeeById = async (userId) => {
 
     return result.rows[0] || null;
 };
+
+// create employee from user and assign permissions
+export const addEmployee = async (userId, permissions = []) => {
+    const client = await pool.connect();
+
+    try {
+        await client.query('BEGIN');
+
+        // make a user an employee
+        const result = await client.query(
+            `UPDATE users
+            SET role = 'employee'
+            WHERE id = $1
+                AND role = 'user'
+            RETURNING id`,
+            [userId]
+        );
+
+        // verify the change
+        if (result.rowCount !== 1) {
+            await client.query('ROLLBACK');
+            return false;
+        }
+
+        // remove any previously assigned permissions
+        await client.query(
+            `DELETE FROM employee_permissions
+            WHERE user_id = $1`,
+            [userId]
+        );
+
+        // assign selected permissions
+        for (const permission of permissions) {
+            await client.query(
+                `INSERT INTO employee_permissions (
+                user_id,
+                permission
+            )
+            VALUES ($1, $2)`,
+            [userId, permission]
+            );
+        }
+
+        await client.query('COMMIT');
+
+        return true;
+        
+    } catch (err) {
+        await client.query('ROLLBACK');
+        throw err;
+    } finally {
+        client.release();
+    }
+};
