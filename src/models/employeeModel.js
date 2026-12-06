@@ -9,7 +9,7 @@ export const getEmployeePermissions = async (userId) => {
             ON u.id = ep.user_id
         WHERE ep.user_id = $1
             AND u.role = 'employee'
-        ORDER BY ep.permissions`,
+        ORDER BY ep.permission`,
         [userId]
     );
 
@@ -20,7 +20,7 @@ export const getEmployeePermissions = async (userId) => {
 export const hasPermission = async (userId, permission) => {
     const result = await pool.query(
             `SELECT 1
-            FROM employee_permission ep
+            FROM employee_permissions ep
                 JOIN users u 
                     ON u.id = ep.user_id
             WHERE ep.user_id = $1
@@ -79,7 +79,7 @@ export const getEmployeeById = async (userId) => {
                 on u.id = ep.user_id
         WHERE u.id = $1
             AND u.role = 'employee'
-        GROUP BY u.id, u.name, u.email, u.role`
+        GROUP BY u.id, u.name, u.email, u.role`,
         [userId]
     );
 
@@ -216,6 +216,12 @@ export const removeEmployee = async (userId) => {
         );
 
         // verify they were removed
+        if (result.rowCount !== 1) {
+            await client.query('ROLLBACK');
+            return false;
+        }
+
+        // remove employe permissions
         await client.query(
             `DELETE FROM employee_permissions
             WHERE user_id = $1`,
