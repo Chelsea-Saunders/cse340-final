@@ -64,3 +64,29 @@ export const validateReviewSubmission = (req, res, next) => {
 
     return next();
 };
+
+// Validate employee/admin review response
+export const validateReviewResponse = (req, res, next) => {
+    const response = req.body?.response;
+
+    if (typeof response !== 'string') {
+        return res.status(400).send(
+            'Invalid review response'
+        );
+    }
+
+    const trimmedResponse = response.trim();
+
+    if (
+        trimmedResponse.length < 1 ||
+        trimmedResponse.length > 2000
+    ) {
+        return res.status(400).send(
+            'Review response must be between 1 and 2000 characters'
+        );
+    }
+
+    req.validatedResponse = trimmedResponse;
+
+    return next();
+};

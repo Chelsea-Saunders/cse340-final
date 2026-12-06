@@ -4,7 +4,8 @@ export const EMPLOYEE_PERMISSIONS = Object.freeze([
     'moderate_reviews',
     'view_inventory',
     'manage_products',
-    'view_store_overview'
+    'view_store_overview',
+    'respond_to_reviews'
 ]);
 
 export const PERMISSION_LABELS = Object.freeze({
@@ -13,5 +14,6 @@ export const PERMISSION_LABELS = Object.freeze({
     moderate_reviews: 'Moderate Product Reviews',
     view_inventory: 'View Inventory',
     manage_products: 'Manage Products',
-    view_store_overview: 'View Store Overview'
+    view_store_overview: 'View Store Overview',
+    respond_to_reviews: 'Respond to Product Reviews'
 });

@@ -88,21 +88,6 @@ CREATE TABLE if NOT EXISTS contact_messages (
 	created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE TABLE IF NOT EXISTS reviews (
-    id SERIAL PRIMARY KEY,
-    user_id INTEGER NOT NULL
-        REFERENCES users(id) ON DELETE CASCADE,
-    product_id INTEGER NOT NULL
-        REFERENCES products(id) ON DELETE CASCADE,
-    rating INTEGER NOT NULL
-        CHECK (rating BETWEEN 1 AND 5),
-    comment TEXT NOT NULL
-        CHECK (char_length(comment) BETWEEN 1 AND 2000),
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    UNIQUE (user_id, product_id)
-);
-
 CREATE TABLE IF NOT EXISTS order_status_history (
     id SERIAL PRIMARY KEY,
     order_id INTEGER NOT NULL
@@ -151,7 +136,8 @@ CREATE TABLE IF NOT EXISTS employee_permissions (
             'moderate_reviews',
             'view_inventory',
             'manage_products',
-            'view_store_overview'
+            'view_store_overview',
+			'respond_to_reviews'
         )),
     PRIMARY KEY (user_id, permission)
 );
@@ -185,3 +171,20 @@ CREATE TABLE IF NOT EXISTS session (
 
 CREATE INDEX IF NOT EXISTS "IDX_session_expire"
 ON session (expire);
+
+
+-- =========================
+-- PRODUCT REVIEW RESPONSES
+-- =========================
+
+CREATE TABLE IF NOT EXISTS review_responses (
+	id SERIAL PRIMARY KEY,
+	review_id INTEGER NOT NULL UNIQUE
+		REFERENCES review(id) ON DELETE CASCADE,
+	responded_by INTEGER
+		REFERENCES user(id) ON DELETE SET NULL,
+	response TEXT NOT NULL
+		CHECK (char_length(btrim(response)) BETWEEN 1 AND 2000),
+	created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+	updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
