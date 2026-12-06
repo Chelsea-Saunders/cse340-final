@@ -163,18 +163,27 @@ router.post(
     employeeController.addEmployee
 );
 
-// router.post(
-//     '/employees/:id/permissions',
-//     requireAdmin,
-//     validateId('params', 'id'),
-//     validateEmployeePermissions,
-//     employeeController.updateEmployeePermissions
-// );
+// employee permissions page
+router.get(
+    '/employees/:id/edit',
+    requireAdmin,
+    validateId('params', 'id'),
+    employeeController.showEditEmployee
+);
 
+// update employee permission
 router.post(
-    '/employees/remove/:id', 
+    '/employees/:id/permissions', 
     requireAdmin, 
     validateId('params', 'id'),
+    validateEmployeePermissions,
+    employeeController.updateEmployeePermissions
+);
+
+router.post(
+    '/employees/remove/:id',
+    requireAdmin,
+    validateId('parmas', 'id'),
     employeeController.removeEmployee
 );
 
