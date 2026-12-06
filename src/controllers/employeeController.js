@@ -1,38 +1,45 @@
 import * as userModel from '../models/userModel.js';
+import * as employeeModel from '../models/employeeModel.js';
+
+import {
+    EMPLOYEE_PERMISSIONS,
+    PERMISSION_LABELS
+} from '../utils/permissionUtils.js';
 
 export const showManageEmployees = async (req, res, next) => {
     try {
-        const employees = await userModel.getUserByRole('employee');
+        const employees = await employeeModel.getEmployees();
         const customers = await userModel.getUserByRole('user');
-        // const admins = await userModel.getUserByRole('admin');
 
         res.render('admin/employees', {
             title: 'Employee Management',
             user: req.session.user,
             employees,
             customers,
-            // admins
+            availablePermissions: EMPLOYEE_PERMISSIONS,
+            permissionLabels: PERMISSION_LABELS
         });
 
     } catch (err) {
-        console.error('Unable to load employees:', err);
-        next(err);
+        return next(err);
     }
 };
 
 export const addEmployee = async (req, res, next) => {
     try {
-        const updated = await userModel.updateUserRole(
+        const updated = await employeeModel.addEmployee(
             req.validatedId, 
-            'employee',
-            'user'
+            req.validatedPermissions
         );
 
         if (!updated) {
-            return res.status(400).send('Unable to add employee');
+            return res.status(400).send(
+                'Unable to add employee'
+            );
         }
 
         return res.redirect('/dashboard/employees');
+
     } catch (err) {
         return next(err);
     }
@@ -41,14 +48,64 @@ export const addEmployee = async (req, res, next) => {
 export const removeEmployee = async (req, res, next) => {
 
     try {
-        const updated = await userModel.updateUserRole(
-            req.validatedId, 
-            'user', 
-            'employee'
+        const updated = await employeeModel.removeEmployee(
+            req.validatedId
         );
 
         if (!updated) {
-            return res.status(400).send('Unable to remove employee');
+            return res.status(400).send(
+                'Unable to remove employee'
+            );
+        }
+
+        return res.redirect('/dashboard/employees');
+
+    } catch (err) {
+        return next(err);
+    }
+};
+
+// employee permission editing page
+export const showEditEmployee = async (req, res, next) => {
+    try {
+        const employee = await employeeModel.getEmployeeById(
+            req.validatedId
+        );
+
+        if (!employee) {
+            return res.status(404).send(
+                'Employee not found'
+            );
+        }
+
+        return res.render('admin/edit-employee', {
+            title: 'Edit Employee Permissions',
+            user: req.session.user,
+            employee,
+            availablePermissions: EMPLOYEE_PERMISSIONS,
+            permissionLabels: PERMISSION_LABELS
+        });
+    } catch (err) {
+        return next(err);
+    }
+};
+
+// update assigned employee permissions
+export const updateEmployeePermissions = async (
+    req, 
+    res, 
+    next
+) => {
+    try {
+        const updated = await employeeModel.updateEmployeePermissions(
+            req.validatedId,
+            req.validatedPermissions
+        );
+
+        if (!updated) {
+            return res.status(404).send(
+                'Employee not found'
+            );
         }
 
         return res.redirect('/dashboard/employees');
