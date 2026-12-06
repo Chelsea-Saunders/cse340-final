@@ -9,13 +9,7 @@
 
     <h2 class="employee-h2">Employee Tools</h2>
 
-    <%
-        const activePermissions = permissions.filter(
-            permission => permission !== 'moderate_reviews'
-        );
-    %>
-
-    <% if (activePermissions.length === 0) { %>
+    <% if (permissions.length === 0) { %>
 
         <p class="no-employee-tools">
             You currently have no available employee tools.

@@ -42,3 +42,15 @@
     </a>
 
 <% } %>
+
+<% if (
+    permissions.includes('respond_to_reviews') ||
+    permissions.includes('moderate_reviews')
+    ) { %>
+
+    <a href="/dashboard/manage-reviews" class="account-card">
+        <h2>Product Review Management</h2>
+        <p>View and manage customer product reviews</p>
+    </a>
+
+<% } %>

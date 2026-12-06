@@ -26,12 +26,16 @@ import * as inventoryController
 import * as storeController
     from '../controllers/storeController.js';
 
+import * as reviewController
+    from '../controllers/reviewController.js';
+
 // middleware
 import { 
     requireLogin,
     requireEmployee,
     requireAdmin, 
-    requirePermission
+    requirePermission,
+    requireAnyPermission
 } from '../middleware/authMiddleware.js';
 
 import {
@@ -58,6 +62,9 @@ import { uploadProductImage }
 
 import { validateEmployeePermissions
 } from '../middleware/employeeMiddleware.js';
+
+import { validateReviewResponse 
+} from '../middleware/reviewMiddleware.js';
 
 const router = Router();
 
@@ -251,6 +258,50 @@ router.get(
     '/store-overview',
     requirePermission('view_store_overview'),
     storeController.showStoreOverview
+);
+
+// reviews management
+router.get(
+    '/manage-reviews',
+    requireAnyPermission(
+        'respond_to_reviews',
+        'moderate_reviews'
+    ),
+    reviewController.showManageReviews
+);
+
+// respond to reviews
+router.post(
+    '/manage-reviews/:id/respond',
+    requirePermission('respond_to_reviews'),
+    validateId('params', 'id'),
+    validateReviewResponse,
+    reviewController.submitReviewResponse
+);
+
+// edit review response
+router.post(
+    '/manage-reviews/:id/edit-response',
+    requirePermission('respond_to_reviews'),
+    validateId('params', 'id'),
+    validateReviewResponse,
+    reviewController.editReviewResponse
+);
+
+// delete review
+router.post(
+    '/manage-reviews/:id/delete-response',
+    requirePermission('respond_to_reviews'),
+    validateId('params', 'id'),
+    reviewController.removeReviewResponse
+);
+
+// moderate review
+router.post(
+    '/manage-reviews/:id/moderate',
+    requirePermission('respond_to_reviews'),
+    validateId('params', 'id'),
+    reviewController.moderateReview
 );
 
 export default router;

@@ -129,7 +129,7 @@ export const getAllReviews = async () => {
             p.name AS product_name,
             p.image_sm,
             rr.id AS response_id,
-            rr.response_by,
+            rr.responded_by,
             staff.name AS responder_name,
             rr.created_at AS response_created_at,
             rr.updated_at AS response_updated_at

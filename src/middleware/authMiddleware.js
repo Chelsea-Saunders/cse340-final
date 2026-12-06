@@ -88,3 +88,58 @@ export const requirePermission = (permission) => {
         }
     };
 };
+
+// require permissions
+export const requireAnyPermission = (...permissions) => {
+    return async (req, res, next) => {
+        if (!req.session?.user) {
+            return res.redirect('/auth/login');
+        }
+
+        try {
+            const userId = req.session.user.id;
+            const role = await userModel.getUserRole(userId);
+
+            if (!role) {
+                return res.status(403).send(
+                    'Access denied'
+                );
+            }
+            req.session.role = role;
+
+            if (role === 'admin') {
+                return next();
+            }
+
+            // deny users
+            if (role !== 'employee') {
+                return res.status(403).send(
+                    'Access denied'
+                );
+            }
+
+            // employee permissions
+            const employeePermissions = 
+            await employeeModel.getEmployeePermissions(
+                userId
+            );
+
+            // check permissions
+            const hasPermission = permissions.some(
+                permission =>
+                    employeePermissions.includes(permission)
+            );
+
+            if (!hasPermission) {
+                return res.status(403).send(
+                    'Access Denied'
+                );
+            }
+
+            return next();
+
+        } catch (err) {
+            return next(err);
+        }
+    };
+};
