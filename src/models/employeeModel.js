@@ -131,10 +131,68 @@ export const addEmployee = async (userId, permissions = []) => {
         await client.query('COMMIT');
 
         return true;
-        
+
     } catch (err) {
         await client.query('ROLLBACK');
         throw err;
+    } finally {
+        client.release();
+    }
+};
+
+// update existing employee permissions
+export const updateEmployeePermissions = async (
+    userId, 
+    permissions = []
+) => {
+    const client = await pool.connect();
+
+    try {
+        await client.query('BEGIN');
+
+        // verify employee acct
+        const result = await client.query(
+            `SELECT id
+            FROM users
+            WHERE id = $1
+                AND role = 'employee'
+            FOR UPDATE`,
+            [userId]
+        );
+
+        // verify they're an employee
+        if (result.rowCount !== 1) {
+            await client.query('ROLLBACK');
+            return false;
+        }
+
+        // remove existing permissions
+        await client.query(
+            `DELETE FROM employee_permissions
+            WHERE user_id = $1`,
+            [userId]
+        );
+
+        // give them new permissions
+        for (const permission of permissions) {
+            await client.query(
+                `INSERT INTO employee_permissions (
+                user_id,
+                permission
+            )
+            VALUES ($1, $2)`,
+            [userId, permission]
+            );
+        }
+
+        await client.query('COMMIT');
+
+        return true;
+
+    } catch (err) {
+        await client.query('ROLLBACK');
+        throw err;
+
     } finally {
         client.release();
     }
