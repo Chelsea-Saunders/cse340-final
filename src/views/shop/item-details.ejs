@@ -18,6 +18,7 @@
 
         <!-- Product rating summary -->
          <div class="product-rating-summary">
+
             <% if (reviewSummary.review_count > 0) { %>
             
                 <span class="rating-stars" aria-hidden="true">
@@ -29,17 +30,31 @@
                     <%= Number(reviewSummary.average_rating).toFixed(1) %> out of 5
                 </span>
 
-                <a 
-                    href="#reviews"
-                    class="rating-count"
-                >
-                    (<%= reviewSummary.review_count %>
-                    <%= reviewSummary.review_count === 1 ? 'review' : 'reviews' %>)
-                </a>
             <% } else { %>
+
                 <span class="rating-stars" aria-hidden="true">☆☆☆☆☆</span>
-                <a href="#reviews">No reviews yet</a>
             <% } %>
+
+            <button 
+                type="button"
+                class="rating-count"
+                id="reviews-toggle"
+                aria-expanded="<%= Boolean(reviewCreated || reviewDuplicate) %>"
+                aria-controls="reviews"
+            >
+
+            <% if (reviewSummary.review_count > 0) { %>
+
+                (<%= reviewSummary.review_count %>
+                <%= Number(reviewSummary.review_count) === 1 ? 'review' : 'reviews' %>)
+
+            <% } else { %>
+
+                No reviews yet
+            
+            <% } %>
+            </button>
+
          </div>
 
         <p class="description"><%= product.description %></p>
@@ -86,7 +101,11 @@
 </section>
 
 <!-- Customer Reviews -->
-<section id="reviews" class="product-reviews">
+<section 
+    id="reviews" 
+    class="product-reviews"
+    <%= reviewCreated || reviewDuplicate ? '' : 'hidden' %>
+>
     
     <h2>Customer Reviews</h2>
 
@@ -255,11 +274,7 @@
 
                         </time>
 
-                        <p class="review-comment">
-
-                            <%=review.comment %>
-
-                        </p>
+                        <p class="review-comment"><%=review.comment %></p>
 
                         <% if (
                             new Date(review.updated_at).getTime() >
@@ -279,6 +294,15 @@
             <% } %>
 
         </div>
+
+        <!-- close reviews button -->
+        <button 
+            type="button"
+            class="close-reviews-button"
+            id="close-reviews"
+        >
+            Hide Reviews
+        </button>
 </section>
 
 <%- include('../partials/footer') %>

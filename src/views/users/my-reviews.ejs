@@ -26,9 +26,15 @@
      <!-- user review -->
       <% if (reviews.length === 0) { %>
         <div class="no-reviews">
-            <p>You haven't reviewed any products yet</p>
+            <p class="p">You haven't reviewed any products yet</p>
 
-            <a href="/shop">Browse Products</a>
+            <a 
+                href="/shop"
+                class="return"
+            >
+                Browse Products
+            </a>
+
         </div>
 
     <% } else { %>
@@ -59,6 +65,7 @@
 
                             <span
                                 class="rating-stars"
+                                role="img"
                                 aria-label="<%= review.rating %> out of 5 stars"
                             >
                                 <%= '★'.repeat(review.rating) %>
@@ -79,9 +86,7 @@
 
                      <!-- review content -->
 
-                     <p class="review-comment">
-                        <%= review.comment %>
-                     </p>
+                     <p class="review-comment"><%= review.comment %></p>
 
                      <% if (
                         new Date(review.updated_at).getTime() >

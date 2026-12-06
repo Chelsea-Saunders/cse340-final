@@ -36,11 +36,11 @@ export const validateReviewId = (req, res, next) => {
 
 // validate review submission/updates
 export const validateReviewSubmission = (req, res, next) => {
-    const { rating, comment } = req.body ?? {}
+    const { rating, comment } = req.body ?? {};
 
     const cleanRating =
         typeof rating === 'string' && /^[1-5]$/.test(rating)
-            ? Number (rating)
+            ? Number(rating)
             : null;
 
     const cleanComment = 

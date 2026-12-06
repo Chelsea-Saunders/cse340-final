@@ -57,20 +57,19 @@
     }
 
     button {
-        background-color: var(--primary-light);
+        background-color: #fff;
         color: var(--text);
         cursor: pointer;
-        border-radius: var(--radius-sm);
+        /* border-radius: var(--radius-sm); */
         padding: 5px;
-        border: 1px solid var(--border-light);
-        box-shadow: 2px 2px 5px #6f7364;
+        border: none;
+        box-shadow: none;
         transition: 
-        transform 0.25s ease, 
-        background-color 0.25s ease;
+        transform 0.25s ease;
 
         &:hover {
             transform: scale(1.1);
-            background-color: var(--primary-hover);
+            text-decoration: underline;
         }
     }
 

@@ -1,21 +1,37 @@
-<div%- include('../partials/header') %>
+<%- include('../partials/header') %>
 
 <main class="edit-reviews-page">
-    <h1>Edit Reviews</h1>
+    <h1>Edit Review</h1>
 
-    <p class="p">update your rating and product reviews</p>
+    <p class="p">Update your rating and product review</p>
     
-    <a href="/dashboard" class="back-link">
-        &larr; Back to My Account
+    <a href="/dashboard/reviews" class="back-link">
+        &larr; Back to My Reviews
     </a>
 
     <!-- product information -->
     <div class="edit-review-product">
-        <h2>
+
+        <% if (review.image_sm) { %>
             <a href="/shop/item/<%= review.product_id %>">
+                <img 
+                    src="<%= review.image_sm %>"
+                    alt="<%= review.product_name %>"
+                    loading="lazy"
+                >
+            </a>
+        <% } %>
+
+        <div class="edit-review-product-info">
+            <p>Reviewing</p>
+
+            <h2>
+                <a href="/shop/item/<%= review.product_id %>">
                 <%= review.product_name %>
             </a>
-        </h2>
+
+            </h2>
+        </div>
 
     </div>
 
@@ -34,7 +50,7 @@
 
             <!-- existing rating -->
              <fieldset class="rating-fieldset">
-                <legent>Your Rating</legent>
+                <legend>Your Rating</legend>
 
                 <div class="star-rating">
                     <% for (let star = 5; star >= 1; star--) { %>
@@ -44,7 +60,7 @@
                         id="rating-<%= star %>"
                         name="rating"
                         value="<%= star %>"
-                        <%= review.rating === star ? 'checked' : '' %>
+                        <%= Number(review.rating) === star ? 'checked' : '' %>
                         required
                     >
 
@@ -62,9 +78,9 @@
              </fieldset>
 
              <!-- existing comment -->
-             <lable for="review-comment">
+             <label for="review-comment">
                 Your Review
-             </lable>
+             </label>
 
              <textarea
                 id="review-comment"
@@ -80,15 +96,17 @@
 
             <div class="review-actions">
 
+                <a 
+                    href="/dashboard/reviews" 
+                    class="cancel-review-button">
+                    Cancel
+                </a>
+
                 <button 
                     type="submit"
                     class="save-review-button">
                     Save Changes
                 </button>
-
-                <a href="/dashboard/reviews" class="cancel-review-button">
-                    Cancel
-                </a>
 
             </div>
 

@@ -111,3 +111,68 @@ document.addEventListener('DOMContentLoaded', () => {
     // update to new invntory every 5 seconds
     setInterval(refreshAvailability, 5000);
 });
+
+// close reviews button
+const initializeReviewsToggle = () => {
+    const toggle = document.querySelector('#reviews-toggle');
+    const reviews = document.querySelector('#reviews');
+    const closeButton = document.querySelector('#close-reviews');
+
+    if (!toggle || !reviews) return;
+
+    const scrollBehavior = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches ? 'instant' : 'smooth';
+
+    const setReviewsVisible = (isExpanded) => {
+        reviews.hidden = !isExpanded;
+
+        toggle.setAttribute(
+            'aria-expanded',
+            String(isExpanded)
+        );
+    };
+
+    // open/close
+    toggle.addEventListener('click', () => {
+        const isExpanded = 
+            toggle.getAttribute('aria-expanded') === 'true';
+
+        setReviewsVisible(!isExpanded);
+
+        if (!isExpanded) {
+            reviews.scrollIntoView({
+                behavior: scrollBehavior,
+                block: 'start'
+            });
+        }
+    });
+
+    // close reviews button 
+    closeButton?.addEventListener('click', () => {
+        setReviewsVisible(false);
+
+        toggle.focus({ preventScroll: true });
+
+        toggle.scrollIntoView({
+            behavior: scrollBehavior,
+            block: 'center'
+        });
+    });
+
+    // direct link to reviews
+    if (window.location.hash === '#reviews') {
+        setReviewsVisible(true);
+
+        reviews.scrollIntoView({
+            behavior: scrollBehavior,
+            block: 'start'
+        });
+    }
+};
+
+
+document.addEventListener(
+    'DOMContentLoaded',
+    initializeReviewsToggle
+)

@@ -19,6 +19,7 @@
 @import url('./auth.css');
 @import url('./dashboard.css');
 @import url('./profile.css');
+@import url('./reviews.css');
 
 /* admin */
 @import url('./productManagement.css');

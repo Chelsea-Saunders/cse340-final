@@ -33,7 +33,7 @@ export const getReviewsByUserId = async (userId) => {
 // get specific review created by user
 export const getReviewById = async (reviewId, userId) => {
     const result = await pool.query(
-        `SELECT r.*, p.name AS product_name
+        `SELECT r.*, p.name AS product_name, p.image_sm
         FROM reviews r
         INNER JOIN products p
             ON r.product_id = p.id
