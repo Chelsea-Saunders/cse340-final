@@ -197,3 +197,40 @@ export const updateEmployeePermissions = async (
         client.release();
     }
 };
+
+// remove employee role (and permissions)
+export const removeEmployee = async (userId) => {
+    const client = await pool.connect();
+
+    try {
+        await client.query('BEGIN');
+
+        // demote employee to user
+        const result = await client.query(
+            `UPDATE users
+            SET role = 'user'
+            WHERE id = $1
+                AND role = 'employee'
+            RETURNING id`,
+            [userId]
+        );
+
+        // verify they were removed
+        await client.query(
+            `DELETE FROM employee_permissions
+            WHERE user_id = $1`,
+            [userId]
+        );
+
+        await client.query('COMMIT');
+
+        return true;
+
+    } catch (err) {
+        await client.query('ROLLBACK');
+        throw err;
+
+    } finally {
+        client.release();
+    }
+};
