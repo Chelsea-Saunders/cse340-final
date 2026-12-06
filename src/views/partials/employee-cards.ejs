@@ -1,4 +1,44 @@
-<a href="/dashboard/contact-messages" class="account-card">
-    <h2>Contact Messages</h2>
-    <p>View and respond to customer inquiries</p>
-</a>
+<% if (permissions.includes('manage_messages')) { %>
+
+    <a href="/dashboard/contact-messages" class="account-card">
+        <h2>Contact Messages</h2>
+        <p>View and respond to customer inquiries</p>
+    </a>
+
+<% } %>
+
+<% if (permissions.includes('manage_orders')) { %>
+
+    <a href="/dashboard/orders" class="account-card">
+        <h2>Order Management</h2>
+        <p>View manage customer orders</p>
+    </a>
+
+<% } %>
+
+<% if (permissions.includes('view_inventory')) { %>
+
+    <a href="/dashboard/inventory" class="account-card">
+        <h2>Inventory</h2>
+        <p>View product inventory and stock levels</p>
+    </a>
+
+<% } %>
+
+<% if (permissions.includes('manage_products')) { %>
+
+    <a href="/dashboard/products" class="account-card">
+        <h2>Manage Products</h2>
+        <p>Add, edit, and remove store products</p>
+    </a>
+
+<% } %>
+
+<% if (permissions.includes('view_store_overview')) { %>
+
+    <a href="/dashboard/store-overview" class="account-card">
+        <h2>Store Overview</h2>
+        <p>View store activity and performance</p>
+    </a>
+
+<% } %>

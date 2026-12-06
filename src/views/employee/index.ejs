@@ -9,14 +9,37 @@
 
     <h2 class="employee-h2">Employee Tools</h2>
 
-    <section class="account-dashboard">
-        <%- include('../partials/employee-cards') %>
-    </section>
+    <%
+        const activePermissions = permissions.filter(
+            permission => permission !== 'moderate_reviews'
+        );
+    %>
+
+    <% if (activePermissions.length === 0) { %>
+
+        <p class="no-employee-tools">
+            You currently have no available employee tools.
+            Please contact an administrator if you need access.
+        </p>
+
+    <% } else { %>
+
+        <section class="account-dashboard">
+
+            <%- include('../partials/employee-cards', {
+                permissions
+            }) %>
+
+        </section>
+
+    <% } %>
 
     <h2 class="employee-h2">My Account</h2>
-    
+
     <section class="account-dashboard">
+
         <%- include('../partials/account-cards') %>
+        
     </section>
 
 </main>

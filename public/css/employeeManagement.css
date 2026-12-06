@@ -140,3 +140,14 @@
         width: 100%;
     }
 }
+
+/* Employee dashboard - no available tools */
+.no-employee-tools {
+    padding: 1.25rem;
+    margin: 1rem 0 2rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-md);
+    text-align: center;
+    font-style: italic;
+    line-height: 1.6;
+}
