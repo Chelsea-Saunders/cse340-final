@@ -1,4 +1,5 @@
 import * as userModel from '../models/userModel.js';
+import * as employeeModel from '../models/employeeModel.js';
 
 export const requireLogin = (req, res, next) => {
     if (!req.session?.user) {
@@ -72,7 +73,7 @@ export const requirePermission = (permission) => {
             }
 
             // check assigned employee permissions
-            const hasPermission = await userModel.hasPermission(
+            const hasPermission = await employeeModel.hasPermission(
                 userId,
                 permission
             );

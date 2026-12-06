@@ -139,35 +139,3 @@ export const updateUserRole = async (
     );
     return result.rowCount === 1;
 }
-
-// employee permissions
-export const getEmployeePermissions = async (userId) => {
-    const result = await pool.query(
-        `SELECT ep.permission
-        FROM employee_permissions ep
-        JOIN users u 
-            ON u.id = ep.user_id
-        WHERE ep.user_id = $1
-            AND u.role = 'employee'
-        ORDER BY ep.permissions`,
-        [userId]
-    );
-
-    return result.rows.map(row => row.permission);
-};
-
-// check individual employee permission
-export const hasPermission = async (userId, permission) => {
-    const result = await pool.query(
-            `SELECT 1
-            FROM employee_permission ep
-                JOIN users u 
-                    ON u.id = ep.user_id
-            WHERE ep.user_id = $1
-                AND ep.permission = $2
-                AND u.role = 'employee'`,
-            [userId, permission]
-    );
-
-    return result.rowCount === 1;
-};

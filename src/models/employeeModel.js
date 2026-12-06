@@ -66,7 +66,7 @@ export const getEmployeeById = async (userId) => {
             u.name,
             u.email,
             u.role,
-            COALECE(
+            COALESCE(
                 ARRAY_AGG(
                     ep.permission ORDER BY ep.permission
                 ) FILTER (

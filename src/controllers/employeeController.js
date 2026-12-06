@@ -78,7 +78,7 @@ export const showEditEmployee = async (req, res, next) => {
             );
         }
 
-        return res.render('admin/edit-employee', {
+        return res.render('admin/edit-employee-permission', {
             title: 'Edit Employee Permissions',
             user: req.session.user,
             employee,

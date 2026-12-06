@@ -1,0 +1,102 @@
+<%- include('../partials/header') %>
+
+<main class="account-dashboard-page edit-employee-permission">
+    <h1><%= title %></h1>
+
+    <p class="welcome-p">Manage permissions assigned to this employee</p>
+
+    <section class="employee-add-section">
+
+        <h2>Employee Information</h2>
+
+        <div class="employee-information">
+
+            <p>
+                <strong>Name:</strong>
+                <%= employee.name %>
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                <%= employee.email %>
+            </p>
+
+            <p>
+                <strong>Role:</strong>
+                <%= employee.role %>
+            </p>
+
+        </div>
+
+        <form
+            action="/dashboard/employees/<%= employee.id %>/permissions"
+            method="POST"
+        >
+            <input
+                type="hidden"
+                name="_csrf"
+                value="<%= locals.csrfToken || '' %>"
+            >
+
+            <fieldset class="employee-permissions-fieldset">
+
+                <legend>Assigned Permissions</legend>
+
+                <p class="permission-help">
+                    Select the tools this employee is authorized to access.
+                </p>
+
+                <div class="employee-permission-options">
+
+                    <% availablePermissions.forEach(permission => { %>
+                        <label class="employee-permission-option">
+
+                            <input
+                                type="checkbox"
+                                name="permissions"
+                                value="<%= permission %>"
+                                <%= employee.permissions.includes(permission)
+                                    ? 'checked'
+                                    : '' %>
+                            >
+
+                            <span>
+                                <%= permissionLabels[permission] %>
+                            </span>
+
+                        </label>
+
+                    <% }); %>
+
+                </div>
+
+            </fieldset>
+
+            <div class="employee-edit-actions">
+
+                <button type="submit" class="button">
+                    Save Permissions
+                </button>
+
+                <a 
+                    href="/dashboard/employees"
+                    class="continue-shopping"
+                >
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <a 
+        href="/dashboard/employees" 
+        class="continue-shopping">
+        Back to Dashboard
+    </a>
+    
+</main>
+
+<%- include('../partials/footer') %>
