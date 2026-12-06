@@ -6,3 +6,12 @@ export const EMPLOYEE_PERMISSIONS = Object.freeze([
     'manage_products',
     'view_store_overview'
 ]);
+
+export const PERMISSION_LABELS = Object.freeze({
+    manage_messages: 'Manage Customer Messages',
+    manage_orders: 'Manage Orders',
+    moderate_reviews: 'Moderate Product Reviews',
+    view_inventory: 'View Inventory',
+    manage_products: 'Manage Products',
+    view_store_overview: 'View Store Overview'
+});

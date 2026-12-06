@@ -4,7 +4,11 @@ import {
 
 // validate selected employee permissions
 export const validateEmployeePermissions = (req, res, next) => {
-    let permissions = req.body?.permissions ?? [];
+    let permissions = req.body?.permissions;
+
+    if (permissions === undefined) {
+        permissions = [];
+    }
 
     // a single selected checkbox returns a string
     if (typeof permissions === 'string') {
@@ -14,8 +18,8 @@ export const validateEmployeePermissions = (req, res, next) => {
     // validate permissions names
     if (
         !Array.isArray(permissions) ||
-        permissions.some(permissions =>
-            !EMPLOYEE_PERMISSIONS.includes(permissions)
+        permissions.some(permission =>
+            !EMPLOYEE_PERMISSIONS.includes(permission)
         )
     ) {
         return res.status(400).send(
@@ -24,7 +28,7 @@ export const validateEmployeePermissions = (req, res, next) => {
     }
 
     // remove duplicate permissions (manage_orders, manage_orders = removes duplicate)
-    req.body.permissions = [...new Set(permissions)];
+    req.validatedPermissions = [...new Set(permissions)];
 
     return next();
 };
