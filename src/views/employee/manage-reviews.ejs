@@ -1,0 +1,213 @@
+<%- include('../partials/header') %>
+
+<main class="review-management-page">
+    <h1><%= title %></h1>
+    
+    <a href="/dashboard" class="back-link">
+        &larr; Back to My Dashboard
+    </a>
+
+    <!-- review stats -->
+    <section class="review-management-summary">
+        
+        <div class="review-stat-card">
+            <h2>Total Reviews</h2>
+            <p><%= totalReviews %></p>
+        </div>
+
+        <div class="review-stat-card">
+            <h2>Await Response</h2>
+            <p><%= unansweredReviews %></p>
+        </div>
+
+        <div class="review-stat-card">
+            <h2>Responded</h2>
+            <p><%= totalReviews - unansweredReviews %></p>
+        </div>
+
+    </section>
+
+     <!-- message status -->
+     <% if (responseStatus === 'created') { %>
+        <p class="success-message" role="status">
+            Response posted successfully.
+        </p>
+     <% } else if (responseStatus === 'updated') {%>
+        <p class="success-message" role="status">
+            Response updated successfully
+        </p>
+    <% } else if (responseStatus === 'deleted') { %>
+        <p class="success-message" role="status">
+            Response deleted successfully
+        </p>
+    <% } else if (responseStatus === 'duplicate') { %>
+        <p class="error-message" role="status">
+            This review already has an official store response.
+        </p>
+    <% } %>
+
+    <% if (reviewStatus === 'removed') { %>
+        <p class="success-message" role="status">
+            Customer review removed successfully
+        </p>
+    <% } %>
+
+    <!-- customer reviews -->
+    <section class="managed-reviews">
+
+        <% if (reviews.length ===0) { %>
+            <p>No customer reviews have been submitted yet</p>
+        <% } %>
+
+        <% reviews.forEach(review => { %>
+            
+            <article class="managed-review-card">
+
+                <div class="managed-review-header">
+                    <h2>
+                        <a href="/shop/item/<%= review.product_id %>">
+                            <%= review.product_name %>
+                        </a>
+                    </h2>
+
+                    <span class="review-response-status">
+                        <%= review.response_id
+                            ? 'Responded'
+                            : 'Await Response' %>
+                    </span>
+                </div>
+
+                <div class="managed-review-customer">
+
+                    <h3><%= review.reviewer_name %></h3>
+
+                    <p class="review-rating"
+                        aria-label="<%= review.rating %> out of 5 stars">
+                        <%= '★'.repeat(review.rating) %><%= '☆'.repeat(5 - review.rating) %>
+                    </p>
+
+                    <p class="review-date">
+                        <%= new Date(review.created_at).toLocaleDateString() %>
+                    </p>
+
+                    <p class="review-comment">
+                        <%= review.comment %>
+                    </p>
+                    
+                </div>
+
+                <!-- Existing response -->
+                <% if (review.response_id) { %>
+                
+                    <section class="managed-store-response">
+
+                        <h3>Angle Bar B Response</h3>
+
+                        <p><%= review.store_response %></p>
+
+                        <p class="response-author">
+                            Last handled by:
+                            <%= review.responder_name || 'Former staff member' %>
+                        </p>
+
+                        <p class="response-date">
+                            Last updated: 
+                            <%= new Date(review.response_updated_at).toLocaleDateString() %>
+                        </p>
+
+                    </section>
+                <% } %>
+
+                <!-- Manage responses -->
+                <% if (canRespond) { %>
+                
+                    <form
+                        class="review-response-form"
+                        action="/dashboard/manage-reviews/<%= review.id %>/<%= review.response_id ? 'edit-response' : 'respond' %>"
+                        method="POST">
+                    
+                        <input
+                            type="hidden"
+                            name="_csrf"
+                            value="<%= locals.csrfToken || '' %>">
+
+                        <label for="response-<%= review.id %>">
+                            <%= review.response_id
+                                ? 'Edit Store Response'
+                                : 'Write Store Response' %>
+                        </label>
+
+                        <textarea
+                            id="response-<%= review.id %>"
+                            name="response"
+                            rows="4"
+                            minlength="1"
+                            maxlength="2000"
+                            required
+                        ><%= review.store_response || '' %></textarea>
+
+                        <button 
+                            type="submit"
+                            class="review-response-btn">
+                            <%= review.response_id
+                            ? 'Update Response'
+                            : 'Post Response' %>
+                        </button>
+
+                    </form>
+
+                    <% if (review.response_id) { %>
+                    
+                        <form
+                            action="/dashboard/manage-reviews/<%= review.id %>/delete-response"
+                            method="POST"
+                            onsubmit="return confirm('Delete this official response?');">
+                        
+                            <input 
+                                type="hidden"
+                                name="_csrf"
+                                value="<%= locals.csrfToken || '' %>">
+
+                            <button
+                                type="submit"
+                                class="delete-response-btn">
+                                Delete Response
+                            </button>
+
+                        </form>
+                    <% } %>
+                <% } %>
+
+                <!-- staff moderation option -->
+                <% if (canModerate) { %>
+                
+                    <form
+                        class="review-moderation-form"
+                        action="/dashboard/manage-reviews/<%= review.id %>/moderate"
+                        method="POST"
+                        onsubmit="return confirm('Permanently remove this customer review and any associated response?');">
+                    
+                        <input
+                            type="hidden"
+                            name="_csrf"
+                            value="<%= locals.csrfToken || '' %>">
+
+                        <button 
+                            type="submit"
+                            class="moderate-review-btn">
+                            Remove Customer Review
+                        </button>
+                            
+                    </form>
+
+                <% } %>
+
+            </article>
+
+        <% }); %>
+
+      </section>
+
+    </main>
+
+<%- include('../partials/footer') %>

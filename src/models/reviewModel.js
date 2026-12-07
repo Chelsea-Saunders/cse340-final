@@ -11,8 +11,8 @@ export const getReviewsByProductId = async (productId) => {
             rr.created_at AS response_created_at,
             rr.updated_at AS response_updated_at
         FROM reviews r
-            INNER JOIN user u
-                ON r.uer_id = u.id
+            INNER JOIN users u
+                ON r.user_id = u.id
             LEFT JOIN review_responses rr
                 ON r.id = rr.review_id
         WHERE r.product_id = $1
@@ -129,6 +129,7 @@ export const getAllReviews = async () => {
             p.name AS product_name,
             p.image_sm,
             rr.id AS response_id,
+            rr.response AS store_response,
             rr.responded_by,
             staff.name AS responder_name,
             rr.created_at AS response_created_at,
