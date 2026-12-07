@@ -1,0 +1,277 @@
+/* ===========================
+   Product Review Management
+============================== */
+
+.review-management-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1rem 3rem;
+
+    h1 {
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+    .back-link {
+        display: inline-block;
+        color: var(--primary-dark);
+        cursor: pointer;
+        transition: var(--transition-normal);
+        transition: color 2s ease, transform 0.2s ease;
+        text-decoration: none;
+
+        &:hover {
+            color: var(--primary);
+            transform: translateY(-3px);
+            text-decoration: underline;
+        }
+    }
+
+    @media(max-width: 600px) {
+        padding: 1rem;
+    }
+}
+
+/* Review statistics */
+.review-management-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin: 2rem 0;
+
+    .review-stat-card {
+        background-color: #fff;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 1.5rem;
+        text-align: center;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+
+        h2 {
+            font-size: 1rem;
+            margin: 0 0 0.75rem;
+        }
+
+        p {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0;
+        }
+
+        @media (max-width: 600px) {
+            padding: 1rem;
+        }
+    }
+    @media (max-width: 600px) {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+}
+
+/* Customer review cards */
+.managed-reviews {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.managed-review-card {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    min-width: 0;
+
+    .managed-review-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #ddd;
+        margin-bottom: 1rem;
+
+        h2 {
+            font-size: 1.25rem;
+            margin: 0;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+
+        /* Response status */
+        .review-response-status {
+            display: inline-block;
+            background-color: var(--primary);
+            color: #fff;
+            border-radius: 20px;
+            padding: 0.4rem 0.85rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+         @media (max-width: 600px) {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+
+    @media (max-width: 600px) {
+        padding: 1rem;
+    }
+}
+
+/* Customer review information */
+.managed-review-customer {
+    margin-bottom: 1.5rem;
+
+    h3 {
+        margin-bottom: 0.5rem;
+    }
+
+    .review-rating {
+        color: #997a35;
+        font-size: 1.25rem;
+        letter-spacing: 2px;
+        margin: 0.5rem 0;
+    }
+
+    .review-date {
+        color: #666;
+        font-size: 0.85rem;
+    }
+
+    .review-comment {
+        line-height: 1.6;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Official store response */
+.managed-store-response {
+    background-color: #f8f5ee;
+    border-left: 4px solid #a58a4d;
+    border-radius: 4px;
+    padding: 1.25rem;
+    margin: 1.5rem 0;
+    overflow-wrap: anywhere;
+
+    h3 {
+        font-size: 1rem;
+        margin-top: 0;
+        color: #66532e;
+    }
+
+    p {
+        line-height: 1.6;
+    }
+
+    & > p:first-of-type {
+        white-space: pre-wrap;
+    }
+
+    &.response-author,
+    &.response-date {
+        font-size: 0.8rem;
+        color: #666;
+        margin: 0.25rem 0;
+    }
+}
+
+/* Response form */
+.review-response-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 1.5rem 0 1rem;
+
+    label {
+        font-weight: 600;
+    }
+
+    textarea {
+        width: 100%;
+        box-sizing: border-box;
+        min-height: 110px;
+        padding: 0.85rem;
+        border: 1px solid #bbb;
+        border-radius: 5px;
+        font: inherit;
+        line-height: 1.5;
+        resize: vertical;
+
+        &:focus {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+    }
+}
+
+/* Management buttons */
+.review-response-btn,
+.delete-response-btn,
+.moderate-review-btn {
+    justify-self: center;
+    padding: 0.7rem 1.25rem;
+    border-radius: 5px;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    @media (max-width: 600px) {
+        width: 100%;
+    }
+}
+
+.review-response-btn {
+    align-self: flex-start;
+    background-color: var(--primary);
+    color: #fff;
+    border: 1px solid var(--primary);
+
+    &:hover {
+        background-color: var(--primary-hover);
+    }
+}
+
+
+.delete-response-btn {
+    background-color: var(--danger);
+    color: #fff;
+    border: 1px solid var(--danger);
+
+    &:hover {
+        background-color: var(--danger-hover);
+    }
+}
+
+.moderate-review-btn {
+    background-color: var(--danger);
+    color: #fff;
+    border: 1px solid var(--danger);
+
+    &:hover {
+        background-color: var(--danger-hover);
+    }
+}
+
+.review-management-page button:focus-visible {
+    outline: 2px solid #806b3e;
+    outline-offset: 3px;
+}
+
+/* Moderation section */
+.review-moderation-form {
+    border-top: 1px solid #ddd;
+    padding-top: 1rem;
+    margin-top: 1.5rem;
+}

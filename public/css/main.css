@@ -27,6 +27,7 @@
 @import url('./inventory.css');
 @import url('./storeOverview.css');
 @import url('./orderManagement.css');
+@import url('./reviewManagement.css');
 
 /* errors */
 @import url('./error.css');
