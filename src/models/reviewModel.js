@@ -194,7 +194,7 @@ export const updateReviewResponse = async ({
     const result = await pool.query(
         `UPDATE review_responses
         SET response = $1,
-            responded_by = $2
+            responded_by = $2,
             updated_at = NOW()
         WHERE review_id = $3
         RETURNING *`,
