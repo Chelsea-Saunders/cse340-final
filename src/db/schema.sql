@@ -155,8 +155,34 @@ CREATE TABLE IF NOT EXISTS order_status_history (
     new_status VARCHAR(20) NOT NULL,
     changed_by INTEGER
         REFERENCES users(id) ON DELETE SET NULL,
-    changed_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    changed_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT order_status_history_old_status_check
+        CHECK (
+            old_status IS NULL
+            OR old_status IN (
+                'pending',
+                'processing',
+                'shipped',
+                'delivered',
+                'cancelled'
+            )
+        ),
+
+    CONSTRAINT order_status_history_new_status_check
+        CHECK (
+            new_status IN (
+                'pending',
+                'processing',
+                'shipped',
+                'delivered',
+                'cancelled'
+            )
+        )
 );
+
+CREATE INDEX IF NOT EXISTS idx_order_status_history_order_id
+ON order_status_history (order_id, changed_at, id);
 
 
 -- ==========================================

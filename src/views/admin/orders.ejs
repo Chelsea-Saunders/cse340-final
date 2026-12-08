@@ -3,76 +3,336 @@
 <main class="account-dashboard-page admin-orders-page">
     <h1><%= title %></h1>
 
-    <p class="welcome-p">View and manage customer orders</p>
+    <p class="welcome-p">
+        View customer orders, manage fulfillment, 
+        and track order status changes.
+    </p>
+
+    <!-- order status filter -->
+     <%
+        const orderFilters = [
+            { value: 'attention', label: 'Needs Attention' },
+            { value: 'all', label: 'All Orders' },
+            { value: 'pending', label: 'Pending' },
+            { value: 'processing', label: 'Processing' },
+            { value: 'shipped', label: 'Shipped' },
+            { value: 'delivered', label: 'Completed' },
+            { value: 'cancelled', label: 'Cancelled' },
+        ];
+    %>
+
+    <nav class="order-filters" aria-label="Filter orders">
+        
+        <% orderFilters.forEach(filter => { %>
+            
+            <a
+                href="/dashboard/orders?status=<%= filter.value %>"
+                class="order-filter <%= activeFilter === filter.value ? 'active' : '' %>"
+                <% if (activeFilter === filter.value) { %>
+                    aria-current="page"
+                <% } %>
+            >
+
+                <span class="filter-label">
+                    <%= filter.label %>
+                </span>
+
+                <span class="filter-count">
+                    <%= orderCounts[filter.value] %>
+                </span>
+            </a>
+
+        <% }); %>
+
+    </nav>
+
+    <p class="order-results-count" role="status">
+        Showing <strong><%= orders.length %></strong>
+        of <strong><%= orderCounts.all %></strong> orders
+    </p>
+
+    <!-- order status feedback -->
+    <% if (updateStatus === 'true') { %>
+        <p class="order-success-message" role="status">
+            Order status updated successfully
+        </p>
+    <% } %>
+
+    <% if (updateError === 'invalid_transition') { %>
+        <p class="order-error-message" role="alert">
+            This order cannot be changed to the requested status
+        </p>
+    <% } %>
+
+    <% if (updateError === 'product_not_found') { %>
+        <p class="order-error-message" role="alert">
+            Unable to cancel this order because a purchased product no longer exists in inventory.
+        </p>
+    <% } %>
 
     <% if (orders.length === 0) { %> 
-        <p>No customer orders found.</p>
+        <div class="order-empty-state">
+
+            <% if (activeFilter === 'attention') { %>
+                <h2>You're all caught up!</h2>
+
+                <p>There are no orders currently requiring attention.</p>
+
+            <% } else if (activeFilter === 'all') { %>
+
+                <h2>No customer orders yet</h2>
+
+                <p>
+                    Customer orders will appear here once they are placed.
+                </p>
+
+            <% } else { %>
+
+                <h2>No matching orders</h2>
+
+                <p>
+                    There are no orders with the selected status
+                </p>
+
+            <% } %>
+
+            <% if (activeFilter !== 'all') { %>
+            
+                <a 
+                    href="/dashboard/orders?status=all"
+                    class="continue-shopping"
+                >
+                    View All Orders
+                </a>
+
+            <% } %>
+
+        </div>
+
     <% } else { %>
-        <div class="management-table-wrapper">
-            <table class="management-table">
-                <thead>
-                    <tr>
-                        <th>Order</th>
-                        <th>Date</th>
-                        <th>Customer</th>
-                        <th>Shipping Address</th>
-                        <th>Items</th>
-                        <th>Total</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
+        <section class="staff-order-list">
 
-                <tbody>
-                    <% orders.forEach(order => { %>
-                    <tr>
-                        <td>#<%= order.id %></td>
+            <% orders.forEach(order => { %>
+            
+                <article class="staff-order-card">
 
-                        <td>
-                            <%= new Date(order.created_at).toLocaleDateString() %>
-                        </td>
+                    <!-- Order header -->
+                    <div class="staff-order-header">
 
-                        <td>
+                        <div>
+                            <h2>Order #<%= order.id %></h2>
+
+                            <p class="staff-order-date">
+                                <%= new Date(order.created_at).toLocaleDateString() %>
+                            </p>
+                        </div>
+
+                        <span class="staff-order-status status-<%= order.status %>">
+                            <%= statusLabels[order.status] || order.status %>
+                        </span>
+
+                    </div>
+
+                    <!-- Order Summary -->
+                     <div class="staff-order-summary">
+
+                        <div>
+                            <h3>Customer</h3>
                             <p><%= order.full_name %></p>
                             <p><%= order.email %></p>
-                        </td>
-
-                        <td>
-                            <p><%= order.address %></p>
+                        </div>
+                        
+                        <div class="staff-order-total">
+                            <h3>Order Total</h3>
                             <p>
-                                <%= order.city %>
-                                <%= order.state %>
-                                <%= order.zip %>
+                                $<%= Number(order.total).toFixed(2) %>
                             </p>
-                        </td>
+                        </div>
+                    </div>
 
-                        <td>
-                            <ul class="order-items">
-                                <% order.items.forEach(item => { %>
-                                    <li>
-                                        <%= item.product_name %>
-                                        - Qty: <%= item.quantity %>
+                    <!-- expandable order details -->
+                    <details class="staff-order-details">
+
+                        <summary>View Order Details</summary>
+
+                        <div class="staff-order-information">
+
+                            <div>
+                                <h3>Shipping Address</h3>
+
+                                <address>
+                                    <%= order.full_name %><br>
+                                    <%= order.address %><br>
+                                    <%= order.city %>
+                                    <%= order.state %>
+                                    <%= order.zip %>
+                                </address>
+                            </div>
+
+                            <div>
+                                <h3>Items Ordered</h3>
+
+                                <ul class="staff-order-items">
+
+                                    <% order.items.forEach(item => { %>
+                                        
+                                        <li>
+                                            <strong>
+                                                <%= item.product_name %>
+                                            </strong>
+
+                                            <span>
+                                                Qty: <%= item.quantity %>
+                                                &times;
+                                                $<%= Number(item.unit_price).toFixed(2) %>
+                                            </span>
+                                        </li>
+
+                                    <% }); %>
+
+                                </ul>
+                            </div>
+
+                        </div>
+
+                    </details>
+
+                    <!-- Order actions -->
+                    <section class="staff-order-actions">
+
+                    <h3>Order Actions</h3>
+
+                    <div class="order-status-actions">
+
+                        <% if (order.allowedStatuses.length ===0) { %>
+                            
+                            <p class="order-no-actions">
+                                No further actions available
+                            </p>
+
+                        <% } else { %>
+
+                            <% order.allowedStatuses.forEach(status => { %>
+                            
+                                <form
+                                    action="/dashboard/orders/<%= order.id %>/status"
+                                    method="POST"
+                                    class="order-status-form"
+                                >
+                                    <input
+                                        type="hidden"
+                                        name="_csrf"
+                                        value="<%= locals.csrfToken || '' %>"
+                                    >
+
+                                    <input
+                                        type="hidden"
+                                        name="returnFilter"
+                                        value="<%= activeFilter %>"
+                                    >
+
+                                    <button
+                                        type="submit"
+                                        name="status"
+                                        value="<%= status %>"
+                                        class="order-action-btn action-<%= status %>"
+                                        <% if (status === 'cancelled') { %>
+                                            onclick="return confirm('Are you sure you want to cancel this order? This action cannot be undone. Purchased items will be returned to inventory');"
+                                        <% } %>
+                                    >
+                                        <%= statusActions[status] %>
+                                    </button>
+
+                                </form>
+
+                            <% }); %>
+
+                        <% } %>
+
+                        </div>
+
+                    </section>
+
+                        <!-- Order status history -->
+                    <details class="order-history-details">
+
+                        <summary>
+                            View Order History (<%= order.history.length %>)
+                        </summary>
+
+                        <% if (order.history.length === 0) { %> 
+                            
+                            <p class="order-history-empty">
+                                No recorded status history
+                            </p>
+
+                        <% } else { %>
+
+                            <ul class="order-history-list">
+
+                                <% order.history.forEach(entry => { %> 
+                                    <li class="order-history-entry">
+
+                                        <span
+                                            class="staff-history-dot status-<%= entry.new_status %>"
+                                            aria-hidden="true"
+                                        ></span>
+
+                                        <div class="staff-history-content">
+
+                                            <p class="order-history-status">
+                                                <strong>
+                                                    <%= statusLabels[entry.new_status] || entry.new_status %>
+                                                </strong>
+                                            </p>
+
+                                            <p class="order-history-date">
+                                                <%= new Date(entry.changed_at).toLocaleString() %>
+                                            </p>
+
+                                            <% if (entry.old_status) { %>
+
+                                                <p class="order-history-transition">
+                                                    <%= statusLabels[entry.old_status] ||
+                                                        entry.old_status %>
+                                                    &rarr;
+                                                    <%= statusLabels[entry.new_status] ||
+                                                        entry.new_status %>
+                                                </p>
+
+                                            <% } %>
+
+                                            <p class="order-history-user">
+                                                Changed by:
+                                                <strong>
+                                                    <%= entry.changed_by_name || 'Unavailable' %>
+                                                </strong>
+                                            </p>
+
+                                        </div>
+
                                     </li>
+
                                 <% }); %>
+
                             </ul>
-                        </td>
 
-                        <td>
-                            $<%= Number(order.total).toFixed(2) %>
-                        </td>
+                        <% } %>
 
-                        <td>
-                            <%= order.status %>
-                        </td>
-                    </tr>
-                    <% }); %>
-                </tbody>
-            </table>
-        </div>
-        <% } %>
+                    </details>
+                        
+                </article>
 
-        <a href="/dashboard" class="continue-shopping">
-            Back to Dashboard
-        </a>
+            <% }); %>
+            
+        </section>
+
+    <% } %>
+
+    <a href="/dashboard" class="continue-shopping">
+        Back to Dashboard
+    </a>
+
 </main>
 
 <%- include('../partials/footer') %>

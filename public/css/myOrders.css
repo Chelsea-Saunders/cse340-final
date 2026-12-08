@@ -89,12 +89,350 @@
     line-height: 1.8;
 }
 
-.order-cart {
+.my-orders-page .order-cart {
+    background-color: #fff;
     border-bottom: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: clamp(1rem, 3vw, 2rem);
+    margin-bottom: 1rem;
+    min-width: 0;
+
+    h2 {
+        margin-top: 0;
+        margin-bottom: 1rem;
+    }
+
+    h3 {
+        margin-top: 1.5rem;
+        margin-bottom: 0.75rem;
+    }
 }
 .order-total {
     text-align: right;
     font-size: clamp(1.2rem, 2.5vw, 1.5rem);
     font-weight: 700;
     margin-top: 1.5rem;
+}
+
+
+/* order status bar */
+.customer-order-status {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.my-orders-page {
+    .order-status {
+        display: inline-block;
+        padding: 0.35rem 0.85rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+
+        &.status-pending {
+            background-color: #f3f4f6;
+            color: #374151;
+        }
+
+        &.status-processing {
+            background-color: #f8eed9;
+            color: #79551c;
+        }
+
+        &.status-shipped {
+            background-color: #e0edfa;
+            color: #1d4e89;
+        }
+
+        &.status-delivered {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        &.status-cancelled {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+    }
+
+    @media (max-width: 600px) {
+        width: 100%;
+        max-width: 100%;
+        padding: 0 0.75rem;
+        box-sizing: border-box;
+
+        --tracking-circle-size: 34px;
+    }
+}
+
+/* Order tracking container */
+.order-tracking {
+    margin: 1.75rem 0;
+    padding: 1.5rem 0.5rem;
+
+    /* Four equally spaced tracking stages */
+    .order-tracking-steps {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    /* Individual tracking stage */
+    .tracking-step {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 0.75rem;
+        min-width: 0;
+
+        /* Connecting lines */
+        &:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            top: calc(var(--tracking-circle-size) / 2);
+            left: 50%;
+            width: 100%;
+            border-top: 3px dashed var(--upcoming);
+            transform: translateY(-50%);
+            z-index: 0;
+        }
+
+        /* Completed connecting lines */
+        &.completed:not(:last-child)::after {
+            border-top: 3px solid var(--success);
+        }
+
+        @media (max-width: 600px) {
+            gap: 0.5rem;
+        }
+    }
+
+    /* Tracking circles */
+    .tracking-circle {
+        position: relative;
+        z-index: 1;
+        width: var(--tracking-circle-size);
+        height: var(--tracking-circle-size);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 1.2rem;
+        font-weight: 700;
+        box-sizing: border-box;
+
+        @media (max-width: 600px) {
+            font-size: 0.9rem;
+        }
+    }
+
+    @media (max-width: 600px) {
+        padding: 1rem 0;
+    }
+}
+
+/* Completed stage */
+.tracking-step.completed .tracking-circle {
+    background-color: var(--success);
+}
+
+/* Current stage */
+.tracking-step.current .tracking-circle {
+    background-color: var(--rating-gold);
+}
+
+/* Upcoming stage */
+.tracking-step.upcoming .tracking-circle {
+    background-color: var(--upcoming);
+}
+
+/* Stage labels */
+.tracking-label {
+    font-size: clamp(0.7rem, 1.5vw, 0.95rem);
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: break-word;
+}
+
+.tracking-step.completed .tracking-label {
+    color: var(--success);
+}
+
+.tracking-step.current .tracking-label {
+    color: #79551c;
+}
+
+.tracking-step.upcoming .tracking-label {
+    color: #6b7280;
+}
+
+/* Customer status message */
+.order-tracking-message {
+    text-align: center;
+    background-color: #f8f8f8;
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 1.5rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+
+    @media (max-width: 600px) {
+        font-size: 0.85rem;
+        padding: 0.75rem;
+    }
+}
+
+/* Cancelled order notice */
+.order-cancelled-notice {
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--cancelled);
+
+    h3 {
+        margin: 0 0 0.5rem;
+    }
+
+    p {
+        margin: 0;
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    @media (max-width: 600px) {
+        padding: 1rem;
+    }
+}
+
+.order-cancelled-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 0.75rem;
+    border-radius: 50%;
+    background-color: var(--cancelled);
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* Customer order history */
+.customer-order-history {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-light, #ddd);
+
+    summary {
+        cursor: pointer;
+        font-weight: 600;
+        padding: 0.75rem;
+        background-color: #f5f5f5;
+        border-radius: 6px;
+        transition: background-color 0.2s ease;
+
+        &:hover {
+            background-color: #eaeaea;
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 3px;
+        }
+    }
+}
+
+/* History timeline */
+.customer-history-list {
+    list-style: none;
+    padding: 1rem 0 0;
+    margin: 0;
+}
+
+.customer-history-entry {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+
+    /* Vertical connecting line */
+    &:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        top: 8px;
+        bottom: -8px;
+        left: 7px;
+        width: 2px;
+        background-color: #d1d5db;
+    }
+}
+
+/* History timeline dots */
+.history-dot {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin-top: 4px;
+    border-radius: 50%;
+    background-color: var(--upcoming);
+
+    &.status-pending {
+        background-color: var(--pending);
+    }
+
+    &.status-procesing {
+        background-color: var(--rating-gold);
+    }
+
+    &.status-shipped {
+        background-color: #2563a6;
+    }
+
+    &.status-delivered {
+        background-color: var(--success);
+    }
+
+    &.status-cancelled {
+        background-color: var(--cancelled);
+    }
+}
+
+.customer-history-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.customer-history-status {
+    margin: 0 0 0.25rem;
+}
+
+.customer-history-date,
+.customer-history-transition {
+    margin: 0.25rem 0;
+    font-size: 0.85rem;
+    color: #6b7280;
+
+    @media (max-width: 600px) {
+        font-size: 0.8rem;
+    }
+}
+
+.my-orders-page .order-history-empty {
+    padding: 1rem 0;
+    color: #6b7280;
+    font-size: 0.9rem;
+    font-style: italic;
 }

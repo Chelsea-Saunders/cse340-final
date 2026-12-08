@@ -1,5 +1,8 @@
 import pool from '../db/pgSQL.js';
 import * as cartUtils from '../utils/cartUtils.js';
+import {
+    canTransitionOrderStatus
+} from '../utils/orderStatusUtils.js';
 
 // checkout validation (helps distinguish expected checkout problems from unexpected database or server errors)
 export class CheckoutError extends Error {
@@ -210,6 +213,22 @@ export const createOrder = async (order, sessionId, checkoutSnapshot) => {
 
         const orderId = orderResult.rows[0].id;
 
+        await client.query(
+            `INSERT INTO order_status_history (
+                order_id, 
+                old_status,
+                new_status,
+                changed_by
+            )
+            VALUES ($1, $2, $3, $4)`,
+            [
+                orderId,
+                null,
+                'pending',
+                order.userId
+            ]
+        );
+
         for (const item of items) {
             await client.query(
                 `INSERT INTO order_items (
@@ -344,4 +363,167 @@ export const getOrderItems = async (orderId) => {
     );
 
     return result.rows;
+};
+
+// get status history
+export const getOrderStatusHistory = async (orderId) => {
+    const result = await pool.query(
+        `SELECT
+            osh.id,
+            osh.order_id,
+            osh.old_status,
+            osh.new_status,
+            osh.changed_by,
+            osh.changed_at,
+            u.name AS changed_by_name
+        FROM order_status_history osh
+            LEFT JOIN users u
+                ON osh.changed_by = u.id
+        WHERE osh.order_id = $1
+        ORDER BY osh.changed_at ASC, osh.id ASC`,
+        [orderId]
+    );
+
+    return result.rows;
+};
+
+// get status history for customers record
+export const getOrderStatusHistoryByUserId = async (userId) => {
+    const result = await pool.query(
+        `SELECT 
+            osh.id,
+            osh.order_id,
+            osh.old_status,
+            osh.new_status,
+            osh.changed_at
+        FROM order_status_history osh
+            INNER JOIN orders o 
+                ON osh.order_id = o.id
+        WHERE o.user_id = $1
+        ORDER BY
+            osh.order_id,
+            osh.changed_at ASC,
+            osh.id ASC`,
+        [userId]
+    );
+
+    return result.rows;
+};
+
+// update order status & record the status history
+export const updateOrderStatus = async ({
+    orderId,
+    newStatus,
+    changedBy
+}) => {
+    const client = await pool.connect();
+
+    try {
+        await client.query('BEGIN');
+
+        // lock the order so it doesn't duplicate the update
+        const orderResult = await client.query(
+            `SELECT id, status
+            FROM orders
+            WHERE id = $1
+            FOR UPDATE`,
+            [orderId]
+        );
+
+        //verify order
+        if (orderResult.rowCount !== 1) {
+            await client.query('ROLLBACK');
+
+            return {
+                success: false,
+                reason: 'not_found'
+            };
+        }
+
+        const oldStatus = orderResult.rows[0].status;
+
+        // verify request transition
+        if (!canTransitionOrderStatus(oldStatus, newStatus)) {
+            await client.query('ROLLBACK');
+
+            return {
+                success: false,
+                reason: 'invalid_transition'
+            };
+        }
+
+        // show inventory again after cancelled order
+        if (newStatus === 'cancelled') {
+            const itemResult = await client.query(
+                `SELECT
+                    product_id,
+                    SUM(quantity)::integer AS quantity
+                FROM order_items
+                WHERE order_id = $1
+                GROUP BY product_id
+                ORDER BY product_id`,
+                [orderId]
+            );
+
+            // restore inventory in consistent product ID order
+            for (const item of itemResult.rows) {
+                const stockResult = await client.query(
+                    `UPDATE products 
+                    SET stock_quantity = stock_quantity + $1
+                    WHERE id = $2
+                    RETURNING id`,
+                    [item.quantity, item.product_id]
+                );
+
+                // prevent incomplete inventory restoration
+                if (stockResult.rowCount !== 1) {
+                    await client.query('ROLLBACK');
+
+                    return {
+                        success: false,
+                        reason: 'product_not_found'
+                    };
+                }
+            }
+        }
+
+        // update status of current order
+        await client.query(
+            `UPDATE orders
+            SET status = $1
+            WHERE id = $2`,
+            [newStatus, orderId]
+        );
+
+        // record status change
+        await client.query(
+            `INSERT INTO order_status_history (
+            order_id,
+            old_status,
+            new_status,
+            changed_by
+            )
+            VALUES ($1, $2, $3, $4)`,
+            [
+                orderId,
+                oldStatus,
+                newStatus,
+                changedBy
+            ]
+        );
+
+        await client.query('COMMIT');
+
+        return {
+            success: true,
+            orderId,
+            oldStatus,
+            newStatus
+        };
+    } catch (err) {
+        await client.query('ROLLBACK');
+        throw err;
+    } finally {
+        client.release();
+    }
 };

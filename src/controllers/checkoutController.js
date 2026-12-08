@@ -5,6 +5,8 @@ import * as cartUtils from '../utils/cartUtils.js';
 import { parseInteger } from '../utils/validationUtils.js';
 import { randomUUID } from 'node:crypto';
 
+import { ORDER_STATUS_LABELS } from '../utils/orderStatusUtils.js';
+
 // SHOW CHECKOUT PAGE
 export const showCheckout = async (req, res, next) => {
     try {
@@ -117,21 +119,45 @@ export const showConfirmation = async (req, res, next) => {
 // CUSTOMER HISTORY
 export const showMyOrders = async (req, res, next) => {
     try {
+
+        const userId = req.session.user.id;
+
+        // get customers orders
         const orders = await orderModel.getOrderByUserId(
-            req.session.user.id
+            userId
         );
 
-        const orderWithItems = await Promise.all(
+        // get customer's order history
+        const history = await orderModel.getOrderStatusHistoryByUserId(
+            userId
+        );
+
+        // group by order ID
+        const historyByOrderId = new Map();
+
+        for (const entry of history) {
+            if (!historyByOrderId.has(entry.order_id)) {
+                historyByOrderId.set(entry.order_id, []);
+            }
+
+            historyByOrderId.get(entry.order_id).push(entry);
+        }
+
+        // attach pruchases and history status
+        const ordersWithDetails = await Promise.all(
             orders.map(async order => ({
                 ...order,
-                items: await orderModel.getOrderItems(order.id)
+                items: await orderModel.getOrderItems(order.id),
+                history: historyByOrderId.get(order.id) || []
             }))
         );
 
         res.render('users/my-orders', {
             title: 'My Orders', 
-            orders: orderWithItems
+            orders: ordersWithDetails,
+            statusLabels: ORDER_STATUS_LABELS
         });
+        
     } catch (err) {
         return next(err);
     }

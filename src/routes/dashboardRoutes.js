@@ -63,8 +63,11 @@ import { uploadProductImage }
 import { validateEmployeePermissions
 } from '../middleware/employeeMiddleware.js';
 
-import { validateReviewResponse 
+import { validateReviewResponse
 } from '../middleware/reviewMiddleware.js';
+
+import { validateOrderStatus
+} from '../middleware/orderMiddleware.js';
 
 const router = Router();
 
@@ -246,6 +249,14 @@ router.get(
     orderController.showManageOrders
 );
 
+router.post(
+    '/orders/:id/status',
+    requirePermission('manage-order'),
+    validateId('params', 'id'),
+    validateOrderStatus,
+    orderController.updateOrderStatus
+);
+
 // inventory
 router.get(
     '/inventory',
@@ -299,7 +310,7 @@ router.post(
 // moderate review
 router.post(
     '/manage-reviews/:id/moderate',
-    requirePermission('respond_to_reviews'),
+    requirePermission('moderate_reviews'),
     validateId('params', 'id'),
     reviewController.moderateReview
 );

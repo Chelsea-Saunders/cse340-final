@@ -3,6 +3,23 @@
 <main class="my-orders-page">
     <h1>My Orders</h1>
 
+    <% 
+        const trackingStages = [
+            { status: 'pending', label: 'Order Placed' }, 
+            { status: 'processing', label: 'Preparing' },
+            { status: 'shipped', label: 'Shipped' },
+            { status: 'delivered', label: 'Complete' }
+        ];
+
+        const statusMessages = {
+            pending: 'Your order has been received',
+            processing: 'Your items are being prepared for shipment',
+            shipped: 'Your order is on its way!',
+            delivered: 'Your order has been completed. Thank you for shopping with us!',
+            cancelled: 'This order has been cancelled and is no longer being processed.'
+        };
+    %>
+
     <% if (orders.length === 0) { %>
     <p class="p">You haven't placed any orders yet.</p>
     
@@ -11,6 +28,13 @@
     </a>
     <% } else { %>
         <% orders.forEach(order => { %>
+
+            <% 
+                const currentStage = trackingStages.findIndex(
+                    stage => stage.status === order.status
+                );
+            %>
+
         <article class="order-cart">
             <h2>Order #<%= order.id %></h2>
             <p>
@@ -18,14 +42,89 @@
                 <%= new Date(order.created_at).toLocaleDateString() %>
             </p>
 
-            <p>
+            <p class="customer-order-status">
                 <strong>Status:</strong>
-                <%= order.status %>
+                
+                <span class="order-status status-<%= order.status %>">
+                    <%= statusLabels[order.status] || order.status %>
+                </span>
             </p>
+
+            <!-- order tracking -->
+            <section class="order-tracking" aria-label="Order tracking">
+
+                <% if (order.status === 'cancelled') { %>
+                    
+                    <div class="order-cancelled-notice">
+                        <span class="order-cancelled-icon" aria-hidden="true">
+                            &times;
+                        </span>
+
+                        <h3>Order Cancelled</h3>
+
+                        <p><%= statusMessages.cancelled %></p>
+                    </div>
+
+                <% } else if (currentStage !== -1) { %>
+
+                    <ol class="order-tracking-steps">
+
+                        <% trackingStages.forEach((stage, index) => { %>
+                            
+                            <%
+                                const isCompleted =
+                                    index < currentStage || 
+                                    order.status === 'delivered';
+
+                                const isCurrent =
+                                    index === currentStage &&
+                                    order.status !== 'delivered';
+
+                                const stepClass = isCompleted
+                                    ? 'completed'
+                                    : isCurrent
+                                        ? 'current'
+                                        : 'upcoming';
+                            %>
+
+                            <li
+                                class="tracking-step <%= stepClass %>"
+                                <% if (isCurrent) { %>
+                                    aria-current="step"
+                                <% } %>
+
+                            >
+                                <span class="tracking-circle" aria-hidden="true">
+
+                                    <% if (isCompleted) { %>
+                                        &#10003;
+                                    <% } else { %>
+                                        &#9679;
+                                    <% } %>
+
+                                </span>
+
+                                <span class="tracking-label">
+                                    <%= stage.label %>
+                                </span>
+                            </>
+
+                        <% }); %>
+
+                    </ol>
+
+                    <p class="order-tracking-message">
+                        <%= statusMessages[order.status] %>
+                    </p>
+
+                <% } %>
+            </section>
 
             <h3>Items Ordered</h3>
             <ul class="order-items">
+
                 <% order.items.forEach(item => { %>
+
                     <li>
                         <%= item.product_name %>
                         - Qty: <%= item.quantity %>
@@ -38,12 +137,73 @@
                 <strong>Order Total:</strong>
                 $<%= Number(order.total).toFixed(2) %>
             </p>
+
+            <!-- customer order history -->
+            <details class="customer-order-history">
+
+                <summary>
+                    View Order History (<%= order.history.length %>)
+                </summary>
+
+                <% if (order.history.length === 0) { %>
+                
+                    <p class="order-history-empty">
+                        No recorded status history is available for this order
+                    </p>
+                    
+                <% } else { %>
+                    <ul class="customer-history-list">
+                        <% order.history.forEach(entry => { %>
+                            <li class="customer-history-entry">
+
+                                <span 
+                                    class="history-dot status-<%= entry.new_status %>"
+                                    aria-hidden="true"
+                                ></span>
+
+                                <div class="customer-history-content">
+
+                                    <p class="customer-history-status">
+                                        <strong>
+                                            <%= statusLabels[entry.new_status] || entry.new_status %>
+                                        </strong>
+                                    </p>
+                                    
+                                    <p class="customer-history-date">
+                                        <%= new Date(entry.changed_at).toLocaleString() %>
+                                    </p>
+
+                                    <% if (entry.old_status) { %>
+                                        <p class="customer-history-transition">
+                                            <%= statusLabels[entry.old_status] || entry.old_status %>
+                                            &rarr;
+                                            <%= statusLabels[entry.new_status] || entry.new_status %>
+                                        </p>
+
+                                    <% } %>
+
+                                </div>
+
+                            </li>
+
+                        <% }); %>
+
+                    </ul>
+
+                <% } %>
+
+            </details>
+
         </article>
+
     <% }) %>
+
     <a href="/dashboard" class="continue-shopping">
         Back to Dashboard
     </a>
+
     <% } %>
+
 </main>
 
 <%- include('../partials/footer') %>

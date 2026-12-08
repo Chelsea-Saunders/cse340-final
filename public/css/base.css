@@ -23,6 +23,11 @@
     --success: green;
     --warning: darkorange;
     --rating-gold: #b8860b;
+    --upcoming: #9ca3af;
+    --cancelled: #b91c1c;
+    --pending: #72b2b9;
+    --shipped: #1d4e89;
+    --delivered: #166534;
 
     --radius-sm: 5px;
     --radius-md: 8px;
@@ -37,6 +42,8 @@
 
     --font-body: "Roboto", sans-serif;
     --font-heading: "Antonio", sans-serif;
+
+    --tracking-circle-size: 42px;
 }
 
 /* Global box sizing */

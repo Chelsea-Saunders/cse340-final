@@ -102,6 +102,10 @@ a.account-card {
     tbody tr:last-child td {
         border-bottom: none;
     }
+
+    .order-history-col {
+        min-width: 300px;
+    }
 }
 
 
