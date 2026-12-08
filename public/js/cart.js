@@ -52,9 +52,21 @@ import {
                 window.location.origin
             );
 
-            if (imageUrl.origin === window.location.origin) {
+            const isLocalImage =
+                imageUrl.origin === window.location.origin &&
+                imageUrl.pathame.startsWith('/images/');
+
+            const isSupabaseImage =
+                imageUrl.origin === 
+                    'https://ahkhjgerrlitiqpyvieu.supabase.co' &&
+                imageUrl.pathname.startsWith(
+                    '/storage/v1/object/public/images'
+                );
+
+            if (isLocalImage || isSupabaseImage) {
                 image.src = imageUrl.href;
             }
+            
         } catch (err) {
             console.error('Invalid product image url:', err);
         }
