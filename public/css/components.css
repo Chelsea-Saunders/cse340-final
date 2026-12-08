@@ -113,7 +113,27 @@ a.account-card {
 /* styling for how much stock is on hand */
 .stock-status {
     font-weight: 600;
+
+    &.archived {
+        background-color: #e5e7eb;
+        color: #374151;
+    }
 }
+.archive-date {
+    font-size: 0.8rem;
+    color: #6b7280;
+    margin-top: 0.25rem;
+}
+
+.admin-restore {
+    background-color: #166534;
+    color: #ffffff;
+
+    &:hover {
+        background-color: #14532d;
+    }
+}
+
 
 .in-stock {
     color: var(--success);

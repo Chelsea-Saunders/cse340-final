@@ -79,7 +79,7 @@ export const updateCart = async (req, res, next) => {
             'Invalid product or quantity',
             'Product not found', 
             'Reservation expired or not found',
-            'Cannot add more items to your cart than are available.'
+            'Cannot add more items to your cart than are available'
         ].includes(err.message)) {
             return res.status(400).json({
                 message: err.message

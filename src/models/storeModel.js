@@ -4,7 +4,8 @@ export const getStoreSummary = async () => {
     const result = await pool.query(
         `SELECT
             (SELECT COUNT(*)::integer
-                FROM products) AS total_products,
+                FROM products) 
+                WHERE is_active = TRUE) AS total_products,
 
             (SELECT COUNT(*)::integer
                 FROM products p
@@ -16,7 +17,8 @@ export const getStoreSummary = async () => {
                         WHERE expires_at > NOW()
                         GROUP BY product_id
                         ) r ON r.product_id = p.id
-                WHERE p.stock_quantity -
+                WHERE p.is_active = TRUE
+                    AND p.stock_quantity -
                     COALESCE(r.reserved_quantity, 0) = 1
             ) AS low_stock_products,
 

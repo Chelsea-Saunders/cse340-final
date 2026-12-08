@@ -239,11 +239,20 @@ router.post(
     productController.editProduct
 );
 
+// ARCHIVE
 router.post(
-    '/delete/:id', 
+    '/archive/:id', 
     requirePermission('manage_products'),
     validateId('params', 'id'),
     productController.removeProduct
+);
+
+// RESTORE ARCHIVED
+router.post(
+    '/restore/:id',
+    requirePermission('manage_products'),
+    validateId('params', 'id'),
+    productController.restoreArchivedProduct
 );
 
 router.get(

@@ -1,10 +1,11 @@
 import {
-    getAllProducts, 
+    getAllProductsAdmin, 
     getInventory,
-    getProductById, 
+    getProductByIdAdmin, 
     createProduct, 
-    updateProduct, 
-    deleteProduct
+    updateProduct,
+    archiveProduct,
+    restoreProduct
 } from '../models/productModel.js';
 
 import {
@@ -16,7 +17,10 @@ import * as employeeModel
     from '../models/employeeModel.js';
 
 export const showAddForm = (req, res) => {
-    res.render('admin/edit-product', { title: 'Add Product', product: null });
+    res.render('admin/edit-product', { 
+        title: 'Add Product', 
+        product: null
+     });
 };
 
 export const addProduct = async (req, res, next) => {
@@ -56,7 +60,7 @@ export const addProduct = async (req, res, next) => {
 
 export const showEditForm = async (req, res, next) => {
     try {
-        const product = await getProductById(req.validatedId);
+        const product = await getProductByIdAdmin(req.validatedId);
 
         if (!product) {
             const err = new Error('Product not found');
@@ -76,7 +80,7 @@ export const editProduct = async (req, res, next) => {
     let productUpdated = false;
 
     try {
-        const existingProduct = await getProductById(req.validatedId);
+        const existingProduct = await getProductByIdAdmin(req.validatedId);
 
         if(!existingProduct) {
             return res.status(404).send('Product not found');
@@ -119,21 +123,37 @@ export const editProduct = async (req, res, next) => {
     }
 };
 
+// archive product
 export const removeProduct = async (req, res, next) => {
     try {
-        const existingProduct = await getProductById(
+        const product = await archiveProduct(
             req.validatedId
         );
 
-        if (!existingProduct) {
-            return res.status(404).send('Product not found');
+        if (!product) {
+            return res.status(404).send(
+                'Product not found or already archived'
+            );
         }
 
-        await deleteProduct(req.validatedId);
+        res.redirect('/dashboard/products');
 
-        if (existingProduct.image_identifier) {
-            await safeDeleteImage(
-                existingProduct.image_identifier
+    } catch (err) {
+        console.error(err);
+        next(err);
+    }
+};
+
+// restore archived product
+export const restoreArchivedProduct = async (req, res, next) => {
+    try {
+        const product = await restoreProduct(
+            req.validatedId
+        );
+
+        if (!product) {
+            return res.status(404).send(
+                'Product not found or already active'
             );
         }
 
@@ -168,7 +188,7 @@ export const showManageProducts = async (req, res, next) => {
 
             const products = canViewInventory
                 ? await getInventory()
-                : await getAllProducts();
+                : await getAllProductsAdmin();
 
             const summary = canViewInventory
                 ? products.reduce(

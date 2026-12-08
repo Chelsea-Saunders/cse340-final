@@ -44,6 +44,7 @@ export const createOrder = async (order, sessionId, checkoutSnapshot) => {
             `SELECT id, name, price, stock_quantity
             FROM products
             WHERE id = ANY($1::integer[])
+                AND is_active = TRUE
             ORDER BY id
             FOR UPDATE`,
             [productIds]
@@ -253,6 +254,7 @@ export const createOrder = async (order, sessionId, checkoutSnapshot) => {
                 `UPDATE products
                 SET stock_quantity = stock_quantity - $1
                 WHERE id = $2
+                    AND is_active = TRUE
                     AND stock_quantity >= $1
                 RETURNING stock_quantity`,
                 [item.quantity, item.id]

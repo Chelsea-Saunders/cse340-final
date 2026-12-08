@@ -1,9 +1,9 @@
 export const errorHandler = (err, req, res, next) => {
-    if (res.headersent) {
+    if (res.headersSent) {
         return next(err);
     }
 
-    const NODE_ENV = process.env.NODE_ENV;
+    const NODE_ENV = process.env.NODE_ENV || 'production';
     const isProduction = NODE_ENV === 'production';
 
     const errorStatus = err.status || err.statusCode;
@@ -28,7 +28,7 @@ export const errorHandler = (err, req, res, next) => {
                 : 'Request Error',
 
         error: isProduction
-            ? 'An error occured'
+            ? 'An error occurred'
             : err.message,
 
         stack: isProduction

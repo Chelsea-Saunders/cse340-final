@@ -1,119 +1,121 @@
 # Marketplace Website
 
 ## Overview
-Angle Bar B is an online store created to display and sell products, including handcrafted leather goods, photography, and screen-printed merchandise.
 
-This website is intended for customers who want to browse and purchase products, employees who help customers and assist with store operations, and administrators who manage products, inventory, and employee access.
+Angle Bar B is an online store created to display and sell handcrafted leather goods, photography, and screen-printed merchandise.
 
-The goal of this project is to take an existing static website and turn it into a working online store that uses a database and includes security features.
+The website is intended for customers who want to browse and purchase products, employees who assist with store operations, and administrators who manage the website.
 
-Key improvements include:
-- Dynamic Templates: Changed the original HTML pages to EJS templates so the website can display information from the database.
-- User Accounts and Permissions: Created a login system with different levels of access for administrators, employees, and customers.
-- Data Validation: Added checks in both the browser and server to make sure information entered by users is valid.
-- Shopping Features: Created a product catalog, shopping cart, inventory reservation system, and checkout process.
-- Customer Communication: Created a messaging system where customers can send, view, edit, and delete eligible messages and receive responses from employees or administrators.
-- Security: Added security features to protect passwords, user accounts, database information, and customer messages.
-- Application Organization: Organized the code using the Model-View-Controller (MVC) structure and ES Modules.
+This project was created as part of a university web development course to turn an existing static website into a working online store using server-side rendering, database relationships, user authentication, role-based permissions, and security features.
 
-## LIVE APPLICATION:
-Render: https://cse340-final-1.onrender.com
-
+## Live Application
+https://cse340-final-1.onrender.com
 
 ## Technologies
-## Backend and Server
-- Node.js: Allows JavaScript to run on the server.
-- Express.js: Helps manage website routes, requests, and server functions.
-- ES Modules (ESM): Allows JavaScript files to share code using import and export statements.
-- Express Session: Keeps track of users while they are using the website.
-- bcrypt: Protects passwords before they are saved to the database.
-- Multer: Handles product image uploads.
-- OpenID Client: Allows users to log in using their Google account.
 
-## Frontend and Templating
-- EJS (Embedded JavaScript): Creates web pages using information provided by the server.
-- HTML: Provides the structure and content of the website.
-- CSS: Controls the appearance and layout of the website on different screen sizes.
-- JavaScript: Adds website functionality, checks user input, and allows information to be sent to the server without always reloading the page.
+### Backend and Server
+- Node.js and Express.js — Server functionality, routing, and request handling.
+- ES Modules (ESM) — Organizes JavaScript using import and export statements.
+- express-session — Manages user sessions.
+- bcrypt — Hashes user passwords.
+- Multer — Handles product image uploads.
+- OpenID Client — Supports Google login.
 
-## Database
-- PostgreSQL: Stores and organizes website information.
-- node-postgres (pg): Connects the website to the PostgreSQL database.
-- connect-pg-simple: Stores user sessions in the PostgreSQL database.
-- pgAdmin: Used to manage the database and create the database relationship diagram.
+### Frontend
+- EJS — Server-side rendering and reusable page templates.
+- HTML and CSS — Website structure, styling, and responsive layouts.
+- JavaScript — Client-side functionality and input validation.
 
-## Hosting and Deployment
-Render: Hosts the website and makes it available online.
-GitHub: Stores and manages the project code.
-Git: Keeps track of changes made to the project.
+### Database and Hosting
+- PostgreSQL — Relational database.
+- Neon — Hosts the PostgreSQL database.
+- node-postgres (pg) — Connects the application to PostgreSQL.
+- connect-pg-simple — Stores user sessions in PostgreSQL.
+- pgAdmin — Database management and ERD creation.
+- Supabase Storage — Provides persistent storage for uploaded product images.
+- Render — Hosts the web application.
+- Git and GitHub — Version control and source code management.
 
 ## Application Features
-## Product Catalog and Shopping
-- Products are displayed by category.
-- Individual pages provide more information about each product.
-- Customers can view product prices and availability.
-- Customers can add products to their cart, change quantities, and remove items.
-- Products are temporarily reserved while they are in a customer's shopping cart.
-- Shipping information is checked during checkout.
-- Customers receive an order confirmation and can view their previous orders.
 
-## Account Management
-- Customers can create an account.
-- Customers can log in using an email address and password.
-- Customers can log in using their Google account.
-- Users can securely log in and log out.
-- Customers can manage their profile information.
-- Customers who use a password to log in can update their password.
-- Different dashboards are available based on the user's role.
+### Product Catalog and Shopping
+- Browse products by category and view individual product details, prices, and availability.
+- Add products to a shopping cart, update quantities, and remove cart items.
+- Temporarily reserve inventory while products are in a customer's shopping cart.
+- Complete checkout and receive an order confirmation.
 
-## Customer Communication
-- Customers can send messages through the contact form.
-- Customers can view their previous messages.
-- Customers can edit or delete their own messages that have not been answered.
-- Employees and administrators can respond to customer messages.
-- Customers can see whether their messages have been answered.
-- Messages cannot be edited or deleted after a response has been received.
+### Account Management
+- Register and log in using an email address and password or a Google account.
+- Manage personal account information and update passwords when applicable.
+- Access dashboards based on user roles and permissions.
 
-## Administrative Management
-- Adding new products.
-- Editing existing products.
-- Deleting products.
-- Uploading product images.
-- Keeping track of inventory and product availability.
-- Viewing customer orders.
-- Viewing information about store operations.
-- Managing employee roles.
-- Responding to customer questions and messages.
+### Product Ratings and Reviews
+- Customers can submit product ratings and written reviews.
+- Customers can view and edit their own reviews at any time, including after receiving a response.
+- Administrators and authorized employees can respond to and moderate reviews.
+
+### Customer Communication
+
+Customers can submit messages through the contact form and view their message history and staff responses. Registered customers can edit or archive their own messages before receiving a response. Once a message has been answered, it can no longer be edited or archived by the customer.
+
+### Product and Inventory Management
+
+Authorized staff can add, edit, and archive products, upload product images, and manage inventory. Products are archived rather than permanently deleted to preserve historical order information and database relationships.
 
 ## User Roles and Permissions
-Users can: browse products, shop and checkout, manage their own account, send contact messages, view their own messages, and edit or delete their own messages that have not been answered.
 
-Employees can do all that users can PLUS: view and respond to customer messages.
+### Standard User
 
-Admin can do all that users and employees can PLUS: manage products and manage employee roles.
+Standard users have access to shopping, checkout, account management, order history, product reviews, and customer communication features.
 
-The server checks each user's role and permissions before allowing them to access certain pages or perform certain actions. Access is not controlled simply by hiding buttons or links on the website.
+### Employee
 
-## LOGIN ACCOUNTS
-- admin login: admin@email.com
-- employee login: employee@email.com
-- user login: user@email.com
+Employees have standard user access along with additional permissions assigned by an administrator. Available permissions include:
 
-password: THE ONE SUGGESTED ON THE ASSIGNMENT
+- Managing customer messages.
+- Managing orders and updating order statuses.
+- Moderating product reviews.
+- Responding to product reviews.
+- Viewing inventory.
+- Managing products.
+- Viewing store operations and statistics.
+
+### Administrator
+
+Administrators have full access to the application's management features. They can also promote standard users to employees, assign or modify employee permissions, and return employees to standard user accounts.
+
+## Test Account Credentials
+
+| Role          | Email              | Password |
+|---------------|--------------------|----------|
+| Administrator | admin@email.com    | `P****!` |
+| Employee      | employee@email.com | `P****!` |
+| Standard User | user@email.com     | `P****!` |
+
+PASWORD: THE ONE SUGGESTED ON THE ASSIGNMENT
 
 ## Application Architecture
-The application uses the Model-View-Controller (MVC) structure to keep the database, website functionality, and page layouts organized and separate from each other.
 
-- Models: Handle getting, adding, updating, and deleting information in the database.
-- Views: Use EJS templates to display website pages and information.
-- Controllers: Handle requests from users, work with the models, and send information back to the user.
-- Routes: Determine where users are directed and what happens when they visit a page or perform an action.
-- Middleware: Checks login information, user permissions, security tokens, user input, and handles file uploads.
-- Utilities: Contain reusable code for managing user sessions, checking information, and handling shopping cart functions.
+The application follows the Model-View-Controller (MVC) structure to separate database operations, application logic, and page layouts.
 
-The application also has a shared system for handling pages that do not exist and unexpected server errors.
+- Models — Handle database queries and operations.
+- Views — Render pages using EJS templates and reusable partials.
+- Controllers — Process requests and coordinate application functionality.
+- Routes — Define application URLs and actions.
+- Middleware — Handles authentication, authorization, validation, security, and file uploads.
+- Utilities — Provide reusable functions throughout the application.
 
-## Project Structure
+### Project Structure
+
+- `public/` — CSS, JavaScript, and static images.
+- `src/config/` — Application configuration.
+- `src/controllers/` — Application controllers.
+- `src/db/` — Database configuration and schema.
+- `src/middleware/` — Security and request validation.
+- `src/models/` — Database operations.
+- `src/routes/` — Application routes.
+- `src/utils/` — Shared utility functions.
+- `src/views/` — EJS pages and partials.
 
 ```text
 ├── public
@@ -157,156 +159,138 @@ The application also has a shared system for handling pages that do not exist an
 ```
 
 ## Database Design
-The application uses PostgreSQL to store and manage user accounts, products, temporarily reserved inventory, customer orders, and customer messages.
 
-## Database Tables
-- users: Stores user account information, login information, and user roles.
-- products: Stores product details, categories, prices, images, and available quantities.
-- inventory_reservations: Keeps track of products that are temporarily reserved in shopping carts.
-- orders: Stores customer orders and shipping information.
-- order_items: Stores the individual products, quantities, and prices included in each order.
-- contact_messages: Stores customer messages, staff responses, message statuses, and the dates and times associated with them.
+The application uses a normalized PostgreSQL database with primary keys, foreign keys, and constraints to maintain relationships and data integrity.
 
-## Database Relationships
-- Users and Orders — One-to-Many: One user can place multiple orders.
-- Orders and Order Items — One-to-Many: One order can contain multiple items.
-- Products and Order Items — One-to-Many: One product can appear in multiple order items.
-- Orders and Products — Many-to-Many: An order can contain multiple products, and a product can appear in multiple orders. These are connected through the order_items table.
-- Products and Inventory Reservations — One-to-Many: One product can have multiple inventory reservations.
-- Users and Contact Messages — One-to-Many: One registered user can send multiple contact messages.
-- Staff and Contact Messages — One-to-Many: One employee or administrator can respond to multiple customer messages.
+### Database Tables
 
-Foreign keys connect related information between database tables and help keep that information accurate and consistent.
+| Table                    | Purpose |
+|--------------------------|--------------------------------|
+| `users`                  | Account information, authentication, 
+                             and user roles. 
+| `products`               | Product details, categories, prices, 
+                             image information, and inventory. 
+| `inventory_reservations` | Products temporarily reserved in 
+                             shopping carts. 
+| `orders`                 | Customer orders, shipping information,
+                             and current order statuses. 
+| `order_items`            | Products, quantities, and purchase prices 
+                             associated with orders. 
+| `order_status_history`   | Records changes to order statuses. 
+| `contact_messages`       | Customer messages, staff responses, and
+                             message statuses. 
+| `reviews`                | Customer product ratings and reviews. 
+| `review_responses`       | Staff responses to product reviews. 
+| `employee_permissions`   | Additional permissions assigned to
+                             employees. 
+| `session`                | Server-side user sessions. 
 
-## Entity Relationship Diagram (ERD)
-The database relationship diagram shows the database tables, their primary and foreign keys, and how the tables are connected. It is located here:
+### Database Relationships
+
+- Users and Orders — One-to-Many.
+- Orders and Order Items — One-to-Many.
+- Orders and Products — Many-to-Many through order items.
+- Products and Inventory Reservations — One-to-Many.
+- Users and Contact Messages — One-to-Many.
+- Staff and Contact Messages — One-to-Many.
+- Users and Reviews — One-to-Many.
+- Products and Reviews — One-to-Many.
+- Reviews and Review Responses — One-to-One.
+- Staff and Review Responses — One-to-Many.
+- Orders and Order Status History — One-to-Many.
+
+### Entity Relationship Diagram (ERD)
+
+The following diagram shows the database tables, primary keys, foreign keys, and relationships.
+
 ![Entity Relationship Diagram](./public/images/docs/ERD.png)
 
 ## Application Workflow
-## Shopping and Checkout
-1: A customer browses the available products.
-2: The customer adds products to their shopping cart.
-3: The products are temporarily reserved for the customer's shopping session.
-4: The customer logs in or creates an account before completing checkout.
-5: The website checks the shipping and checkout information.
-6: The order is saved and the available inventory is updated.
-7: The customer receives an order confirmation and can view their order history.
 
-## Customer Messaging
-1: A customer sends a message using the contact form.
-2: The message is marked as pending, meaning it has not been answered.
-3: A logged-in customer can view, edit, or delete their own pending messages.
-4: An employee or administrator reviews and responds to the message.
-5: The message status changes to responded.
-6: The customer can view the response and their previous messages.
+### Shopping and Checkout
 
-Customers cannot edit or delete messages that have already received a response.
+1. A customer selects products and adds them to their shopping cart.
+2. Inventory is temporarily reserved for the customer's shopping session.
+3. The customer logs in or creates an account before completing checkout.
+4. Shipping and checkout information is validated.
+5. The order is saved, inventory is updated, and the customer receives an order confirmation.
+
+### Order Processing and Status History
+
+Administrators and authorized employees can move orders through the following stages:
+
+1. Pending — The order has been placed.
+2. Processing — The order is being prepared for shipment.
+3. Shipped — The order has been shipped.
+4. Delivered — The order has been completed.
+
+Pending and processing orders may also be cancelled, restoring the purchased quantities to available inventory.
+
+Each status change is recorded in the `order_status_history` table, including the previous status, new status, responsible user, and timestamp. Customers can view this history through their account dashboard.
+
+Database transactions and row-level locking help maintain consistent order and inventory information.
 
 ## Security Measures
-## Authentication and Password Security
-- Passwords are protected using bcrypt before they are saved to the database instead of being stored as plain text.
-- Login information is checked on the server.
-- The server uses sessions to keep track of logged-in users.
-- A new session ID is created after a successful login to help prevent someone from taking advantage of an existing session.
-- Google login uses state, nonce, and PKCE checks to help make sure the login process is secure.
 
-## Authorization and Access Control
-- Users must be logged in to access protected pages and functions.
-- Employee and administrator pages check that the user has the correct role and permissions.
-- The website checks the logged-in user's ID to make sure a customer owns the message they are trying to change.
-- Customers cannot edit or delete another customer's messages.
-- The database only allows customers to edit or delete messages that are still marked as pending.
+### Authentication and Authorization
+- Passwords are hashed using bcrypt rather than stored as plain text.
+- User authentication is managed through server-side sessions.
+- Session IDs are regenerated after successful login.
+- Protected routes verify user roles, employee permissions, and resource ownership.
+- Google login uses state, nonce, and PKCE security checks.
 
-## Cross-Site Request Forgery (CSRF) Protection
-- The website uses CSRF protection to help prevent unauthorized requests that change information on the website.
-- A secure, randomly generated security token is connected to each user's session.
-- Regular HTML forms include a hidden field containing the security token.
-- Requests sent through JavaScript include the security token in the request headers.
-- Product image uploads also include the security token in the request headers.
-- Requests with missing or incorrect security tokens are blocked with a 403 Forbidden error.
-- New security tokens are created when a user's session is regenerated.
+### Cross-Site Request Forgery (CSRF) Protection
 
-## SQL Injection Prevention
-Database queries keep information entered by users separate from the database commands. This helps prevent users from entering harmful database commands through forms or other website inputs.
+Randomly generated CSRF tokens are associated with user sessions and included in forms, JavaScript requests, and image uploads. Requests containing missing or invalid tokens are rejected with a 403 Forbidden error.
 
-## Input Validation
-Information entered by users is checked in both the browser and on the server to make sure it meets the website's requirements.
+### Database and Input Security
+- Parameterized queries help prevent SQL injection.
+- Client-side and server-side validation check account information, product details, shopping cart quantities, checkout information, messages, reviews, and staff responses.
+- Uploaded images are checked before being stored.
 
-Validation includes:
-- Account registration and login information.
-- Email addresses and names.
-- Password requirements.
-- Product and message IDs.
-- Shopping cart quantities.
-- Checkout and shipping information.
-- New contact messages and changes to existing messages.
-- Employee and administrator responses.
-- Product stock quantities.
+### Error Handling
 
-## Error Handling
-The application uses a shared system to handle pages that do not exist and unexpected website errors.
-
-Detailed server error information is not displayed to users on the live website. This helps prevent unnecessary information about how the website works from being exposed.
+A centralized error handler manages unexpected server errors and missing pages. Detailed internal error information is not displayed to users in production.
 
 ## Security Testing
-The website's features and security measures were manually tested during development.
 
-Tests included:
-- Sending requests with missing or incorrect CSRF security tokens.
-- Sending requests with valid CSRF security tokens.
-- Checking that CSRF security tokens change after logging in.
-- Attempting to access or edit another customer's message without permission.
-- Attempting to change messages that have already been answered.
-- Attempting to submit empty contact messages.
-- Attempting to upload product images without a CSRF security token.
-- Checking that shopping cart items remain in the cart after logging in.
+Manual testing during development included:
 
-These tests were used to check specific security features. They do not cover every possible security issue that could exist within the application.
+- Valid, invalid, and missing CSRF tokens.
+- Session and token regeneration after login.
+- Unauthorized access to customer messages.
+- Enforcement of message editing restrictions.
+- Empty contact form submissions.
+- Image uploads without valid security tokens.
+- Shopping cart persistence after login.
+
+These tests cover specific application features but do not represent a complete security audit.
 
 ## Local Development
-## Prerequisites
-Node.js and npm.
-PostgreSQL.
-Git.
-A PostgreSQL database that has been set up for the project.
-Google OAuth credentials if Google login is needed.
 
-## Installation
-1: Clone the project repository.
-2: Open the project folder.
-3: Install the required packages:
-    npm install
-4: Set up the PostgreSQL database using the project's database schema.
-5: Create a local .env file containing the required settings and credentials.
-6: Start the application:
-    npm start
-7: Open the application in a browser:
+### Prerequisites
+- Node.js and npm.
+- Git.
+- A Neon-hosted or local PostgreSQL database.
+- A Supabase project and storage bucket.
+- Google OAuth credentials if Google login is needed.
 
-http://127.0.0.1:3000
+### Installation
 
-Private settings, passwords, and login credentials should not be uploaded to the GitHub repository.
+1. Clone the repository and open the project folder.
+2. Install dependencies using `npm install`.
+3. Set up PostgreSQL using the project's database schema.
+4. Create a local `.env` file containing the required configuration and credentials.
+5. Start the application using `npm start`.
+6. Open http://127.0.0.1:3000 in a browser.
 
-## Known Limitations
-- Customer messages can only be edited or deleted before they have been answered.
-- Messages sent by guests are not connected to a registered customer's message history.
-- Product images are saved in the application's upload folder. Render's free hosting service uses temporary storage, which means uploaded images may be lost when the website restarts or is redeployed. Permanent image storage is planned for a future commercial version of the website.
-- During testing on the live website, an occasional CSRF security error occurred when logging out. Additional login and logout tests using both email and password and Google login were successful. The exact cause of the error has not been determined.
-- The checkout process does not process real payments. Accepting actual payments is outside the scope of this assignment and is planned for future development.
-- The website's features and security measures were tested manually instead of using a complete set of automated tests.
-- Additional checks for product information and uploaded images are planned.
+Environment variables, passwords, and private credentials should not be committed to GitHub.
+
+## Known Limitations and Future Improvements
+
+- Guest messages are not associated with a registered customer's message history.
+- An occasional CSRF error occurred during logout testing. Subsequent tests were successful, but the exact cause has not been determined.
+- Checkout does not process real payments. Payment processing is planned for future development.
+- Additional product validation and image security checks are planned.
 - Additional options for managing and resolving customer messages are planned.
-
-## Future Improvements
-- Allow employees and administrators to mark answered messages as resolved.
-- Add more checks to make sure product information is valid.
-- Improve security checks for uploaded images.
-- Add permanent storage for product images so they are not lost when the application restarts or is redeployed.
-- Add a secure payment system for processing real customer purchases.
-- Investigate the occasional logout error and make any necessary corrections.
-- Add more automated tests to check website functionality and security.
-
-
-## Project Purpose
-This project was created as part of a university web development course to demonstrate how to build a working website that uses a database, displays information from the server, manages user accounts and permissions, and includes security features.
-
-It also demonstrates how the Model-View-Controller (MVC) structure can be used to keep the code organized and easier to manage.
+- Testing is currently performed manually. Automated functionality and security tests are planned for future development.

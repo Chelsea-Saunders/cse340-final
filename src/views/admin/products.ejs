@@ -1,4 +1,3 @@
-
 <%- include('../partials/header') %>
 
 <main class="account-dashboard-page admin-products-page">
@@ -9,7 +8,7 @@
         <% if (canManageProducts && canViewInventory) { %>
             Manage your store products and monitor inventory availability.
         <% } else if (canManageProducts) { %>
-            Add, edit, or remove products from your store.
+            Add, edit, archive, or restore products from your store.
         <% } else { %>
             Monitor product stock, reservations, and availability.
         <% } %>
@@ -131,7 +130,18 @@
                     </div>
 
                     <!-- inventory status -->
-                    <% if (canViewInventory) { %>
+                    <% if (!product.is_active) { %>
+                        <p class="stock-status archived">
+                            Archived - Not Available for Sale
+                        </p>
+
+                        <% if (product.archived_at) { %>
+                            <p class="archive-date">
+                                Archived on:
+                                <%= new Date(product.archived_at).toLocaleString('en-US') %>
+                            </p>
+                        <% } %>
+                    <% } else if (canViewInventory) { %>
 
                         <% if (product.reserved_quantity > product.stock_quantity) { %>
 
@@ -201,13 +211,14 @@
                                 Edit
                             </a>
 
-                            <form
-                                action="/dashboard/delete/<%= product.id %>"
-                                method="POST"
-                                onsubmit="return confirm('Are you sure you want to delete this product?');"
-                            >
+                            <% if (product.is_active) { %>
+                                <form
+                                    action="/dashboard/archive/<%= product.id %>"
+                                    method="POST"
+                                    onsubmit="return confirm('Archive this product? It will no longer be available for purchase');"
+                                >
 
-                                <input
+                                <input 
                                     type="hidden"
                                     name="_csrf"
                                     value="<%= locals.csrfToken || '' %>"
@@ -217,10 +228,34 @@
                                     type="submit"
                                     class="button admin-delete"
                                 >
-                                    Delete
+                                    Archive
                                 </button>
-
                             </form>
+
+                            <% } else { %>
+
+                                <form
+                                    action="/dashboard/restore/<%= product.id %>"
+                                    method="POST"
+                                    onsubmit="return confirm('Restore this product to your store?');"
+                                >
+
+                                    <input
+                                        type="hidden"
+                                        name="_csrf"
+                                        value="<%= locals.csrfToken || '' %>"
+                                    >
+
+                                    <button
+                                        type="submit"
+                                        class="button admin-restore"
+                                    >
+                                        Restore
+                                    </button>
+
+                                </form>
+
+                            <% } %>
 
                         </div>
 

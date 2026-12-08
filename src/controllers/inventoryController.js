@@ -1,7 +1,19 @@
 import * as productModel from '../models/productModel.js';
+import * as employeeModel from '../models/employeeModel.js';
 
 export const showInventory = async (req, res, next) => {
     try {
+        const user = req.session.user;
+
+        const canManageProducts = user.role === 'admin'
+            || (
+                user.role === 'employee'
+                && await employeeModel.hasPermission(
+                    user.id,
+                    'manage_products'
+                )
+            );
+
         const products = await productModel.getInventory();
 
         const summary = products.reduce(
@@ -22,10 +34,12 @@ export const showInventory = async (req, res, next) => {
 
         return res.render('admin/inventory', {
             title: 'Inventory Management',
-            user: req.session.user,
+            user,
             products,
-            summary
+            summary,
+            canManageProducts
         });
+        
     } catch (err) {
         return next(err);
     }

@@ -15,6 +15,7 @@ export const getCartItems = async (sessionId) => {
             ON p.id = r.product_id
         WHERE r.session_id = $1
             AND r.expires_at > NOW()
+            AND p.is_active = TRUE
         ORDER BY r.reserved_at ASC`,
         [sessionId]
     );
@@ -49,6 +50,7 @@ export const reserveProduct = async (sessionId, productId, quantity) => {
             `SELECT stock_quantity
             FROM products
             WHERE id = $1
+                AND is_active = TRUE
             FOR UPDATE`,
             [productId]
         );
@@ -146,7 +148,7 @@ export const updateReservationQuantity = async (
         await client.query('Begin');
 
         const productResult = await client.query(
-            `SELECT stock_quantity
+            `SELECT stock_quantity, is_active
             FROM products
             WHERE id = $1
             FOR UPDATE`,
@@ -154,6 +156,10 @@ export const updateReservationQuantity = async (
         );
 
         if (productResult.rows.length === 0) {
+            throw new Error('Product not found');
+        }
+
+        if (!productResult.rows[0].is_active && quantity !== 0) {
             throw new Error('Product not found');
         }
 
