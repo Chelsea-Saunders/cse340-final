@@ -1,5 +1,6 @@
 import {
     getAllProducts, 
+    getInventory,
     getProductById, 
     createProduct, 
     updateProduct, 
@@ -10,6 +11,9 @@ import {
     uploadImage,
     safeDeleteImage
 } from '../utils/storageUtils.js';
+
+import * as employeeModel
+    from '../models/employeeModel.js';
 
 export const showAddForm = (req, res) => {
     res.render('admin/edit-product', { title: 'Add Product', product: null });
@@ -81,7 +85,7 @@ export const editProduct = async (req, res, next) => {
         image = req.file
             ? await uploadImage(req.file)
             : null;
-            
+
         await updateProduct(req.validatedId, {
             name: req.body.name,
             category: req.body.category,
@@ -144,15 +148,56 @@ export const removeProduct = async (req, res, next) => {
 // manage products page
 export const showManageProducts = async (req, res, next) => {
     try {
-        const products = await getAllProducts();
+
+        const user = req.session.user;
+        const isAdmin = user.role === 'admin';
+        const permissions = isAdmin
+            ? []
+            : await employeeModel.getEmployeePermissions(user.id);
+        const canManageProducts = 
+            isAdmin ||
+            permissions.includes('manage_products');
+        const canViewInventory = 
+            isAdmin || permissions.includes('view_inventory');
+
+            if (!canManageProducts && !canViewInventory) {
+                return res.status(403).send(
+                    'Access denied'
+                );
+            }
+
+            const products = canViewInventory
+                ? await getInventory()
+                : await getAllProducts();
+
+            const summary = canViewInventory
+                ? products.reduce(
+                    (totals, product) => {
+                        totals.totalStock += product.stock_quantity;
+                        totals.totalReserved += product.reserved_quantity;
+                        totals.totalAvailable += product.available_quantity;
+
+                        return totals;
+                    },
+                    {
+                        totalProducts: products.length,
+                        totalStock: 0,
+                        totalReserved: 0,
+                        totalAvailable: 0
+                    }
+                )
+                : null;
 
         res.render('admin/products', {
-            title: 'Manage Products',
-            user: req.session.user, 
-            products
+            title: 'Products & Inventory',
+            user,
+            products,
+            summary,
+            canManageProducts,
+            canViewInventory
         });
+
     } catch (err) {
-        console.error('Unable to load products:', err);
-        next (err);
+        return next (err);
     }
 };

@@ -7,6 +7,20 @@ export const getStoreSummary = async () => {
                 FROM products) AS total_products,
 
             (SELECT COUNT(*)::integer
+                FROM products p
+                    LEFT JOIN (
+                        SELECT 
+                            product_id,
+                            SUM(quantity) AS reserved_quantity
+                        FROM inventory_reservations
+                        WHERE expires_at > NOW()
+                        GROUP BY product_id
+                        ) r ON r.product_id = p.id
+                WHERE p.stock_quantity -
+                    COALESCE(r.reserved_quantity, 0) = 1
+            ) AS low_stock_products,
+
+            (SELECT COUNT(*)::integer
                 FROM users
                 WHERE role = 'user') AS total_customers,
 

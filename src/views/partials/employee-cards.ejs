@@ -11,25 +11,42 @@
 
     <a href="/dashboard/orders" class="account-card">
         <h2>Manage Orders</h2>
-        <p>View manage customer orders</p>
+        <p>View and manage customer orders</p>
     </a>
 
 <% } %>
 
-<% if (permissions.includes('view_inventory')) { %>
-
-    <a href="/dashboard/inventory" class="account-card">
-        <h2>Inventory</h2>
-        <p>View product inventory and stock levels</p>
-    </a>
-
-<% } %>
-
-<% if (permissions.includes('manage_products')) { %>
+<% if (
+    permissions.includes('view_inventory') ||
+    permissions.includes('manage_products')
+) { %>
 
     <a href="/dashboard/products" class="account-card">
-        <h2>Manage Products</h2>
-        <p>Add, edit, and remove store products</p>
+
+        <h2>Products &amp; Inventory</h2>
+
+        <p>
+            <% if (
+                permissions.includes('manage_products') &&
+                permissions.includes('view_inventory')
+            ) { %>
+                
+                Manage products, monitor inventory, reservations, and availability
+
+            <% } else if (
+                permissions.includes('manage_products')
+            ) { %>
+
+                Add, edit, and remove store products
+
+            <% } else { %>
+
+                Monitor stock, reservations, and availability
+
+            <% } %>
+
+        </p>
+
     </a>
 
 <% } %>

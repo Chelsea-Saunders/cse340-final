@@ -199,8 +199,11 @@ router.post(
 
 // product management
 router.get(
-    '/products', 
-    requirePermission('manage_products'), 
+    '/products',
+    requireAnyPermission(
+        'manage_products',
+        'view_inventory'
+    ),
     productController.showManageProducts
 );
 
@@ -251,7 +254,7 @@ router.get(
 
 router.post(
     '/orders/:id/status',
-    requirePermission('manage-order'),
+    requirePermission('manage_orders'),
     validateId('params', 'id'),
     validateOrderStatus,
     orderController.updateOrderStatus

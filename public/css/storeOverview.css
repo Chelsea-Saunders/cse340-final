@@ -1,30 +1,60 @@
-.store-summary {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1rem;
-    width: min(90%, 700px);
-    max-width: 700px;
-    margin: 2rem auto;
+/* Store Summary Cards */
+.admin-store-page .store-summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
 
-    .account-card {
-        flex: 1 1 100%;
+    width: 100%;
+    max-width: 1800px;
+    margin: 1.5rem auto;
+
+    .account-card.store-stat-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        width: 100%;
         min-width: 0;
         max-width: none;
+        min-height: 150px;
+        padding: 1.5rem 1rem;
+        margin: 0;
+
+        box-sizing: border-box;
         text-align: center;
+
+        .store-stat-icon {
+            width: 32px;
+            height: 32px;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        h2 {
+            font-size: 1rem;
+            text-align: center;
+            margin: 0;
+        }
+
+        p {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: bold;
+            font-variant-numeric: tabular-nums;
+            overflow-wrap: anywhere;
+            margin: 0.75rem 0 0;
+        }
     }
 
-    h2 {
-        font-size: 1rem;
-        text-align: center;
+    @media (min-width: 600px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    p {
-        font-size: 2rem;
-        font-weight: bold;
-        margin: 0.5rem 0;
+    @media (min-width: 900px) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
+
 
 .store-heading {
     text-align: center;
@@ -36,43 +66,295 @@
     font-size: 0.85rem;
 }
 
+
+.store-panel {
+    display: block;
+    width: 100%;
+    max-width: 1800px;
+    padding: 1.5rem;
+    background-color: var(--background);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-sizing: border-box;
+    justify-self: center;
+}
+
+.store-panel .store-heading {
+    text-align: left;
+    margin: 0 0 1.5rem;
+}
+
 .order-status-summary {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-    width: clamp(280px, 75%, 1000px);
-    max-width: 700px;
-    margin: 2rem auto;
+    gap: 1.25rem;
+    width: 100%;
+    margin: 0;
 }
 
 .order-status-row {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    padding: 0.75rem 1rem;
-    background-color: var(--card-background);
-    border: 1px solid var(--background);
-    border-radius: var(--radius-md);
-    text-transform: capitalize;
+    flex-direction: column;
+    gap: 0.5rem;
 }
 
-.admin-store-page {
-    .management-table-wrapper {
-        max-width: 1000px;
-        margin: 2rem auto;
+.order-status-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.order-status-label {
+    font-weight: 500;
+}
+
+.order-status-count {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+}
+
+.order-status-percentage {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.order-status-track {
+    width: 100%;
+    height: 12px;
+    background-color: var(--card-background);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.order-status-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width var(--transition-normal);
+}
+
+.order-status-fill.status-pending {
+    background-color: #d97706;
+}
+
+.order-status-fill.status-processing {
+    background-color: #64748b;
+}
+
+.order-status-fill.status-shipped {
+    background-color: #527fa3;
+}
+
+.order-status-fill.status-delivered {
+    background-color: var(--primary);
+}
+
+.order-status-fill.status-cancelled {
+    background-color: var(--danger);
+}
+
+.order-status-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border-color);
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+}
+
+.account-dashboard-page.admin-store-page {
+    width: 95%;
+    max-width: 1200px;
+    min-width: 0;
+    margin: 2rem auto;
+    box-sizing: border-box;
+
+    .store-panel {
+        width: 100%;
+        min-width: 0;
+        margin: 2rem 0;
+        box-sizing: border-box;
     }
 }
 
-.store-quick-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1rem;
+
+/* Quick Links */
+
+.store-quick-links-panel {
+    width: 100%;
+    max-width: 1800px;
     margin: 2rem auto;
 
-    .button {
+    .store-heading {
+        text-align: left;
+        margin: 0 0 1rem;
+    }
+
+    .store-quick-links {
+        display: grid;
+        grid-template-columns:
+            repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+        gap: 1rem;
+        width: 100%;
+
+        .button {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 0.75rem;
+
+            width: 100%;
+            min-width: 0;
+            min-height: 100px;
+            padding: 1.25rem;
+            margin: 0;
+
+            box-sizing: border-box;
+            background-color: var(--primary);
+            color: var(--background);
+            border-radius: var(--radius-md);
+            text-align: center;
+            text-decoration: none;
+
+            transition:
+                background-color var(--transition-fast),
+                transform var(--transition-fast);
+
+            &:hover {
+                background-color: var(--primary-dark);
+                transform: translateY(-2px);
+            }
+
+            &:focus-visible {
+                outline: 2px solid var(--primary-dark);
+                outline-offset: 3px;
+            }
+
+            .quick-link-icon {
+                width: 28px;
+                height: 28px;
+                flex-shrink: 0;
+            }
+
+            span {
+                font-size: 0.95rem;
+                font-weight: 500;
+            }
+        }
+    }
+}
+
+/* Recent Orders */
+.recent-orders-panel {
+    margin-top: 2rem;
+    min-width: 0;
+
+    .store-panel-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+
+        .store-heading {
+            margin: 0;
+        }
+
+        .store-panel-link {
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+
+            &:hover {
+                color: var(--primary-dark);
+                text-decoration: underline;
+            }
+        }
+    }
+
+    .management-table-wrapper {
+        width: 100%;
+        max-width: none;
         margin: 0;
+        overflow-x: auto;
+
+        .store-orders-table {
+            width: 100%;
+            border-collapse: collapse;
+
+            th {
+                background-color: var(--card-background);
+                color: var(--primary-dark);
+                text-align: left;
+            }
+
+            th,
+            td {
+                padding: 0.85rem;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            td {
+                &:first-child {
+                    font-weight: 600;
+                }
+
+                &:nth-child(4) {
+                    white-space: nowrap;
+                    font-variant-numeric: tabular-nums;
+                }
+            }
+
+            .store-order-status {
+                display: inline-block;
+                padding: 0.35rem 0.65rem;
+                border-radius: var(--radius-sm);
+                font-size: 0.8rem;
+                font-weight: 500;
+                text-align: center;
+
+                &.status-pending {
+                    background-color: #fff3cd;
+                    color: #92400e;
+                }
+
+                &.status-processing {
+                    background-color: #e2e8f0;
+                    color: #475569;
+                }
+
+                &.status-shipped {
+                    background-color: #dbeafe;
+                    color: #1e40af;
+                }
+
+                &.status-delivered {
+                    background-color: #e5ece2;
+                    color: var(--primary-dark);
+                }
+
+                &.status-cancelled {
+                    background-color: #fee2e2;
+                    color: var(--danger);
+                }
+            }
+        }
+    }
+
+    .store-table-note {
+        margin: 1rem 0 0;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+    }
+
+    .store-empty-message {
+        padding: 1.5rem;
         text-align: center;
+        color: var(--text-muted);
     }
 }

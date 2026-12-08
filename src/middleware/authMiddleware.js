@@ -105,7 +105,7 @@ export const requireAnyPermission = (...permissions) => {
                     'Access denied'
                 );
             }
-            req.session.role = role;
+            req.session.user.role = role;
 
             if (role === 'admin') {
                 return next();

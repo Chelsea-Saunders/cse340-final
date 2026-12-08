@@ -1,121 +1,325 @@
 <%- include('../partials/header') %>
 
-<main class="account-dashboard-page employee-dashboard">
+<main class="account-dashboard-page employee-dashboard admin-store-page">
     <h1><%= title %></h1>
 
     <p class="welcome-p">
         Monitor your store's performance and activity
     </p>
 
+    <% if (
+        permissions.includes('manage_orders') ||
+        permissions.includes('manage_products') ||
+        permissions.includes('view_inventory') ||
+        permissions.includes('manage_messages')
+    ) { %>
+
+        <section class="store-quick-links-panel">
+
+            <h2 class="store-heading">Quick Links</h2>
+
+            <div class="store-quick-links">
+
+                <% if (permissions.includes('manage_orders')) { %> 
+                    <a href="/dashboard/orders" class="button">
+                        <svg class="quick-link-icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.75"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true">
+
+                            <rect x="4" y="6" width="16"
+                                height="15" rx="2"/>
+                            <path d="M8 9V6a4 4 0 0 1 8 0v3"/>
+
+                        </svg>
+                        <span>Manage Orders</span>
+                    </a>
+                <% } %>
+
+                <% if (
+                    permissions.includes('manage_products') ||
+                    permissions.includes('view_inventory')
+                ) { %>
+                    <a href="/dashboard/products" class="button">
+                        <svg class="quick-link-icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.75"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true">
+
+                            <path d="m12 3 9 5v8l-9 5-9-5V8z"/>
+                            <path d="m3 8 9 5 9-5"/>
+                            <path d="M12 13v8"/>
+                            <path d="m7.5 5.5 9 5"/>
+
+                        </svg>
+
+                        <span>Products &amp; Inventory</span>
+                    </a>
+                <% } %>
+
+                <% if (permissions.includes('manage_messages')) { %>
+                    <a href="/dashboard/contact-messages"
+                        class="button">
+                        <svg class="quick-link-icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.75"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true">
+
+                            <rect x="3" y="5" width="18"
+                                height="14" rx="2"/>
+                            <path d="m3 7 9 6 9-6"/>
+
+                        </svg>
+
+                        <span>Contact Messages</span>
+                    </a>
+
+                <% } %>
+
+            </div>
+
+        </section>
+
+    <% } %>
+
     <h2 class="store-heading">Store Management</h2>
 
-    <section class="store-summary">
-        <div class="account-card">
+    
+    <section class="store-summary" aria-label="Store statistics">
+
+        <article class="account-card store-stat-card">
+            <svg class="store-stat-icon" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor"
+                stroke-width="1.75" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2v20"/>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+
             <h2>Total Order Value</h2>
             <p>$<%= Number(summary.total_order_value).toFixed(2) %></p>
-        </div>
+        </article>
 
-        <div class="account-card">
+        <article class="account-card store-stat-card">
+            <svg class="store-stat-icon" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor"
+                stroke-width="1.75" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+
             <h2>Total Customers</h2>
             <p><%= summary.total_customers %></p>
-        </div>
+        </article>
 
-        <div class="account-card">
+        <article class="account-card store-stat-card">
+            <svg class="store-stat-icon" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor"
+                stroke-width="1.75" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="m12 3 9 5v8l-9 5-9-5V8z"/>
+                <path d="m3 8 9 5 9-5"/>
+                <path d="M12 13v8"/>
+                <path d="m7.5 5.5 9 5"/>
+            </svg>
+
             <h2>Total Products</h2>
             <p><%= summary.total_products %></p>
-        </div>
+        </article>
 
-        <div class="account-card">
+        <article class="account-card store-stat-card">
+            <svg class="store-stat-icon" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor"
+                stroke-width="1.75" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="6" width="16" height="15" rx="2"/>
+                <path d="M8 9V6a4 4 0 0 1 8 0v3"/>
+            </svg>
+
             <h2>Pending Orders</h2>
             <p><%= summary.pending_orders %></p>
-        </div>
+        </article>
 
-        <div class="account-card">
+        <article class="account-card store-stat-card">
+            <svg class="store-stat-icon" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor"
+                stroke-width="1.75" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="m3 7 9 6 9-6"/>
+            </svg>
+
             <h2>Pending Messages</h2>
             <p><%= summary.pending_messages %></p>
-        </div>
+        </article>
+
+        <article class="account-card store-stat-card">
+            <svg class="store-stat-icon" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor"
+                stroke-width="1.75" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>
+                <path d="M12 9v4"/>
+                <path d="M12 17h.01"/>
+            </svg>
+
+            <h2>Low Stock Products</h2>
+            <p><%= summary.low_stock_products %></p>
+        </article>
 
     </section>
+
 
     <p class="store-note">
         Order values exclude cancelled orders and do not represent collected payments.
     </p>
 
-    <h2 class="store-heading">Order Status Breakdown</h2>
+    <p class="store-note">
+        Low stock products have exactly one available unit remaining after active reservations. 
+    </p>
 
-    <section class="order-status-summary">
-        <% const statuses = [
-            'pending',
-            'processing',
-            'shipped',
-            'delivered',
-            'cancelled'
-        ]; %>
 
-        <% statuses.forEach(status => { %> 
-            <% const record = orderStatuses.find(
-                item => item.status === status
-            ); %>
+    <section class="store-panel order-status-panel">
+        <h2 class="store-heading">Order Status Breakdown</h2>
+        <div class="order-status-summary">
+            
+            <% statusBreakdown.forEach(record => { %>
+                <div class="order-status-row">
+                    <div class="order-status-info">
+                        <span class="order-status-label">
+                            <%= record.label %>
+                        </span>
 
-            <div class="order-status-row">
-                <span><%= status %></span>
-                <strong><%= record ? record.order_count : 0 %></strong>
-            </div>
-        <% }); %>
+                        <div class="order-status-count">
+                            <strong><%= record.count %></strong>
+
+                            <span class="order-status-percentage">
+                                (<%= record.percentage.toFixed(1) %>%)
+                            </span>
+                        </div>
+                        
+                    </div>
+
+                    <div class="order-status-track">
+
+                        <div 
+                            class="order-status-fill status-<%= record.status %>"
+                            style="width: <%= record.percentage %>%;"
+                            aria-hidden="true">
+                        </div>
+                    </div>
+                </div>
+            <% }); %>
+
+        </div>
+
+        <div class="order-status-total">
+            <strong>Total Orders</strong>
+
+            <strong>
+                <%= statusBreakdown.reduce(
+                    (total, record) => total + record.count,
+                    0
+                ) %>
+            </strong>
+        </div>
+
     </section>
 
-    <h2 class="store-heading">Recent Orders</h2>
+    <section class="store-panel recent-orders-panel">
 
-    <% if (recentOrders.length === 0) { %>
-        <p class="welcome-p">No orders have been placed yet</p>
-    <% } else { %>
-        <div class="management-table-wrapper">
-            <table class="management-table">
-                <thead>
-                    <tr>
-                        <th>Order</th>
-                        <th>Date</th>
-                        <th>Customer</th>
-                        <th>Total</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
+        <div class="store-panel-header">
 
-                <tbody>
-                    <% recentOrders.forEach(order => { %>
-                        <tr>
-                            <td>#<%= order.id %></td>
-                            <td>
-                                <%= new Date(order.created_at).toLocaleDateString() %>
-                            </td>
-                            <td><%= order.full_name %></td>
-                            <td><%= Number(order.total).toFixed(2) %></td>
-                            <td><%= order.status %></td>
-                        </tr>
-                    <% }); %>
-                </tbody>
-            </table>
+            <h2 class="store-heading">Recent Orders</h2>
+
+            <% if (permissions.includes('manage_orders')) { %>
+
+                <a href="/dashboard/orders?status=all"
+                    class="store-panel-link">
+                    View All Orders &rarr;
+                </a>
+
+            <% } %>
+
         </div>
-    <% } %>
 
-    <h2 class="store-heading">Quick Links</h2>
+        <% if (recentOrders.length === 0) { %>
 
-    <section class="store-quick-links">
-        <a href="/dashboard/orders" class="button">
-            Manage Orders
-        </a>
+            <p class="store-empty-message">
+                No orders have been placed yet.
+            </p>
 
-        <a href="/dashboard/products" class="button">
-            Manage Products
-        </a>
+        <% } else { %>
 
-        <a href="/dashboard/inventory" class="button">
-            Inventory
-        </a>
+            <div class="management-table-wrapper">
 
-        <a href="/dashboard/contact-messages" class="button">
-            Contact Messages
-        </a>
+                <table class="management-table store-orders-table">
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Order</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Customer</th>
+                            <th scope="col">Total</th>
+                            <th scope="col">Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <% recentOrders.forEach(order => { %>
+
+                            <tr>
+
+                                <td>#<%= order.id %></td>
+
+                                <td>
+                                    <%= new Date(order.created_at).toLocaleDateString() %>
+                                </td>
+
+                                <td><%= order.full_name %></td>
+
+                                <td>
+                                    $<%= Number(order.total).toFixed(2) %>
+                                </td>
+
+                                <td>
+                                    <span class="store-order-status status-<%= order.status %>">
+                                        <%= statusLabels[order.status] || order.status %>
+                                    </span>
+                                </td>
+
+                            </tr>
+
+                        <% }); %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="store-table-note">
+                Showing the <%= recentOrders.length %> most recent orders.
+            </p>
+
+        <% } %>
+
     </section>
 
     <a href="/dashboard" class="continue-shopping">
