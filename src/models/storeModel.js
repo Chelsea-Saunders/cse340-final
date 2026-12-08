@@ -4,7 +4,7 @@ export const getStoreSummary = async () => {
     const result = await pool.query(
         `SELECT
             (SELECT COUNT(*)::integer
-                FROM products) 
+                FROM products 
                 WHERE is_active = TRUE) AS total_products,
 
             (SELECT COUNT(*)::integer
