@@ -155,3 +155,4 @@ Thumbs.db
 
 # User-uploaded product images
 public/uploads/
+.neon
