@@ -88,13 +88,14 @@ h1,
 /* phone and table link styling */
 @media (hover: none) and (pointer:coarse) {
     a {
-        color: var(--primary)
+        color: var(--primary-dark)
     }
     
     a:link,
     a:visited,
     a:hover,
-    a:active {
-        color: var(--delivered);
+    a:active,
+    button {
+        color: var(--primary);
     }
 }
