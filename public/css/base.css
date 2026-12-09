@@ -98,4 +98,14 @@ h1,
     button {
         color: var(--primary);
     }
+
+    nav button {
+        background-color: var(--primary);
+        color: #fff;
+
+        &:active {
+            background-color: var(--primary-hover)
+        }
+    }
+
 }
