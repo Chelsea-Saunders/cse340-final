@@ -84,3 +84,13 @@ h1,
         scroll-behavior: auto !important;
     }
 }
+
+/* phone and table link styling */
+@media (hover: none) and (pointer:coarse) {
+    a:link,
+    a:visited,
+    a:hover,
+    a:active {
+        color: var(--primary);
+    }
+}
